@@ -1,0 +1,72 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 29;
+  pointer-events: none;
+  display: grid;
+  place-items: center;
+}
+.layer:has(.score) {
+  background: radial-gradient(ellipse at center, #081f1bf7 0%, #0a2923ed 21%, #0b2822b3 44%, #09231c30 77%);
+}
+.field {
+  position: relative;
+  width: min(94%, 620px);
+  height: min(60%, 330px);
+  container-type: inline-size;
+}
+.score, .stageTitle, .transfer {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+}
+.stageTitle {
+  top: 50%;
+  left: 50%;
+  color: #ecd9ab;
+  font: 600 clamp(12px, 3cqw, 17px) 'Songti SC', serif;
+  letter-spacing: .12em;
+}
+.score {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .45em;
+  padding: .15em .38em;
+  min-width: 1.8em;
+  color: #ffdf95;
+  font: 600 clamp(20px, 6.7cqw, 42px)/1.05 Georgia, serif;
+  font-variant-numeric: lining-nums tabular-nums;
+  border: 1px solid #d3bd813f;
+  border-radius: 10px;
+  background: linear-gradient(155deg, #24483d, #102d27 80%);
+  box-shadow: inset 0 1px #eddbb11f, 0 3px 12px #05171059;
+}
+.value { display: grid; justify-items: center; gap: 3px; }
+.value > small { font: 500 10px/1.2 system-ui; color: #d2d9c6; }
+.number { font: inherit; }
+.negative { color: #ffc4ad; }
+.zero { color: #b6c8bc; }
+.reveal { animation: scoreIn 240ms ease-out both; }
+.transfer {
+  z-index: 1;
+  color: #17382e;
+  background: #f3d69c;
+  padding: .12em .4em;
+  border-radius: 1em;
+  font: 700 clamp(15px, 3.8cqw, 23px)/1 Georgia, serif;
+  animation: pairTransfer var(--transfer-duration) ease-in-out both;
+}
+@keyframes scoreIn {
+  from { opacity: 0; translate: 0 3px; }
+  to { opacity: 1; translate: 0 0; }
+}
+@keyframes pairTransfer {
+  0% { left: calc(var(--from-x)*1%); top: calc(var(--from-y)*1%); opacity: 0; }
+  18%, 78% { opacity: 1; }
+  100% { left: calc(var(--to-x)*1%); top: calc(var(--to-y)*1%); opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal { animation: none; }
+  .transfer { display: none; }
+}

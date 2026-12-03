@@ -1,0 +1,52 @@
+.composition { --accent:#d9a657; --shine:#fff0bd; --shade:#593b1c; position:relative; width:260px; height:192px; color:var(--accent); pointer-events:none; animation:ceremony var(--effect-duration) both; }
+.qing_yi_se { --accent:#6cddbe; --shine:#eaffd7; --shade:#124d43; }
+.dan_diao { --accent:#b6dce9; --shine:#f2fcff; --shade:#355a6b; }
+.dan_diao .dust { opacity:.3; }
+.dan_diao .sweep { display:none; }
+.qi_dui { --accent:#e7b8ba; --shine:#fff0d3; --shade:#783d59; }
+.long_qi_dui { --accent:#e7b755; --shine:#fff5c8; --shade:#805122; }
+.di_long { --accent:#b99450; --shine:#ead19a; --shade:#6f512b; }
+.tian_hu { --accent:#e3c97e; --shine:#fffbe5; --shade:#776b48; }
+.di_hu { --accent:#d1ab66; --shine:#f9e8b6; --shade:#3c6253; }
+.bao_ting_hu { --accent:#9ecedb; --shine:#f5e9bd; --shade:#335c72; }
+.sha_bao_hu { --accent:#e69a77; --shine:#ffe4a1; --shade:#7c282c; }
+.qing_da_dui,.qing_qi_dui,.qing_long_qi_dui,.qing_di_long,.qing_dan_diao { --accent:#7de9c1; --shine:#fff4c7; --shade:#145344; }
+.artwork { position:absolute; inset:0 0 32px; }
+.qing_long_qi_dui .aura,.qing_di_long .aura { inset:-12%; background:radial-gradient(ellipse,#f9d97844, #39c69c33 40%,transparent 68%); }
+.aura { position:absolute; inset:9% 8% -2%; border-radius:50%; background:radial-gradient(ellipse, color-mix(in srgb,var(--accent) 26%,transparent),transparent 68%); animation:breathe 3.4s ease both; }
+.ornament { position:absolute; inset:0; width:100%; height:100%; filter:drop-shadow(0 3px 2px #001510) drop-shadow(0 0 3px color-mix(in srgb,var(--accent) 35%,transparent)); animation:unfurl 1300ms cubic-bezier(.16,.8,.22,1) both; }
+.dust { position:absolute; inset:0; }
+.dust i { position:absolute; left:var(--x); top:var(--y); width:2px; height:3px; border-radius:50%; background:var(--shine); box-shadow:0 0 5px var(--accent); animation:mote 2200ms calc(230ms + var(--i)*27ms) both; }
+.dust i:nth-child(4n) { width:3px; height:6px; clip-path:polygon(50% 0,65% 35%,100% 50%,65% 65%,50% 100%,35% 65%,0 50%,35% 35%); }
+.sweep { position:absolute; left:12%; top:15%; width:76%; height:75%; background:linear-gradient(115deg,transparent 36%,#fff9da00 43%,#fff9da55 50%,transparent 57%); mask-image:linear-gradient(transparent,#000,transparent); animation:polish 1300ms 650ms both; mix-blend-mode:screen; }
+.name { position:absolute; bottom:2px; width:100%; display:flex; align-items:center; justify-content:center; gap:9px; animation:inscribe 900ms 850ms both; }
+.name strong { font:900 37px/1.35 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.1em; color:var(--shine); background:linear-gradient(170deg,#fffef0 8%,var(--shine) 25%,var(--accent) 49%,var(--shine) 65%,var(--accent) 88%); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 0 var(--shade)) drop-shadow(0 3px 4px #001912); }
+.flourish { font-size:27px; color:var(--accent); opacity:.75; }.flourish:last-child { transform:scaleX(-1); }
+.da_dui_zi .ornament { animation-name:bronze; }
+.dan_diao .ornament { animation:solitaryRing 1700ms cubic-bezier(.18,.78,.22,1) both; }
+.qing_dan_diao .name strong { font-size:34px; letter-spacing:.06em; }
+.qing_yi_se .ornament { transform-origin:50% 78%; animation-name:plumage; }
+.qi_dui .ornament { animation-name:lotus; }
+.long_qi_dui .ornament,.di_long .ornament { animation:dragonFlight 2000ms cubic-bezier(.17,.7,.25,1) both; }
+.long_qi_dui .name strong,.di_long .name strong,.tian_hu .name strong,.di_hu .name strong { font-size:41px; }
+.long_qi_dui .aura,.di_long .aura,.tian_hu .aura,.di_hu .aura { inset:0; background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 36%,transparent),transparent 68%); }
+.tian_hu .ornament { animation:descend 1700ms cubic-bezier(.2,.7,.2,1) both; }
+.di_hu .ornament { transform-origin:50% 90%; animation:mountains 1800ms cubic-bezier(.2,.7,.2,1) both; }
+.bao_ting_hu .ornament { animation:scroll 1600ms cubic-bezier(.2,.7,.2,1) both; }
+.sha_bao_hu .ornament { animation:cleave 1600ms cubic-bezier(.2,.7,.2,1) both; }
+@keyframes ceremony { 0% {opacity:0;transform:scale(.85);} 8%,82% {opacity:1;transform:scale(1);} 100% {opacity:0;transform:translateY(-9px) scale(1.03);} }
+@keyframes breathe { 0% {opacity:0;transform:scale(.3);} 35% {opacity:1;transform:scale(1.1);} 80%,100% {opacity:.65;transform:scale(1);} }
+@keyframes unfurl { from {opacity:0;transform:scale(.5) translateY(20px);} to {opacity:1;transform:none;} }
+@keyframes mote { 0%,12% {opacity:0;transform:translate(0,15px) scale(0);} 40%,65% {opacity:.85;} 100% {opacity:0;transform:translate(var(--drift),-23px) scale(.4);} }
+@keyframes polish { from {opacity:0;transform:translateX(-60px);} 35% {opacity:1;} to {opacity:0;transform:translateX(65px);} }
+@keyframes inscribe { from {opacity:0;transform:translateY(12px) scale(1.22);filter:blur(5px);} 70% {opacity:1;transform:translateY(-2px) scale(.98);filter:blur(0);} to {opacity:1;transform:none;} }
+@keyframes bronze { from {opacity:0;transform:scaleX(1.6) scaleY(.65);} 70% {opacity:1;transform:scaleX(.96);} to {transform:none;} }
+@keyframes solitaryRing { from {opacity:0;transform:rotate(-120deg) scale(.25);filter:blur(6px);} 65% {opacity:1;transform:rotate(5deg) scale(1.08);filter:blur(0);} to {transform:none;} }
+@keyframes plumage { from {opacity:0;transform:scaleX(.08) rotate(-22deg);} 70% {opacity:1;transform:scaleX(1.07) rotate(3deg);} to {transform:none;} }
+@keyframes lotus { from {opacity:0;transform:translateY(25px) scale(.15);} 75% {opacity:1;transform:translateY(-4px) scale(1.05);} to {transform:none;} }
+@keyframes dragonFlight { 0% {opacity:0;transform:translate(-36px,24px) rotate(-24deg) scale(.5);} 40% {opacity:1;transform:translate(8px,-5px) rotate(5deg) scale(1.04);} 70% {transform:translate(-3px,2px) rotate(-2deg);} 100% {transform:none;} }
+@keyframes descend { from {opacity:0;transform:translateY(-40px) scale(.8);filter:blur(5px);} 70% {opacity:1;transform:translateY(3px);filter:blur(0);} to {transform:none;} }
+@keyframes mountains { from {opacity:0;transform:scaleY(.06) translateY(30px);} 75% {opacity:1;transform:scaleY(1.08);} to {transform:none;} }
+@keyframes scroll { from {opacity:0;transform:scaleX(.08) rotate(-12deg);} 70% {opacity:1;transform:scaleX(1.07) rotate(2deg);} to {transform:none;} }
+@keyframes cleave { 0% {opacity:0;clip-path:inset(0 0 100% 0);transform:translate(30px,-20px);} 40% {opacity:1;clip-path:inset(0);transform:translate(-4px,3px);} 60% {transform:translate(3px,-2px);} 100% {transform:none;} }
+@media (prefers-reduced-motion:reduce) { .composition,.composition * {animation:none!important;filter:none;} .dust,.sweep {display:none;} }

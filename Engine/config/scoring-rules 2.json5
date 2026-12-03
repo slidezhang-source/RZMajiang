@@ -1,0 +1,43 @@
+{
+  // 配置结构版本。升级配置格式时由引擎显式迁移，不能随意修改。
+  schemaVersion: 1,
+
+  // 胡牌牌型基础分。多个同时成立的牌型先相加，再应用下方倍率。
+  patternScores: {
+    normal: 3,          // 小牌
+    da_dui_zi: 8,      // 大对子
+    qing_yi_se: 13,    // 清一色
+    qi_dui: 13,        // 七对
+    long_qi_dui: 26,   // 龙七对
+    tian_hu: 26,       // 天胡
+    di_hu: 26,         // 地胡
+    bao_ting_hu: 13,   // 报听胡
+    sha_bao_hu: 13,    // 杀报胡
+  },
+
+  // 特殊胡倍率。成立多个特殊胡时依次相乘。
+  specialHuMultipliers: {
+    qiang_gang: 2,         // 抢杠胡
+    gang_shang_hua: 2,     // 杠上花
+    gang_shang_pao: 2,     // 杠上炮
+    tong_xing_zheng: 1,    // 通行证默认只提供资格，不额外加倍
+  },
+
+  // 素瓜豆仅适用于符合条件的自摸；点炮胡不会触发。
+  suGuaDouMultiplier: 2,
+
+  // 鸡分配置。金鸡与冲锋鸡重叠时两个倍率相乘。
+  ji: {
+    baseScore: 1,                    // 普通常鸡、普通翻牌鸡的单张基础分
+    jinJiMultiplier: 3,              // 金鸡倍率
+    chongFengJiMultiplier: 3,        // 冲锋鸡倍率
+    responsibilityJiMultiplier: 3,  // 责任鸡持有人对责任人的倍率
+  },
+
+  // 每一组已经成立的杠计入的杠分。
+  gangScores: {
+    ming: 3, // 明杠
+    an: 6,   // 暗杠
+    bu: 3,   // 补杠
+  },
+}

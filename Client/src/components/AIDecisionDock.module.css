@@ -1,0 +1,69 @@
+.dock {
+  color-scheme: dark;
+  display: flex;
+  align-items: stretch;
+  height: var(--table-tool-height, 36px);
+  color: #f4eddb;
+  border: 1px solid rgba(214, 186, 126, 0.3);
+  border-radius: 9px;
+  background: rgba(15, 48, 43, 0.96);
+  box-shadow: 0 7px 20px rgba(2, 18, 15, 0.32);
+}
+
+.hintAnchor {
+  position: relative;
+  display: flex;
+}
+
+.action {
+  min-width: 44px;
+  padding: 0 8px;
+  color: inherit;
+  border: 0;
+  background: transparent;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.action:hover:not(:disabled, [aria-disabled="true"]) {
+  background: rgba(214, 186, 126, 0.12);
+}
+
+.action:is(:disabled, [aria-disabled="true"]) {
+  color: #78978c;
+  cursor: default;
+}
+
+.action.active {
+  color: #f2ce7b;
+  background: rgba(214, 186, 126, 0.13);
+}
+
+.divider {
+  width: 1px;
+  margin: 7px 0;
+  background: rgba(214, 186, 126, 0.25);
+}
+
+.thinkingDot {
+  display: inline-block;
+  width: 5px;
+  height: 5px;
+  margin-left: 5px;
+  border-radius: 50%;
+  background: #f2ce7b;
+  box-shadow: 0 0 8px rgba(242, 206, 123, 0.8);
+  animation: pulse 0.8s ease-in-out infinite alternate;
+}
+
+@keyframes pulse {
+  from { opacity: 0.35; transform: scale(0.85); }
+  to { opacity: 1; transform: scale(1.15); }
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .dock { border-radius: 7px; }
+  .action { font-size: 12px; }
+}

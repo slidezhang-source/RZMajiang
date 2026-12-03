@@ -1,0 +1,18 @@
+.scene {position:absolute;left:-8%;top:-27%;width:116%;height:135%;overflow:visible;filter:drop-shadow(0 3px 3px #061e2a);}
+.moon {transform-origin:155px 93px;animation:moon 1600ms cubic-bezier(.2,.75,.2,1) both;filter:drop-shadow(0 0 4px #c3ecff55);}
+.halo {animation:light 3000ms both;}
+.suspension {transform-origin:0 0;animation:suspend 2300ms 650ms both;}
+.tileLight {animation:light 1800ms 1300ms both;}
+.stars {animation:light 2500ms 700ms both;}
+.ornate .moon {filter:drop-shadow(0 0 6px #92f0ca66);}
+.orbit {transform-origin:158px 100px;animation:orbit 2200ms both;}
+.sheen {animation:sheen 2400ms 900ms both;}
+.frameGlow {filter:drop-shadow(0 0 3px #c5f9cd);}
+.spark {animation:twinkle 2200ms calc(900ms + var(--i)*65ms) both;}
+@keyframes orbit {from{opacity:0;transform:scale(.7) rotate(-22deg);} to{opacity:.65;transform:none;}}
+@keyframes sheen {from{opacity:0;transform:translateX(0);} 25%{opacity:.8;} to{opacity:0;transform:translateX(180px);}}
+@keyframes twinkle {0%,100%{opacity:0;} 35%,65%{opacity:1;} 50%{opacity:.4;}}
+@keyframes moon {from{opacity:0;transform:translateY(12px) rotate(-12deg) scale(.85);} to{opacity:1;transform:none;}}
+@keyframes suspend {0%{opacity:0;transform:rotate(-13deg);} 25%{opacity:1;transform:rotate(9deg);} 50%{transform:rotate(-5deg);} 75%{transform:rotate(2deg);} 100%{opacity:1;transform:none;}}
+@keyframes light {0%{opacity:0;} 45%{opacity:1;} 100%{opacity:.65;}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important;}.sheen,.spark{display:none;}}

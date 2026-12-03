@@ -1,0 +1,47 @@
+{
+  "name": "rzmajiang",
+  "version": "0.1.0",
+  "description": "贵州捉鸡麻将游戏引擎",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "bin": {
+    "rzmajiang": "./dist/cli.js"
+  },
+  "scripts": {
+    "start": "node scripts/start-mahjong.mjs",
+    "start:fake": "node scripts/start-mahjong.mjs --fake",
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "agent:start": "node dist/agent-server.js",
+    "online:start": "node dist/server.js",
+    "server:deploy": "bash ./deploy.sh",
+    "server:start": "bash ./deploy.sh start",
+    "server:stop": "bash ./deploy.sh stop",
+    "server:restart": "bash ./deploy.sh restart",
+    "server:status": "bash ./deploy.sh status",
+    "server:logs": "bash ./deploy.sh logs",
+    "test:agent:live": "node scripts/test-agent-live.mjs",
+    "seed:find": "npm run build && node scripts/find-opening-baoting-seed.mjs",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^26.1.2",
+    "@types/ws": "^8.18.1",
+    "jsdom": "^26.1.0",
+    "tsup": "^8.0.0",
+    "typescript": "^5.4.0",
+    "vitest": "^2.0.0"
+  },
+  "dependencies": {
+    "json5": "^2.2.3",
+    "ws": "^8.21.3"
+  }
+}

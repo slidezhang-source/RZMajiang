@@ -1,0 +1,36 @@
+.effect { width: min(100%, 192px); text-align: center; }
+.scene { position: relative; width: 100%; aspect-ratio: 192 / 135; perspective: 650px; }
+.painting { width: 100%; height: 100%; display: block; animation: ink 900ms ease-out both; }
+.bloom { transform-origin: 0 0; animation: bloom 770ms 240ms cubic-bezier(.2,.75,.32,1) both; }
+.travel { position: absolute; left: 38%; top: 20%; width: 24%; aspect-ratio: 80/104; }
+.turn,.face,.back { width:100%; height:100%; }
+.turn { position:relative; transform-style:preserve-3d; }
+.face,.back { position:absolute; inset:0; backface-visibility:hidden; border-radius:8%; box-shadow:0 2px 0 #9b9c82,0 4px 7px #09271f80; }
+.back { transform:rotateY(180deg); }
+.effect strong { display:block; font:600 clamp(16px,1.7vw,23px)/1.3 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.1em; color:#f0dfb5; text-shadow:0 2px 4px #10291f; animation:ink 400ms 500ms both; }
+.discard strong { color:#e1b8a6; }
+.receive .travel { animation: arrive 830ms 260ms cubic-bezier(.22,.58,.26,1) both; }
+.zimo .turn { animation: flip 900ms ease-in-out both; }
+.zimo .travel { animation: lift 940ms ease-out both; }
+.discard .travel { animation: send 750ms ease-in both; }
+.discard .painting { animation: recede 1150ms ease both; }
+.discard .bloom { animation: bow 650ms 240ms ease-out both; }
+.plum { --arc:-12px; --tilt:-8deg; }
+.orchid { --arc:-4px; --tilt:10deg; }
+.lotus { --arc:6px; --tilt:-2deg; }
+.water { transform-origin:96px 109px; animation:ripple 1200ms ease-out both; }
+@keyframes ink { from {opacity:0} to {opacity:1} }
+@keyframes bloom { from {opacity:.2;transform:scale(.55) rotate(-7deg)} to {opacity:1;transform:none} }
+@keyframes bow { to {transform:rotate(12deg) scale(.86)} }
+@keyframes recede { 0%,22% {opacity:.9} to {opacity:.55;filter:saturate(.65)} }
+@keyframes ripple { from {opacity:.15;transform:scale(.62)} to {opacity:.8;transform:none} }
+@keyframes send { 0%,26% {opacity:1;transform:none} to {opacity:0;transform:translate(48%,var(--arc)) rotate(var(--tilt))} }
+@keyframes arrive { from {opacity:0;transform:translate(-50%,var(--arc)) rotate(var(--tilt))} to {opacity:1;transform:none} }
+@keyframes lift { from {opacity:0;transform:translateY(14px)} 55% {opacity:1;transform:translateY(-4px)} to {transform:none} }
+@keyframes flip { 0%,12% {transform:rotateY(180deg)} to {transform:rotateY(0)} }
+@media(prefers-reduced-motion:reduce) {
+  .effect * { animation:none!important; }
+  .discard .painting,.discard .travel {opacity:.65}
+}
+.petalfall { transform-origin:150px 52px; animation:fall 880ms 130ms ease-out both; }
+@keyframes fall { to { transform:translate(9px,30px) rotate(32deg); opacity:.25; } }

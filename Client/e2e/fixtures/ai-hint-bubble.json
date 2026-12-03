@@ -1,0 +1,627 @@
+{
+  "hu": {
+    "round": {
+      "version": 1,
+      "sessionId": "rzw-22-seed-2",
+      "options": {
+        "seed": 2,
+        "humanSeat": 1
+      },
+      "start": {
+        "seed": 2,
+        "humanSeat": 1
+      },
+      "commands": [
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tiao","rank":9}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":5}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tiao","rank":5}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":2}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":9}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tong","rank":2}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":9}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":7}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":4}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tong","rank":9}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tong","rank":6}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tong","rank":3}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tong","rank":2}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tong","rank":1}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tong","rank":2}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tiao","rank":2}}},
+        {"type":"play","playerId":3,"action":{"type":"peng","discard":{"suit":"tiao","rank":2},"respondingTo":{"playerId":1,"card":{"suit":"tiao","rank":2}}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tiao","rank":3}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":5}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":8}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":9}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":1}}},
+        {"type":"play","playerId":2,"action":{"type":"peng","discard":{"suit":"wan","rank":1},"respondingTo":{"playerId":3,"card":{"suit":"wan","rank":1}}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tiao","rank":3}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":2}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tong","rank":1}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":6}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tong","rank":3}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":6}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":8}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":2}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tiao","rank":8}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":3}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":4}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tiao","rank":3}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tiao","rank":5}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tong","rank":7}}}
+      ],
+      "playerDecisionConfigs": {
+        "0": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "1": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "2": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "3": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        }
+      },
+      "trusteeship": false
+    },
+    "decision": {
+      "decisionId": 38,
+      "playerId": 0,
+      "phase": "discard",
+      "hand": [
+        {
+          "suit": "wan",
+          "rank": 3
+        },
+        {
+          "suit": "wan",
+          "rank": 4
+        },
+        {
+          "suit": "wan",
+          "rank": 5
+        },
+        {
+          "suit": "tiao",
+          "rank": 1
+        },
+        {
+          "suit": "tiao",
+          "rank": 2
+        },
+        {
+          "suit": "tiao",
+          "rank": 3
+        },
+        {
+          "suit": "tiao",
+          "rank": 6
+        },
+        {
+          "suit": "tiao",
+          "rank": 7
+        },
+        {
+          "suit": "tiao",
+          "rank": 8
+        },
+        {
+          "suit": "tong",
+          "rank": 1
+        },
+        {
+          "suit": "tong",
+          "rank": 1
+        },
+        {
+          "suit": "tong",
+          "rank": 7
+        },
+        {
+          "suit": "tong",
+          "rank": 8
+        },
+        {
+          "suit": "tong",
+          "rank": 9
+        }
+      ],
+      "availableActions": [
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 3
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 4
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 5
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 1
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 2
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 3
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 6
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 7
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 8
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 1
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 7
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 8
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 9
+          }
+        },
+        {
+          "type": "hu",
+          "card": {
+            "suit": "tiao",
+            "rank": 7
+          },
+          "source": "self_draw"
+        }
+      ]
+    },
+    "action": {
+      "type": "hu"
+    },
+    "label": "建议胡牌"
+  },
+  "discard": {
+    "round": {
+      "version": 1,
+      "sessionId": "rzw-22-seed-8",
+      "options": {
+        "seed": 8,
+        "humanSeat": 1
+      },
+      "start": {
+        "seed": 8,
+        "humanSeat": 1
+      },
+      "commands": [],
+      "playerDecisionConfigs": {
+        "0": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "1": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "2": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "3": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        }
+      },
+      "trusteeship": false
+    },
+    "decision": {
+      "decisionId": 1,
+      "playerId": 0,
+      "phase": "discard",
+      "hand": [
+        {
+          "suit": "wan",
+          "rank": 1
+        },
+        {
+          "suit": "wan",
+          "rank": 3
+        },
+        {
+          "suit": "wan",
+          "rank": 3
+        },
+        {
+          "suit": "wan",
+          "rank": 8
+        },
+        {
+          "suit": "wan",
+          "rank": 9
+        },
+        {
+          "suit": "tiao",
+          "rank": 1
+        },
+        {
+          "suit": "tiao",
+          "rank": 4
+        },
+        {
+          "suit": "tiao",
+          "rank": 6
+        },
+        {
+          "suit": "tiao",
+          "rank": 7
+        },
+        {
+          "suit": "tiao",
+          "rank": 8
+        },
+        {
+          "suit": "tong",
+          "rank": 1
+        },
+        {
+          "suit": "tong",
+          "rank": 2
+        },
+        {
+          "suit": "tong",
+          "rank": 7
+        },
+        {
+          "suit": "tong",
+          "rank": 7
+        }
+      ],
+      "availableActions": [
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 1
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 3
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 8
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "wan",
+            "rank": 9
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 1
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 4
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 6
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 7
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tiao",
+            "rank": 8
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 1
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 2
+          }
+        },
+        {
+          "type": "discard",
+          "card": {
+            "suit": "tong",
+            "rank": 7
+          }
+        }
+      ]
+    },
+    "action": {
+      "type": "discard",
+      "card": {
+        "suit": "wan",
+        "rank": 9
+      }
+    },
+    "label": "建议打出 九万"
+  },
+  "response": {
+    "round": {
+      "version": 1,
+      "sessionId": "rzw-22-seed-9",
+      "options": {
+        "seed": 9,
+        "humanSeat": 1
+      },
+      "start": {
+        "seed": 9,
+        "humanSeat": 1
+      },
+      "commands": [
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tiao","rank":8}}},
+        {"type":"play","playerId":2,"action":{"type":"peng","discard":{"suit":"tiao","rank":8},"respondingTo":{"playerId":0,"card":{"suit":"tiao","rank":8}}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tong","rank":4}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tong","rank":1}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tiao","rank":1}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tong","rank":2}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":1}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tiao","rank":2}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tiao","rank":7}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tiao","rank":3}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":1}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":2}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":2}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":8}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":3}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tiao","rank":2}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":8}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tiao","rank":1}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tong","rank":9}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":3}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":7}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tiao","rank":9}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"tiao","rank":3}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tong","rank":9}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"wan","rank":6}}},
+        {"type":"play","playerId":1,"action":{"type":"peng","discard":{"suit":"wan","rank":6},"respondingTo":{"playerId":0,"card":{"suit":"wan","rank":6}}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":4}}},
+        {"type":"play","playerId":0,"action":{"type":"peng","discard":{"suit":"wan","rank":4},"respondingTo":{"playerId":1,"card":{"suit":"wan","rank":4}}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tong","rank":1}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tong","rank":9}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":8}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tiao","rank":5}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tong","rank":4}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"wan","rank":5}}},
+        {"type":"play","playerId":2,"action":{"type":"discard","card":{"suit":"wan","rank":3}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"tiao","rank":3}}},
+        {"type":"play","playerId":0,"action":{"type":"discard","card":{"suit":"tong","rank":9}}},
+        {"type":"play","playerId":1,"action":{"type":"discard","card":{"suit":"tong","rank":7}}},
+        {"type":"play","playerId":3,"action":{"type":"peng","discard":{"suit":"tong","rank":7},"respondingTo":{"playerId":1,"card":{"suit":"tong","rank":7}}}},
+        {"type":"play","playerId":3,"action":{"type":"discard","card":{"suit":"wan","rank":9}}}
+      ],
+      "playerDecisionConfigs": {
+        "0": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "1": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "2": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        },
+        "3": {
+          "profile": "balanced",
+          "decisionMode": "algorithm",
+          "algorithmRuleSet": "guizhou",
+          "strategyVersion": "guizhou-balanced-v1"
+        }
+      },
+      "trusteeship": false
+    },
+    "decision": {
+      "decisionId": 41,
+      "playerId": 0,
+      "phase": "response",
+      "hand": [
+        {
+          "suit": "wan",
+          "rank": 9
+        },
+        {
+          "suit": "wan",
+          "rank": 9
+        },
+        {
+          "suit": "wan",
+          "rank": 9
+        },
+        {
+          "suit": "tiao",
+          "rank": 4
+        },
+        {
+          "suit": "tiao",
+          "rank": 5
+        },
+        {
+          "suit": "tong",
+          "rank": 2
+        },
+        {
+          "suit": "tong",
+          "rank": 3
+        },
+        {
+          "suit": "tong",
+          "rank": 4
+        },
+        {
+          "suit": "tong",
+          "rank": 5
+        },
+        {
+          "suit": "tong",
+          "rank": 5
+        }
+      ],
+      "availableActions": [
+        {
+          "type": "ming_gang",
+          "discard": {
+            "suit": "wan",
+            "rank": 9
+          },
+          "respondingTo": {
+            "playerId": 3,
+            "card": {
+              "suit": "wan",
+              "rank": 9
+            }
+          }
+        },
+        {
+          "type": "peng",
+          "discard": {
+            "suit": "wan",
+            "rank": 9
+          },
+          "respondingTo": {
+            "playerId": 3,
+            "card": {
+              "suit": "wan",
+              "rank": 9
+            }
+          }
+        },
+        {
+          "type": "pass"
+        }
+      ]
+    },
+    "action": {
+      "type": "peng",
+      "discard": {
+        "suit": "wan",
+        "rank": 9
+      },
+      "respondingTo": {
+        "playerId": 3,
+        "card": {
+          "suit": "wan",
+          "rank": 9
+        }
+      }
+    },
+    "label": "建议碰 九万"
+  }
+}

@@ -1,0 +1,4 @@
+.art { display: block; width: 100%; overflow: visible; filter: drop-shadow(0 3px 3px #062a2470); }
+.blade { transform-origin: 124px 88px; animation: sweep 500ms 330ms ease-out both; }
+@keyframes sweep { from { transform: rotate(-17deg); } to { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .blade { animation: none; } }

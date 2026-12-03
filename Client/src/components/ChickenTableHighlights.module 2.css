@@ -1,0 +1,152 @@
+.anchor {
+  position: absolute;
+  inset: 0;
+  z-index: 27;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.goldParticleField {
+  position: absolute;
+  pointer-events: none;
+}
+
+.goldParticleField i {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: var(--particle-color);
+  box-shadow: 0 0 2px .5px var(--particle-color), 0 0 5px 1px rgba(220, 52, 35, .55);
+  opacity: 0;
+  animation: tableGoldParticle var(--particle-duration) var(--particle-delay) cubic-bezier(.18, .68, .24, 1) both;
+}
+
+/* 描边直接画在牌面元素内部，旋转与缩放时始终和牌的边缘完全一致。 */
+:global([data-game-table] [data-table-tile="true"][data-caught-ji="true"]) {
+  position: relative;
+  z-index: 8;
+  box-sizing: border-box;
+}
+
+/* 有效计分鸡：明亮金色。 */
+:global([data-game-table] [data-table-tile="true"][data-caught-ji-status="scoring"]) {
+  box-shadow:
+    inset 0 0 0 2px #f2cf72,
+    inset 0 0 10px rgba(255, 221, 126, .34),
+    0 0 12px 4px rgba(222, 176, 69, .68) !important;
+  filter: brightness(1.1) saturate(1.12) drop-shadow(0 0 4px rgba(241, 193, 76, .68));
+}
+
+/* 未听者的明牌鸡反赔：压暗、去色，不发光。 */
+:global([data-game-table] [data-table-tile="true"][data-caught-ji-status="reverse"]) {
+  box-shadow:
+    inset 0 0 0 2px #272a29,
+    inset 0 0 9px rgba(0, 0, 0, .72),
+    0 0 0 1px rgba(6, 10, 9, .82) !important;
+  filter: grayscale(.72) brightness(.57) contrast(.94);
+}
+
+/* 金鸡：与结算面板一致的无边框红金柔光。 */
+:global([data-game-table] [data-table-tile="true"][data-caught-ji-status="gold"]) {
+  box-shadow:
+    inset 0 0 7px rgba(255, 204, 84, .38),
+    inset 0 -5px 9px rgba(177, 36, 27, .2),
+    0 0 6px 2px rgba(255, 202, 74, .4),
+    0 0 15px 6px rgba(194, 42, 31, .54) !important;
+  filter: brightness(1.08) saturate(1.18) sepia(.06) drop-shadow(0 0 3px rgba(184, 39, 29, .72));
+  animation: goldChickenSparkle var(--gold-cycle, 1450ms) var(--gold-phase, 0ms) ease-in-out infinite;
+}
+
+:global([data-game-table] [data-table-tile="true"][data-caught-ji-status="scoring"][data-caught-ji-animate="true"]) {
+  animation: catchScoringChicken 440ms cubic-bezier(.16, .78, .18, 1) both;
+}
+
+:global([data-game-table] [data-table-tile="true"][data-caught-ji-status="reverse"][data-caught-ji-animate="true"]) {
+  animation: catchReverseChicken 360ms ease-out both;
+}
+
+:global([data-game-table] [data-table-tile="true"][data-caught-ji-status="gold"][data-caught-ji-animate="true"]) {
+  animation:
+    catchGoldChicken 480ms cubic-bezier(.16, .78, .18, 1) both,
+    goldChickenSparkle var(--gold-cycle, 1450ms) var(--gold-phase, 480ms) ease-in-out infinite;
+}
+
+@keyframes catchScoringChicken {
+  0% {
+    box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent;
+    filter: brightness(1) saturate(1);
+  }
+  52% {
+    box-shadow:
+      inset 0 0 0 3px #ffe49a,
+      inset 0 0 14px rgba(255, 224, 137, .52),
+      0 0 18px 8px rgba(226, 178, 62, .85);
+    filter: brightness(1.2) saturate(1.22) drop-shadow(0 0 6px rgba(245, 196, 72, .82));
+  }
+}
+
+@keyframes catchReverseChicken {
+  0% {
+    box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent;
+    filter: grayscale(0) brightness(1);
+  }
+  62% {
+    box-shadow: inset 0 0 0 3px #151817, inset 0 0 13px rgba(0, 0, 0, .82);
+    filter: grayscale(.82) brightness(.48);
+  }
+}
+
+@keyframes catchGoldChicken {
+  0% {
+    box-shadow: inset 0 0 0 0 transparent, 0 0 0 0 transparent;
+    filter: brightness(1) saturate(1);
+  }
+  52% {
+    box-shadow:
+      inset 0 0 9px rgba(255, 221, 125, .55),
+      inset 0 -6px 11px rgba(180, 37, 27, .3),
+      0 0 8px 3px rgba(255, 211, 86, .55),
+      0 0 21px 9px rgba(216, 52, 36, .82);
+    filter: brightness(1.24) saturate(1.32) sepia(.12) drop-shadow(0 0 7px rgba(237, 78, 39, .9));
+  }
+}
+
+@keyframes goldChickenSparkle {
+  0%, 34%, 100% {
+    box-shadow:
+      inset 0 0 7px rgba(255, 204, 84, .34),
+      inset 0 -5px 9px rgba(177, 36, 27, .18),
+      0 0 3px 1px rgba(255, 202, 74, .26),
+      0 0 8px 3px rgba(173, 36, 29, .38);
+    filter: brightness(1.02) saturate(1.08) sepia(.04) drop-shadow(0 0 1px rgba(184, 39, 29, .58));
+  }
+  18%, 58%, 72% {
+    box-shadow:
+      inset 0 0 9px rgba(255, 218, 112, .5),
+      inset 0 -6px 10px rgba(196, 42, 29, .27),
+      0 0 9px 4px rgba(255, 221, 111, .68),
+      0 0 22px 10px rgba(216, 52, 36, .88);
+    filter: brightness(1.28) saturate(1.38) sepia(.14) drop-shadow(0 0 9px rgba(237, 78, 39, .96));
+  }
+}
+
+@keyframes tableGoldParticle {
+  0% { opacity: 0; translate: 0 0; scale: .2; }
+  24% { opacity: .95; scale: 1; }
+  68% { opacity: .65; scale: .72; }
+  100% { opacity: 0; translate: var(--particle-dx) var(--particle-dy); scale: .08; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :global([data-game-table] [data-table-tile="true"][data-caught-ji-status="scoring"][data-caught-ji-animate="true"]),
+  :global([data-game-table] [data-table-tile="true"][data-caught-ji-status="reverse"][data-caught-ji-animate="true"]) {
+    animation: none !important;
+  }
+
+  :global([data-game-table] [data-table-tile="true"][data-caught-ji-status="gold"]) {
+    animation: goldChickenSparkle var(--gold-cycle, 1800ms) var(--gold-phase, 0ms) ease-in-out infinite !important;
+  }
+}

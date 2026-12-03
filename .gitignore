@@ -1,0 +1,13 @@
+node_modules/
+dist/
+.env.local
+.env.*.local
+.superpowers/
+.worktrees/
+.runtime/
+
+# Offline evaluation inputs and raw outputs; keep reports and their chart assets.
+artifacts/*.json
+artifacts/**/*.json
+artifacts/**/.DS_Store
+artifacts/**/.claude/

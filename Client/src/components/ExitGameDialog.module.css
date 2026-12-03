@@ -1,0 +1,12 @@
+.overlay { position:fixed; inset:0; z-index:150; display:grid; place-items:center; padding:18px; box-sizing:border-box; background:#061916c9; backdrop-filter:blur(5px); animation:fadeIn .18s ease both; }
+.dialog { width:min(430px,100%); padding:25px; box-sizing:border-box; color:#f4eddb; border:1px solid #d6ba7e4a; border-radius:15px; background:linear-gradient(145deg,#173c36,#0e2b27); box-shadow:0 24px 80px #0009; }
+.eyebrow { color:#d6ba7e; font-size:9px; letter-spacing:.18em; }
+.dialog h2 { margin:8px 0 9px; font:600 24px/1.3 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.04em; }
+.dialog p { margin:0; color:#a1b5ac; font-size:12px; line-height:1.7; }
+.actions { display:flex; justify-content:flex-end; gap:9px; margin-top:22px; }
+.actions button { min-height:38px; padding:0 15px; border-radius:8px; cursor:pointer; font-size:12px; }
+.cancel { color:#cbd8d1; border:1px solid #526d61; background:#ffffff05; }
+.confirm { color:#ffe6dc; border:1px solid #a96b60; background:#7d3f3866; }
+.cancel:hover { color:#f0d898; border-color:#a88f5f; }.confirm:hover { background:#934c437d; }
+@keyframes fadeIn { from {opacity:0} to {opacity:1} }
+

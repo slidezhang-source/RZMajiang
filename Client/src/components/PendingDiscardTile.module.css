@@ -1,0 +1,88 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: 14;
+  pointer-events: none;
+}
+
+.pending {
+  --entry-x: 0px;
+  --entry-y: 0px;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.top,
+.bottom {
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.left,
+.right {
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.top { top: 58px; --entry-y: -18px; }
+.right { right: 58px; --entry-x: 18px; }
+.bottom { bottom: 58px; --entry-y: 18px; }
+.left { left: 58px; --entry-x: -18px; }
+
+.motion {
+  position: relative;
+  width: clamp(50px, 4.2vw, 64px);
+  aspect-ratio: 32 / 43;
+}
+
+.waiting .motion {
+  animation: discardEnter 220ms cubic-bezier(.2, .85, .25, 1.2) both,
+    discardFloat 900ms 220ms ease-in-out infinite alternate;
+}
+
+.claimed .motion {
+  animation: discardClaim 280ms cubic-bezier(.22, .72, .24, 1) both;
+}
+
+.motion img {
+  position: relative;
+  z-index: 2;
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 5px;
+  box-sizing: border-box;
+  object-fit: fill;
+}
+
+.top img { rotate: 180deg; }
+.left img { rotate: 90deg; }
+.right img { rotate: -90deg; }
+
+@keyframes discardEnter {
+  from { opacity: 0; transform: translate(var(--entry-x), var(--entry-y)) scale(.62); }
+  to { opacity: 1; transform: translate(0, 0) scale(1); }
+}
+
+@keyframes discardFloat {
+  from { transform: translateY(-2px); }
+  to { transform: translateY(3px); }
+}
+
+@keyframes discardClaim {
+  from { opacity: 1; transform: translate(0, 0) scale(1); filter: brightness(1); }
+  to { opacity: 0; transform: translateY(-7px) scale(1.14); filter: brightness(1.28); }
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .motion { width: clamp(40px, 4vw, 52px); }
+  .top { top: 28px; }
+  .right { right: 20px; }
+  .bottom { bottom: 28px; }
+  .left { left: 20px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waiting .motion, .claimed .motion { animation-duration: 1ms; animation-iteration-count: 1; }
+}

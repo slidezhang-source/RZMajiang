@@ -1,0 +1,34 @@
+.panel{position:relative;min-width:0;max-width:100%;color:#f4e7c6;text-align:center;z-index:30;display:flex;flex-direction:column;align-items:center}
+.panel h2{font-size:13px;margin:0 0 3px;color:#f6d78f}
+.panel p{font-size:12px;margin:2px 0;color:#c0cabc}
+.panel>div:has([data-card-zone="hand"]){order:5;margin-top:20px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin-top:4px}
+.actions button{padding:6px 12px;border-radius:6px;background:#d5b879;color:#102e27;border:0;font:inherit;font-size:12px;cursor:pointer}
+.actions button:disabled{opacity:.4;cursor:default}
+.actions button:last-child{background:#f4d28c;font-weight:700}
+.message{color:#dabb85;font-size:12px;min-height:16px;max-width:80vw;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.animation{position:absolute;inset:0;pointer-events:none;z-index:70;color:#f9de9f}
+.animation svg{width:100%;height:100%;overflow:visible}
+.animation strong{position:absolute;top:43%;left:50%;transform:translateX(-50%);font-size:22px;padding:10px 20px;border-radius:24px;background:#082d27dc;box-shadow:0 0 25px #e8cf8d33;white-space:nowrap;animation:titleFade 2800ms both}
+.route{animation:routeFade 1500ms both}
+.trail{fill:none;stroke:#efd08d;stroke-width:3;stroke-dasharray:9 9;opacity:.55}
+.route[data-direction="-1"] .trail{stroke:#83d9eb}
+.route[data-direction="2"] .trail{stroke:#e8b8fc;stroke-width:5}
+.packet rect{fill:#24664f;stroke:#e7d29b;stroke-width:2}
+.packet text{fill:#ffedbe;font-size:23px;font-weight:bold}
+.exchangeHand{--tile-w:var(--hand-tile-width,56px);--tile-h:var(--hand-tile-height,75px);position:relative;width:calc(var(--count)*var(--tile-w));height:var(--tile-h);margin:28px 0 8px}
+.exchangeHand img{position:absolute;left:0;bottom:0;width:var(--tile-w);height:var(--tile-h);border-radius:4px;box-sizing:border-box;transform:translateX(calc(var(--from)*var(--tile-w)))}
+.kept{animation:keptInsert 2800ms both}
+.incoming{z-index:2;border:2px solid #f4d28c;box-shadow:0 0 12px #efce8755;animation:receiveInsert 2800ms both}
+.outgoing{z-index:3;animation:sendAway 500ms both}
+.receivedLabel{position:absolute;bottom:calc(100% + 48px);left:50%;transform:translateX(-50%);font-size:12px;color:#f4d28c;white-space:nowrap;animation:receivedLabel 2800ms both}
+@keyframes sendAway{0%{opacity:1;transform:translate(calc(var(--from)*var(--tile-w)),-16px)}100%{opacity:0;transform:translate(calc(var(--from)*var(--tile-w)),-100px) scale(.7)}}
+@keyframes keptInsert{0%,14%{transform:translateX(calc(var(--origin)*var(--tile-w)))}28%,65%{transform:translateX(calc(var(--from)*var(--tile-w)))}92%,100%{transform:translateX(calc(var(--to)*var(--tile-w)))}}
+@keyframes receiveInsert{0%,43%{opacity:0;transform:translate(calc(var(--from)*var(--tile-w)),-95px)}54%,67%{opacity:1;transform:translate(calc(var(--from)*var(--tile-w)),-28px)}83%{transform:translate(calc(var(--to)*var(--tile-w)),-28px);border-color:#f4d28c}96%,100%{opacity:1;transform:translate(calc(var(--to)*var(--tile-w)),0);border-color:transparent;box-shadow:none}}
+@keyframes routeFade{0%,8%{opacity:0}18%,85%{opacity:1}100%{opacity:0}}
+@keyframes titleFade{0%{opacity:0}10%,50%{opacity:1}64%,100%{opacity:0}}
+@keyframes receivedLabel{0%,44%{opacity:0}54%,70%{opacity:1}85%,100%{opacity:0}}
+@media(max-width:900px),(max-height:600px){.exchangeHand{--tile-w:var(--rack-width);--tile-h:var(--rack-height)}.panel h2{font-size:11px}.panel p,.message{font-size:10px}.panel>div:has([data-card-zone="hand"]){margin-top:17px}.animation strong{font-size:16px}.actions{gap:5px}.actions button{padding:4px 9px;font-size:11px}}
+
+@media(prefers-reduced-motion:reduce){.packet{display:none}.outgoing{display:none}.kept{animation:none;transform:translateX(calc(var(--to)*var(--tile-w)))}.incoming{animation:receiveReduced 2800ms both}.route{animation:none;opacity:.3}}
+@keyframes receiveReduced{0%,43%{opacity:0;transform:translate(calc(var(--to)*var(--tile-w)),-18px)}54%,80%{opacity:1;transform:translate(calc(var(--to)*var(--tile-w)),-18px)}100%{transform:translate(calc(var(--to)*var(--tile-w)),0);border-color:transparent}}

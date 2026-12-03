@@ -1,0 +1,443 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink"
+     width="640" height="900" viewBox="0 0 640 900" role="img" aria-labelledby="title desc">
+  <title id="title">麻将牌 · 三条</title>
+  <desc id="desc">象牙色麻将牌面上绘有三根翠绿竹节，配以金线边框与朱红印章。</desc>
+
+  <defs>
+    <linearGradient id="tileFace" x1="0" y1="0" x2="0.55" y2="1">
+      <stop offset="0" stop-color="#FFFDF6"/>
+      <stop offset="0.42" stop-color="#F9F1DD"/>
+      <stop offset="1" stop-color="#E8D7B2"/>
+    </linearGradient>
+
+    <linearGradient id="tileSide" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1A6049"/>
+      <stop offset="0.55" stop-color="#114936"/>
+      <stop offset="1" stop-color="#082E25"/>
+    </linearGradient>
+
+    <radialGradient id="faceInner" cx="46%" cy="36%" r="78%">
+      <stop offset="0" stop-color="#FFFDF7"/>
+      <stop offset="0.6" stop-color="#F8F0DC"/>
+      <stop offset="1" stop-color="#EBD9B4"/>
+    </radialGradient>
+
+    <radialGradient id="vignette" cx="50%" cy="46%" r="66%">
+      <stop offset="0.55" stop-color="#7A5B2C" stop-opacity="0"/>
+      <stop offset="1" stop-color="#7A5B2C" stop-opacity="0.16"/>
+    </radialGradient>
+
+    <radialGradient id="bambooGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0" stop-color="#F4E6B6" stop-opacity="0.42"/>
+      <stop offset="0.58" stop-color="#EBD9A4" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#E4CE97" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="caneDeep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#58AF88"/>
+      <stop offset="0.28" stop-color="#2F8866"/>
+      <stop offset="0.66" stop-color="#17614B"/>
+      <stop offset="1" stop-color="#0D4939"/>
+    </linearGradient>
+
+    <linearGradient id="caneJade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#8BD5B1"/>
+      <stop offset="0.3" stop-color="#5AB184"/>
+      <stop offset="0.7" stop-color="#2F805F"/>
+      <stop offset="1" stop-color="#1B5C47"/>
+    </linearGradient>
+
+    <linearGradient id="caneRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#F1906D"/>
+      <stop offset="0.28" stop-color="#D85B3F"/>
+      <stop offset="0.68" stop-color="#A62F24"/>
+      <stop offset="1" stop-color="#761C17"/>
+    </linearGradient>
+
+    <linearGradient id="nodeDeep" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#3B8769"/>
+      <stop offset="0.45" stop-color="#1A5B45"/>
+      <stop offset="1" stop-color="#0A3529"/>
+    </linearGradient>
+
+    <linearGradient id="nodeJade" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#63B58C"/>
+      <stop offset="0.45" stop-color="#2E7A5C"/>
+      <stop offset="1" stop-color="#174E3C"/>
+    </linearGradient>
+
+    <linearGradient id="nodeRed" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#C94E35"/>
+      <stop offset="0.45" stop-color="#93261D"/>
+      <stop offset="1" stop-color="#62140F"/>
+    </linearGradient>
+
+    <linearGradient id="leafGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2B7554"/>
+      <stop offset="0.55" stop-color="#58AC7C"/>
+      <stop offset="1" stop-color="#2C7A55"/>
+    </linearGradient>
+
+    <filter id="tileShadow" x="-25%" y="-20%" width="150%" height="155%">
+      <feDropShadow dx="0" dy="18" stdDeviation="18" flood-color="#0B2A20" flood-opacity="0.30"/>
+    </filter>
+
+    <filter id="caneShadow" x="-25%" y="-20%" width="150%" height="150%">
+      <feDropShadow dx="0" dy="7" stdDeviation="7" flood-color="#0A3B2D" flood-opacity="0.20"/>
+    </filter>
+
+    <clipPath id="faceClip">
+      <rect x="66" y="62" width="508" height="746" rx="30"/>
+    </clipPath>
+  </defs>
+
+  <!-- ===== 牌身 ===== -->
+  <g filter="url(#tileShadow)">
+    <rect x="58" y="60" width="552" height="790" rx="46" fill="#082E25"/>
+    <rect x="52" y="54" width="552" height="790" rx="46" fill="url(#tileSide)"/>
+    <rect x="44" y="40" width="552" height="790" rx="46" fill="url(#tileFace)"/>
+  </g>
+
+  <!-- 牌面倒角 -->
+  <rect x="45.4" y="41.4" width="549.2" height="787.2" rx="45" fill="none"
+        stroke="#FFFFFF" stroke-width="1.6" opacity="0.72"/>
+  <rect x="48" y="44" width="544" height="782" rx="43" fill="none"
+        stroke="#B79A63" stroke-width="1" opacity="0.38"/>
+
+  <!-- 牌面内区 -->
+  <rect x="66" y="62" width="508" height="746" rx="30" fill="url(#faceInner)"/>
+
+  <g clip-path="url(#faceClip)">
+    <rect x="66" y="62" width="508" height="746" fill="url(#vignette)"/>
+    <circle cx="320" cy="410" r="212" fill="url(#bambooGlow)"/>
+    <circle cx="320" cy="410" r="203" fill="none" stroke="#D5AE5C" stroke-width="1"
+            opacity="0.20"/>
+    <circle cx="320" cy="410" r="196" fill="none" stroke="#D5AE5C" stroke-width="0.7"
+            opacity="0.12"/>
+  </g>
+
+  <!-- 内框 -->
+  <rect x="78" y="74" width="484" height="722" rx="23" fill="none"
+        stroke="#1C6047" stroke-width="3"/>
+  <rect x="86" y="82" width="468" height="706" rx="17" fill="none"
+        stroke="#C9A052" stroke-width="1.4" opacity="0.8"/>
+  <rect x="91" y="87" width="458" height="696" rx="14" fill="none"
+        stroke="#1C6047" stroke-width="0.8" opacity="0.40"/>
+
+  <!-- 四角云纹 -->
+  <g fill="none" stroke="#C39A45" stroke-width="1.5" stroke-linecap="round" opacity="0.85">
+    <path d="M 89 112 L 89 89 L 112 89"/>
+    <path d="M 95 112 L 95 95 L 112 95"/>
+    <path d="M 551 89 L 528 89 L 528 112"/>
+    <path d="M 551 95 L 534 95 L 534 112"/>
+    <path d="M 89 776 L 89 799 L 112 799"/>
+    <path d="M 95 776 L 95 793 L 112 793"/>
+    <path d="M 551 799 L 528 799 L 528 776"/>
+    <path d="M 551 793 L 534 793 L 534 776"/>
+  </g>
+  <g fill="#C39A45" opacity="0.85">
+    <circle cx="113" cy="89" r="1.8"/>
+    <circle cx="527" cy="89" r="1.8"/>
+    <circle cx="113" cy="799" r="1.8"/>
+    <circle cx="527" cy="799" r="1.8"/>
+  </g>
+
+  <!-- 张数索引 -->
+
+  <g transform="translate(94 116)">
+    <rect width="36" height="36" rx="6" fill="#B73526"/>
+    <rect x="2.6" y="2.6" width="30.8" height="30.8" rx="4" fill="none"
+          stroke="#F3DDAD" stroke-width="1" opacity="0.9"/>
+    <text x="18" y="25.2" text-anchor="middle"
+          font-family="'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC',serif"
+          font-size="20" fill="#FBF2DA">三</text>
+  </g>
+
+  <!-- ===== 竹枝图案 ===== -->
+  <g filter="url(#caneShadow)">
+
+    <g transform="translate(320 278) rotate(0) scale(1.02)">
+      <path d="M -23 -96
+               C -23 -102 -13 -104 0 -104
+               C 13 -104 23 -102 23 -96
+               L 23 -46
+               C 25 -44 25 -36 23 -34
+               L 23 32
+               C 25 34 25 42 23 44
+               L 23 96
+               C 23 102 13 104 0 104
+               C -13 104 -23 102 -23 96
+               L -23 44
+               C -25 42 -25 34 -23 32
+               L -23 -34
+               C -25 -36 -25 -44 -23 -46
+               Z"
+            fill="url(#caneDeep)" stroke="#0B3A2D" stroke-width="2.2"
+            stroke-linejoin="round"/>
+
+      <!-- 竹节 -->
+      <path d="M -26 -44 Q 0 -38 26 -44 L 26 -34 Q 0 -28 -26 -34 Z"
+            fill="url(#nodeDeep)" stroke="#0B3A2D" stroke-width="1"/>
+      <path d="M -25 -43 Q 0 -37 25 -43" fill="none" stroke="#D9B76A"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M -25 -34 Q 0 -28 25 -34" fill="none" stroke="#062B21"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <path d="M -26 34 Q 0 40 26 34 L 26 44 Q 0 50 -26 44 Z"
+            fill="url(#nodeDeep)" stroke="#0B3A2D" stroke-width="1"/>
+      <path d="M -25 35 Q 0 41 25 35" fill="none" stroke="#D9B76A"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M -25 44 Q 0 50 25 44" fill="none" stroke="#062B21"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- 竹口 -->
+      <ellipse cx="0" cy="-100" rx="23" ry="7" fill="url(#caneDeep)"
+               stroke="#0B3A2D" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-100" rx="17.5" ry="5" fill="#CFDCB2"
+               stroke="#AFC795" stroke-width="0.8"/>
+      <ellipse cx="0" cy="-100" rx="9" ry="2.2" fill="#E8EBCB"/>
+      <ellipse cx="0" cy="-100" rx="3.5" ry="0.9" fill="#7C9467" opacity="0.5"/>
+      <path d="M -18 -102 Q 0 -106 18 -102" fill="none" stroke="#FFFFFF"
+            stroke-width="1.1" stroke-linecap="round" opacity="0.14"/>
+
+      <!-- 体积高光 -->
+      <rect x="-15" y="-90" width="7" height="180" rx="3.5" fill="#FFFFFF" opacity="0.12"/>
+      <rect x="-20" y="-88" width="2.2" height="176" rx="1.1" fill="#FFFFFF" opacity="0.09"/>
+      <rect x="13" y="-88" width="4" height="176" rx="2" fill="#062B21" opacity="0.20"/>
+      <ellipse cx="-10" cy="-84" rx="4.5" ry="2.2" fill="#FFFFFF" opacity="0.18"/>
+      
+      <g transform="translate(0 -39) scale(0.874 0.874)">
+        <path d="M 23 0 C 34 -3 42 -12 48 -26 C 54 -38 59 -48 64 -57"
+              fill="none" stroke="#2A7050" stroke-width="2.6" stroke-linecap="round"/>
+
+        <path d="M 61 -55 C 72 -75 92 -84 110 -80 C 96 -62 79 -52 63 -50 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 66 -52 C 81 -62 97 -73 105 -77" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.75"/>
+
+        <path d="M 49 -37 C 65 -51 85 -55 100 -49 C 86 -35 67 -28 51 -30 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 54 -34 C 69 -38 87 -45 96 -47" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 39 -21 C 49 -37 65 -45 80 -43 C 70 -28 56 -18 42 -17 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 44 -19 C 57 -29 70 -37 77 -39" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 32 -8 C 44 -20 60 -24 73 -20 C 61 -8 46 -2 33 -4 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 37 -5 C 50 -11 63 -17 69 -18" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 25 2 C 35 10 41 22 37 32 C 27 22 21 12 21 2 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+      <g transform="translate(0 39) scale(-0.522 0.522)">
+        <path d="M 23 0 C 34 -3 42 -12 48 -26 C 54 -38 59 -48 64 -57"
+              fill="none" stroke="#2A7050" stroke-width="2.6" stroke-linecap="round"/>
+
+        <path d="M 61 -55 C 72 -75 92 -84 110 -80 C 96 -62 79 -52 63 -50 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 66 -52 C 81 -62 97 -73 105 -77" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.75"/>
+
+        <path d="M 49 -37 C 65 -51 85 -55 100 -49 C 86 -35 67 -28 51 -30 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 54 -34 C 69 -38 87 -45 96 -47" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 39 -21 C 49 -37 65 -45 80 -43 C 70 -28 56 -18 42 -17 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 44 -19 C 57 -29 70 -37 77 -39" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 32 -8 C 44 -20 60 -24 73 -20 C 61 -8 46 -2 33 -4 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 37 -5 C 50 -11 63 -17 69 -18" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 25 2 C 35 10 41 22 37 32 C 27 22 21 12 21 2 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g transform="translate(235 555) rotate(-2) scale(1.02)">
+      <path d="M -23 -96
+               C -23 -102 -13 -104 0 -104
+               C 13 -104 23 -102 23 -96
+               L 23 -46
+               C 25 -44 25 -36 23 -34
+               L 23 32
+               C 25 34 25 42 23 44
+               L 23 96
+               C 23 102 13 104 0 104
+               C -13 104 -23 102 -23 96
+               L -23 44
+               C -25 42 -25 34 -23 32
+               L -23 -34
+               C -25 -36 -25 -44 -23 -46
+               Z"
+            fill="url(#caneJade)" stroke="#124B3A" stroke-width="2.2"
+            stroke-linejoin="round"/>
+
+      <!-- 竹节 -->
+      <path d="M -26 -44 Q 0 -38 26 -44 L 26 -34 Q 0 -28 -26 -34 Z"
+            fill="url(#nodeJade)" stroke="#124B3A" stroke-width="1"/>
+      <path d="M -25 -43 Q 0 -37 25 -43" fill="none" stroke="#E4C477"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M -25 -34 Q 0 -28 25 -34" fill="none" stroke="#062B21"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <path d="M -26 34 Q 0 40 26 34 L 26 44 Q 0 50 -26 44 Z"
+            fill="url(#nodeJade)" stroke="#124B3A" stroke-width="1"/>
+      <path d="M -25 35 Q 0 41 25 35" fill="none" stroke="#E4C477"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M -25 44 Q 0 50 25 44" fill="none" stroke="#062B21"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- 竹口 -->
+      <ellipse cx="0" cy="-100" rx="23" ry="7" fill="url(#caneJade)"
+               stroke="#124B3A" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-100" rx="17.5" ry="5" fill="#D7E2BA"
+               stroke="#AFC795" stroke-width="0.8"/>
+      <ellipse cx="0" cy="-100" rx="9" ry="2.2" fill="#EDF0D4"/>
+      <ellipse cx="0" cy="-100" rx="3.5" ry="0.9" fill="#7C9467" opacity="0.5"/>
+      <path d="M -18 -102 Q 0 -106 18 -102" fill="none" stroke="#FFFFFF"
+            stroke-width="1.1" stroke-linecap="round" opacity="0.14"/>
+
+      <!-- 体积高光 -->
+      <rect x="-15" y="-90" width="7" height="180" rx="3.5" fill="#FFFFFF" opacity="0.12"/>
+      <rect x="-20" y="-88" width="2.2" height="176" rx="1.1" fill="#FFFFFF" opacity="0.09"/>
+      <rect x="13" y="-88" width="4" height="176" rx="2" fill="#062B21" opacity="0.20"/>
+      <ellipse cx="-10" cy="-84" rx="4.5" ry="2.2" fill="#FFFFFF" opacity="0.18"/>
+      
+      <g transform="translate(0 -39) scale(-0.760 0.760)">
+        <path d="M 23 0 C 34 -3 42 -12 48 -26 C 54 -38 59 -48 64 -57"
+              fill="none" stroke="#2A7050" stroke-width="2.6" stroke-linecap="round"/>
+
+        <path d="M 61 -55 C 72 -75 92 -84 110 -80 C 96 -62 79 -52 63 -50 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 66 -52 C 81 -62 97 -73 105 -77" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.75"/>
+
+        <path d="M 49 -37 C 65 -51 85 -55 100 -49 C 86 -35 67 -28 51 -30 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 54 -34 C 69 -38 87 -45 96 -47" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 39 -21 C 49 -37 65 -45 80 -43 C 70 -28 56 -18 42 -17 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 44 -19 C 57 -29 70 -37 77 -39" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 32 -8 C 44 -20 60 -24 73 -20 C 61 -8 46 -2 33 -4 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 37 -5 C 50 -11 63 -17 69 -18" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 25 2 C 35 10 41 22 37 32 C 27 22 21 12 21 2 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+    </g>
+    <g transform="translate(405 555) rotate(2) scale(1.02)">
+      <path d="M -23 -96
+               C -23 -102 -13 -104 0 -104
+               C 13 -104 23 -102 23 -96
+               L 23 -46
+               C 25 -44 25 -36 23 -34
+               L 23 32
+               C 25 34 25 42 23 44
+               L 23 96
+               C 23 102 13 104 0 104
+               C -13 104 -23 102 -23 96
+               L -23 44
+               C -25 42 -25 34 -23 32
+               L -23 -34
+               C -25 -36 -25 -44 -23 -46
+               Z"
+            fill="url(#caneDeep)" stroke="#0B3A2D" stroke-width="2.2"
+            stroke-linejoin="round"/>
+
+      <!-- 竹节 -->
+      <path d="M -26 -44 Q 0 -38 26 -44 L 26 -34 Q 0 -28 -26 -34 Z"
+            fill="url(#nodeDeep)" stroke="#0B3A2D" stroke-width="1"/>
+      <path d="M -25 -43 Q 0 -37 25 -43" fill="none" stroke="#D9B76A"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M -25 -34 Q 0 -28 25 -34" fill="none" stroke="#062B21"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <path d="M -26 34 Q 0 40 26 34 L 26 44 Q 0 50 -26 44 Z"
+            fill="url(#nodeDeep)" stroke="#0B3A2D" stroke-width="1"/>
+      <path d="M -25 35 Q 0 41 25 35" fill="none" stroke="#D9B76A"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.85"/>
+      <path d="M -25 44 Q 0 50 25 44" fill="none" stroke="#062B21"
+            stroke-width="1.2" stroke-linecap="round" opacity="0.35"/>
+
+      <!-- 竹口 -->
+      <ellipse cx="0" cy="-100" rx="23" ry="7" fill="url(#caneDeep)"
+               stroke="#0B3A2D" stroke-width="1.5"/>
+      <ellipse cx="0" cy="-100" rx="17.5" ry="5" fill="#CFDCB2"
+               stroke="#AFC795" stroke-width="0.8"/>
+      <ellipse cx="0" cy="-100" rx="9" ry="2.2" fill="#E8EBCB"/>
+      <ellipse cx="0" cy="-100" rx="3.5" ry="0.9" fill="#7C9467" opacity="0.5"/>
+      <path d="M -18 -102 Q 0 -106 18 -102" fill="none" stroke="#FFFFFF"
+            stroke-width="1.1" stroke-linecap="round" opacity="0.14"/>
+
+      <!-- 体积高光 -->
+      <rect x="-15" y="-90" width="7" height="180" rx="3.5" fill="#FFFFFF" opacity="0.12"/>
+      <rect x="-20" y="-88" width="2.2" height="176" rx="1.1" fill="#FFFFFF" opacity="0.09"/>
+      <rect x="13" y="-88" width="4" height="176" rx="2" fill="#062B21" opacity="0.20"/>
+      <ellipse cx="-10" cy="-84" rx="4.5" ry="2.2" fill="#FFFFFF" opacity="0.18"/>
+      
+      <g transform="translate(0 -39) scale(0.760 0.760)">
+        <path d="M 23 0 C 34 -3 42 -12 48 -26 C 54 -38 59 -48 64 -57"
+              fill="none" stroke="#2A7050" stroke-width="2.6" stroke-linecap="round"/>
+
+        <path d="M 61 -55 C 72 -75 92 -84 110 -80 C 96 -62 79 -52 63 -50 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 66 -52 C 81 -62 97 -73 105 -77" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.75"/>
+
+        <path d="M 49 -37 C 65 -51 85 -55 100 -49 C 86 -35 67 -28 51 -30 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 54 -34 C 69 -38 87 -45 96 -47" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 39 -21 C 49 -37 65 -45 80 -43 C 70 -28 56 -18 42 -17 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 44 -19 C 57 -29 70 -37 77 -39" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 32 -8 C 44 -20 60 -24 73 -20 C 61 -8 46 -2 33 -4 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+        <path d="M 37 -5 C 50 -11 63 -17 69 -18" fill="none"
+              stroke="#E4C477" stroke-width="0.8" stroke-linecap="round" opacity="0.7"/>
+
+        <path d="M 25 2 C 35 10 41 22 37 32 C 27 22 21 12 21 2 Z"
+              fill="url(#leafGrad)" stroke="#14503D" stroke-width="1" stroke-linejoin="round"/>
+      </g>
+    </g>
+  </g>
+
+  <!-- ===== 印章 ===== -->
+  <g>
+    <rect x="279" y="742" width="82" height="44" rx="7" fill="#B73526"/>
+    <rect x="280.2" y="743.2" width="79.6" height="41.6" rx="6" fill="none"
+          stroke="#F0D9A5" stroke-width="0.8" opacity="0.55"/>
+    <rect x="284" y="747" width="72" height="34" rx="4" fill="none"
+          stroke="#F3DDAD" stroke-width="1.5" opacity="0.9"/>
+    <text x="320" y="772" text-anchor="middle"
+          font-family="'Songti SC','STSong','Noto Serif CJK SC','Source Han Serif SC',serif"
+          font-size="21" letter-spacing="2" fill="#FBF2DA">三条</text>
+  </g>
+
+  <!-- 金尘 -->
+  <g fill="#C69D4D" opacity="0.5">
+    <circle cx="145" cy="214" r="2"/>
+    <circle cx="171" cy="190" r="1.2"/>
+    <circle cx="512" cy="638" r="1.8"/>
+    <circle cx="532" cy="659" r="1.1"/>
+    <circle cx="486" cy="714" r="1.3"/>
+    <circle cx="109" cy="735" r="1.4"/>
+  </g>
+</svg>

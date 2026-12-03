@@ -1,0 +1,37 @@
+.scene { position:relative; width:210px; height:168px; pointer-events:none; animation:presence var(--effect-duration) both; }
+.sun { position:absolute; width:108px; height:108px; left:51px; top:5px; border-radius:50%; background:radial-gradient(circle,#ffebac44,#e9bf641a 60%,transparent 72%); }
+.charge .sun { animation:sunrise 2000ms both; }
+.escape .sun { display:none; }
+.ground { position:absolute; left:45px; top:119px; width:125px; height:12px; border-radius:50%; background:#062b2699; }
+.traveler { position:absolute; width:178px; height:137px; left:15px; top:0; }
+.facing { transform:scaleX(var(--face)); }
+.chicken { width:178px; height:137px; overflow:visible; filter:drop-shadow(0 3px 2px #00251c66); }
+.tile { position:absolute; left:102px; top:84px; width:23px; height:31px; border-radius:3px; box-shadow:0 2px 0 #bba368,0 3px 5px #042d2677; transform:rotate(8deg); }
+.tail { transform-origin:70px 96px; animation:tail 450ms 5 alternate ease-in-out; }
+.wing { transform-origin:102px 90px; animation:wing 430ms 5 alternate ease-in-out; }
+.legA,.legB { transform-origin:105px 116px; animation:stride 220ms 9 alternate ease-in-out; }
+.legB { animation-direction:alternate-reverse; }
+.charge .traveler { animation:charge 2300ms cubic-bezier(.2,.7,.3,1) both; }
+.escape .traveler { animation:escape 1500ms ease-in both; }
+.receive .traveler { animation:receive 1300ms 1450ms cubic-bezier(.2,.7,.3,1) both; }
+.receive .tail,.receive .wing,.receive .legA,.receive .legB { animation-delay:1450ms; }
+.receive .sun,.receive .ground { animation:arrive 600ms 1800ms both; }
+.dust { position:absolute; left:52px; top:113px; }
+.dust i { position:absolute; width:10px; height:7px; border-radius:50%; background:#ecd39b66; animation:dust 1400ms calc(var(--i)*120ms) both; }
+.receive .dust i { animation-delay:calc(1750ms + var(--i)*120ms); }
+.empty { position:absolute; top:72px; left:65px; color:#dbb69a; font:18px 'KaiTi',serif; animation:arrive 450ms 1400ms both; }
+.title { position:absolute; bottom:0; width:100%; text-align:center; color:#ffe6ac; font:800 28px/1.4 'STKaiti','KaiTi',serif; letter-spacing:.08em; text-shadow:0 2px 3px #082d23; animation:arrive 500ms 500ms both; }
+.escape .title,.receive .title { font-size:22px; }
+.escape .title { color:#e5b5a0; }
+.receive .title { animation-delay:1800ms; }
+@keyframes presence {0%{opacity:0;} 8%,89%{opacity:1;} 100%{opacity:0;}}
+@keyframes charge {0%{opacity:0;transform:translateX(-65px) rotate(-10deg);} 28%{opacity:1;transform:translate(-10px,-17px) rotate(5deg);} 48%{transform:translate(6px,0);} 62%{transform:translateY(-7px);} 78%,100%{transform:none;opacity:1;}}
+@keyframes escape {0%,15%{opacity:1;transform:none;} 35%{transform:translate(calc(var(--dx)*-.12),-8px) rotate(-5deg);} 80%{opacity:1;} 100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.6);}}
+@keyframes receive {0%{opacity:0;transform:translate(calc(var(--dx)*-1),calc(var(--dy)*-1)) scale(.6);} 25%{opacity:1;} 70%{transform:translate(0,-8px) scale(1.03);} 100%{opacity:1;transform:none;}}
+@keyframes stride {from{transform:rotate(-23deg);} to{transform:rotate(23deg);}}
+@keyframes tail {from{transform:rotate(-5deg);} to{transform:rotate(7deg);}}
+@keyframes wing {from{transform:rotate(-8deg);} to{transform:rotate(10deg);}}
+@keyframes dust {0%{opacity:0;transform:translate(0,0) scale(.3);} 35%{opacity:.7;} 100%{opacity:0;transform:translate(calc(-14px - var(--i)*8px),-14px) scale(1.7);}}
+@keyframes sunrise {from{opacity:0;transform:scale(.4);} 50%{opacity:1;transform:scale(1.15);} to{opacity:.7;transform:none;}}
+@keyframes arrive {from{opacity:0;transform:translateY(5px);} to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.scene,.scene *{animation:none!important;}.dust{display:none;}.escape .traveler{display:none;}}

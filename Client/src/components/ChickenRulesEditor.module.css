@@ -1,0 +1,30 @@
+.editor { display: grid; gap: 15px; }
+.header,.ruleSummary,.ruleCardRow { display: flex; align-items: center; gap: 14px; }
+.header { justify-content: space-between; }
+.header div,.ruleName,.options span { display: grid; gap: 4px; }
+.header strong,.ruleName strong { font: 700 18px var(--serif); }
+.header small,.ruleName small,.help,.options small { font-size: 13px; color: var(--muted); line-height: 1.5; }
+.header button,.options label { color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 4px; padding: 8px 10px; cursor: pointer; }
+.ruleCard,.ruleCardRow { border: 1px solid var(--line); border-radius: 4px 9px; }
+.ruleSummary,.ruleCardRow,.collapsible { padding: 12px; }
+.toggle { position: relative; cursor: pointer; }
+.toggle input { position: absolute; inset: 0; opacity: 0; width: 100%; cursor: pointer; }
+.toggle span { display: block; width: 34px; height: 20px; border-radius: 12px; background: #abb1a1; padding: 3px; }
+.toggle span::after { content: ''; display: block; width: 14px; height: 14px; border-radius: 50%; background: #fffbed; }
+.toggle input:checked + span { background: var(--gold); }
+.toggle input:checked + span::after { margin-left: auto; }
+.toggle input:focus-visible + span { outline: 2px solid var(--gold); outline-offset: 2px; }
+.inputShell { display: flex; align-items: center; flex: 0 0 76px; padding-right: 7px; margin-left: auto; background: var(--surface); border: 1px solid var(--line); border-radius: 4px; }
+.inputShell input { width: 100%; min-width: 0; padding: 7px; border: 0; background: transparent; color: var(--ink); }
+.inputShell small { flex: none; color: var(--muted); }
+.collapsible { border-top: 1px solid var(--line); }
+.tilePicker { display: grid; gap: 5px; max-width: 560px; }
+.suitRow { display: grid; grid-template-columns: 16px minmax(0,1fr); align-items: center; gap: 5px; }
+.suitRow > div { display: grid; grid-template-columns: repeat(9,minmax(0,1fr)); gap: 3px; }
+.suitRow button { min-width: 0; padding: 2px; background: transparent; border: 1px solid transparent; border-radius: 4px; cursor: pointer; }
+.suitRow button:hover { background: #d8ddce; }
+.suitRow .selectedTile { border-color: var(--gold); background: #ccdac2; box-shadow: inset 0 -2px var(--gold); }
+.suitRow img { display: block; width: 100%; height: 40px; object-fit: contain; }
+.options { display: flex; flex-wrap: wrap; gap: 8px; }
+.options label { display: flex; gap: 8px; align-items: center; }
+.help { margin: 8px 0 0; }

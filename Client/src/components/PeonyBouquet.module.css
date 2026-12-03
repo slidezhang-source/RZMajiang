@@ -1,0 +1,9 @@
+.bouquet {position:absolute;left:-12%;top:-26%;width:124%;height:140%;overflow:visible;filter:drop-shadow(0 3px 3px #001e22aa);}
+.foliage {transform-origin:150px 195px;animation:grow 1400ms cubic-bezier(.2,.7,.2,1) both;}
+.flower {animation:appear 1400ms var(--delay) both;}
+.petal {transform-origin:0 8px;animation:unfold 1500ms var(--delay) cubic-bezier(.18,.7,.2,1) both;}
+.pollen {animation:appear 1300ms calc(var(--delay) + 650ms) both;}
+@keyframes grow {from{opacity:0;transform:scale(.6) translateY(20px);} to{opacity:1;transform:none;}}
+@keyframes appear {from{opacity:0;} to{opacity:1;}}
+@keyframes unfold {from{opacity:0;transform:scaleX(.25) scaleY(.15);} 75%{opacity:1;transform:scale(1.04);} to{opacity:1;transform:none;}}
+@media(prefers-reduced-motion:reduce){.bouquet *{animation:none!important;}}

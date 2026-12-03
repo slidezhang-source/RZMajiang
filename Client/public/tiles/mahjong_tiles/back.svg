@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="304" height="436" viewBox="0 0 304 436">
+  <!-- 方案B 黛绿·漆金 牌背：漆绿渐变 + 描金双线框 + 金竹 + 深漆侧边 -->
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2=".4" y2="1">
+      <stop offset="0" stop-color="#2a5a47"/>
+      <stop offset=".72" stop-color="#123528"/>
+    </linearGradient>
+    <clipPath id="c"><rect width="304" height="436" rx="23"/></clipPath>
+  </defs>
+  <g clip-path="url(#c)">
+    <rect width="304" height="423" fill="url(#g)"/>
+    <rect y="423" width="304" height="13" fill="#0b241c"/>
+    <g fill="none">
+      <rect x="1.5" y="1.5" width="301" height="420" rx="21.5" stroke="#c9ae74" stroke-opacity=".53" stroke-width="3"/>
+      <rect x="8" y="8" width="288" height="407" rx="15" stroke="#16382c" stroke-width="10"/>
+      <rect x="14.5" y="14.5" width="275" height="394" rx="10" stroke="#c9ae74" stroke-opacity=".33" stroke-width="3"/>
+    </g>
+    <g transform="translate(61 60) scale(3.03)" color="#c9ae74" opacity=".9">
+      <g fill="none" stroke="currentColor" stroke-linecap="round">
+        <path d="M24 6v20M24 30v22M24 56v28" stroke-width="4.5"/>
+        <path d="M38 22v18M38 44v22" stroke-width="3.5"/>
+      </g>
+      <g fill="currentColor">
+        <path d="M24 28Q16 22 8 20Q14 26 24 28Z"/>
+        <path d="M24 30Q14 30 5 37Q15 35 24 30Z"/>
+        <path d="M24 32Q16 37 11 45Q19 40 24 32Z"/>
+        <path d="M38 42Q44 36 52 34Q46 40 38 42Z"/>
+        <path d="M38 44Q46 42 55 46Q46 48 38 44Z"/>
+        <path d="M38 46Q46 50 51 57Q44 52 38 46Z"/>
+        <path d="M24 56Q16 56 8 62Q16 60 24 56Z"/>
+        <path d="M24 58Q18 64 14 71Q20 64 24 58Z"/>
+        <path d="M38 64Q44 64 50 69Q44 68 38 64Z"/>
+      </g>
+    </g>
+  </g>
+</svg>

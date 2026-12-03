@@ -1,0 +1,276 @@
+.opponent {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.top {
+  width: 100%;
+  height: 100%;
+  justify-content: center;
+  gap: 8px;
+  padding: 4px 8px;
+  overflow: hidden;
+}
+
+.left,
+.right {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  overflow: hidden;
+  container-type: size;
+  container-name: side-seat;
+}
+
+.left {
+  align-items: flex-end;
+}
+
+.right {
+  align-items: flex-start;
+}
+
+.name {
+  font-size: 14px;
+  color: #d3dfd0;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 5px 3px;
+  background: #102d2a80;
+  min-width: 48px;
+  text-align: center;
+}
+
+.rack {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.top .rack {
+  flex-direction: row;
+}
+
+.left .rack,
+.right .rack {
+  flex: 1 1 auto;
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  overflow: hidden;
+}
+
+/* Each seat keeps exposed melds on that player's own left side. */
+.left .rack {
+  flex-direction: column-reverse;
+}
+
+.handBacks {
+  display: flex;
+  gap: 1px;
+}
+
+.handTileSlot,
+.meldTileSlot {
+  position: relative;
+  display: block;
+  flex: 0 0 auto;
+}
+
+.handTileSlot[data-dealing-tile="true"] { animation: dealIn .18s cubic-bezier(.2,.8,.3,1) both; }
+
+@keyframes dealIn {
+  from { opacity: 0; transform: translateY(-12px) scale(.88); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.handTileSlot,
+.meldTileSlot {
+  width: 32px;
+  height: 43px;
+}
+
+.left .handBacks,
+.right .handBacks {
+  flex: 0 0 auto;
+  flex-direction: column;
+  gap: 0;
+}
+
+.left .handTileSlot,
+.right .handTileSlot {
+  width: 43px;
+  height: 32.5px;
+}
+
+.backTile,
+.revealedTile {
+  width: 32px;
+  height: 43px;
+  border-radius: 2px;
+  flex: 0 0 auto;
+  display: block;
+}
+
+.backTile,
+.revealedTile,
+.meldTile {
+  rotate: var(--seat-tile-rotation);
+}
+
+.opponent [data-back-rotation] {
+  object-fit: contain;
+}
+
+:is(.left, .right) :is(.backTile, .revealedTile, .meldTile) {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  translate: -50% -50%;
+}
+
+.melds {
+  display: flex;
+  gap: 0;
+  flex-wrap: wrap;
+}
+
+.gangGroup {
+  display: flex;
+  gap: 0;
+}
+
+.gangGroup .meldTileSlot + .meldTileSlot { margin-left: 0; }
+
+.left .melds,
+.right .melds {
+  width: auto;
+  max-width: 100%;
+  flex: 0 0 auto;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  gap: 8px;
+}
+
+.left .melds {
+  justify-content: flex-end;
+}
+
+.right .melds {
+  justify-content: flex-start;
+}
+
+.left .gangGroup,
+.right .gangGroup {
+  flex-direction: column;
+  gap: 0;
+}
+
+.left .gangGroup .meldTileSlot + .meldTileSlot,
+.right .gangGroup .meldTileSlot + .meldTileSlot {
+  margin-left: 0;
+  margin-top: 0;
+}
+
+.meldTile {
+  width: 32px;
+  height: 43px;
+  border-radius: 2px;
+  display: block;
+}
+
+.related {
+  position: relative;
+  z-index: 3;
+  outline: 3px solid #66eaff;
+  outline-offset: -2px;
+  filter: brightness(1.18) saturate(1.1);
+  box-shadow: 0 0 14px rgba(71, 226, 255, 0.95);
+}
+
+.left .meldTile,
+.right .meldTile {
+  width: 24px;
+  height: 32px;
+}
+
+.left .meldTileSlot,
+.right .meldTileSlot {
+  width: 32px;
+  height: 22px;
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .opponent { gap: 3px; padding: 2px; }
+  .name { min-width: 0; font-size: 11px; padding: 2px 4px; }
+  .rack, .left .rack, .right .rack { gap: 3px; }
+  .melds:empty { display: none; }
+  .handBacks, .melds, .left .melds, .right .melds { gap: 0; flex-wrap: nowrap; }
+  .opponent .handTileSlot, .opponent .meldTileSlot,
+  .opponent .backTile, .opponent .revealedTile, .opponent .meldTile {
+    width: var(--rack-width);
+    height: var(--rack-height);
+  }
+  :is(.left, .right) :is(.handTileSlot, .meldTileSlot) {
+    width: var(--rack-height);
+    height: var(--rack-width);
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .opponent .name {
+    max-width: 100%;
+    padding-inline: 1px;
+    font-size: 9px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .top { height: auto; flex-direction: column; }
+  .top .rack { flex-direction: column; }
+  .top .melds { justify-content: center; flex-wrap: wrap; }
+}
+
+@media (orientation: landscape) and (max-width: 900px),
+       (orientation: landscape) and (max-height: 600px) {
+  .left .rack { flex-direction: row; }
+  .right .rack { flex-direction: row-reverse; }
+  .opponent { --rack-width: var(--opponent-width); --rack-height: var(--opponent-height); }
+  :is(.left, .right) .rack {
+    align-self: stretch;
+    container-type: size;
+  }
+  :is(.left, .right) :is(.handBacks, .melds) {
+    --rack-width: min(var(--opponent-width), calc((100cqh - 2px) / 8), calc((100cqw - 4px) * 32 / 129));
+    --rack-height: calc(var(--rack-width) * 43 / 32);
+    display: grid;
+    grid-auto-flow: column;
+    grid-template-rows: repeat(var(--seat-rows), var(--rack-width));
+    grid-auto-columns: var(--rack-height);
+  }
+  :is(.left, .right) .gangGroup { display: contents; }
+  :is(.left, .right) .melds:empty { display: none; }
+}
+
+.declaredName { border-color: #d6ba7e99; }
+.baoTingBadge {
+  display: inline-block;
+  margin-left: 5px;
+  padding: 2px 5px;
+  border: 1px solid #e0c487;
+  border-radius: 4px;
+  color: #17382e;
+  background: #e0c487;
+  font-size: 11px;
+  font-weight: 800;
+  white-space: nowrap;
+}
+.left .baoTingBadge,.right .baoTingBadge { display: block; margin: 3px 0 0; }

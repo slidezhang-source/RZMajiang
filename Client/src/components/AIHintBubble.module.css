@@ -1,0 +1,83 @@
+.bubble,
+.arrow {
+  /* Apply measured positions immediately, including with reduced motion enabled. */
+  transition-property: none;
+}
+
+.bubble {
+  --bubble-bg: rgba(15, 48, 43, 0.96);
+  position: absolute;
+  z-index: 60;
+  bottom: calc(100% + 8px);
+  right: var(--bubble-right, 0px);
+  box-sizing: border-box;
+  width: 320px;
+  max-width: min(320px, calc(100vw - 32px));
+  min-height: 34px;
+  padding: 5px 32px 5px 10px;
+  border: 1px solid rgba(214, 186, 126, 0.3);
+  border-radius: 9px;
+  background: var(--bubble-bg);
+  box-shadow: 0 7px 20px rgba(2, 18, 15, 0.32);
+  color: #f4eddb;
+  font-size: 13px;
+  line-height: 16px;
+  overflow-wrap: anywhere;
+}
+
+.conclusion {
+  display: block;
+  margin-bottom: 2px;
+  overflow: hidden;
+  color: #f2ce7b;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.conclusion:only-child {
+  margin-bottom: 0;
+}
+
+.message {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+}
+
+.close {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  display: grid;
+  place-items: center;
+  min-width: 24px;
+  min-height: 24px;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: inherit;
+  font: 20px/1 system-ui, sans-serif;
+  cursor: pointer;
+}
+
+.close:hover {
+  background: rgba(214, 186, 126, 0.16);
+}
+
+.close:focus-visible {
+  outline: 2px solid #f2ce7b;
+}
+
+.arrow {
+  position: absolute;
+  top: calc(100% + 1px);
+  left: clamp(11px, var(--arrow-left, 50%), calc(100% - 11px));
+  width: 12px;
+  height: 8px;
+  transform: translateX(-50%);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+  background: var(--bubble-bg);
+  pointer-events: none;
+}

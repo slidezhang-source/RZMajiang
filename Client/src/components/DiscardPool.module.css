@@ -1,0 +1,101 @@
+.pool {
+  --tile-width: var(--discard-tile-width, 32px);
+  --tile-height: var(--discard-tile-height, 43px);
+  display: grid;
+  grid-template-columns: repeat(9, var(--tile-width));
+  grid-auto-rows: var(--tile-height);
+  gap: 3px;
+  padding: 6px;
+  place-items: center;
+}
+
+.top { direction: rtl; }
+.left { writing-mode: vertical-lr; }
+.right { writing-mode: vertical-rl; direction: rtl; }
+
+/* Grow the bottom river toward the center without reversing the individual faces. */
+.bottom,
+.bottom > img { scale: 1 -1; }
+
+.tile,
+.current {
+  width: var(--tile-width);
+  height: var(--tile-height);
+  border-radius: 2px;
+  box-sizing: border-box;
+}
+
+.top .tile,
+.top .current {
+  transform: rotate(180deg);
+}
+
+.left .tile,
+.left .current {
+  transform: rotate(90deg);
+}
+
+.right .tile,
+.right .current {
+  transform: rotate(-90deg);
+}
+
+/* 减少动态效果的全局样式会设置 transition-duration；池牌始终直接接棒。 */
+.pool > img {
+  transition-property: none;
+}
+
+.pool > [data-discard-hidden] {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.related {
+  position: relative;
+  z-index: 3;
+  outline: 3px solid #66eaff;
+  outline-offset: -2px;
+  filter: brightness(1.18) saturate(1.1);
+  box-shadow: 0 0 15px rgba(71, 226, 255, 0.95);
+}
+
+.current {
+  outline: 3px solid #f1d28c;
+  outline-offset: -2px;
+  box-shadow: 0 0 0 2px #183c32, 0 0 14px #e4c78399;
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .pool {
+    --tile-width: var(--rack-width);
+    --tile-height: var(--rack-height);
+    gap: 1px;
+    padding: 2px;
+  }
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .top,
+  .bottom {
+    grid-template-columns: repeat(7, var(--tile-width));
+  }
+}
+
+@media (orientation: landscape) and (max-width: 900px),
+       (orientation: landscape) and (max-height: 600px) {
+  .pool {
+    width: 100%;
+    height: 100%;
+    gap: 1px;
+    align-content: start;
+    justify-content: center;
+    grid-template-columns: repeat(var(--discards-per-line), var(--tile-width));
+    --tile-height: calc(var(--tile-width) * 43 / 32);
+  }
+  .top, .bottom {
+    --tile-width: min(var(--max-landscape-discard-width), calc((100cqw - 6px) / var(--discards-per-line) - 1px), calc(((100cqh - 6px) / var(--discard-lines) - 1px) * 32 / 43));
+  }
+  .left, .right {
+    --tile-width: min(var(--max-landscape-discard-width), calc((100cqh - 6px) / var(--discards-per-line) - 1px), calc(((100cqw - 6px) / var(--discard-lines) - 1px) * 32 / 43));
+  }
+}

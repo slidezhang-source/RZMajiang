@@ -1,0 +1,62 @@
+.theme {
+  --ink: #254636;
+  --muted: #626957;
+  --paper: #faf7eb;
+  --line: #cbc8b0;
+  --red: #98513c;
+  --serif: 'Songti SC', STSong, 'Noto Serif CJK SC', serif;
+  --dialog-button-ink: #fff9e8;
+  --dialog-button-border: #375640;
+  --dialog-button-fill: linear-gradient(110deg, #203e30, #47664c);
+  --dialog-button-secondary-border: #a6ad97;
+  --dialog-focus: #627753;
+}
+
+.theme,
+.nativeBackdrop::backdrop {
+  --dialog-backdrop-color: #071d18a6;
+  --dialog-backdrop-filter: blur(3px);
+}
+
+.nativeBackdrop::backdrop {
+  background-color: var(--dialog-backdrop-color);
+  backdrop-filter: var(--dialog-backdrop-filter);
+}
+
+.surface {
+  min-height: 0;
+  max-height: var(--max-height);
+  border: 1px solid #b7b59b;
+  border-radius: 4px 12px;
+  color: var(--ink);
+  background: var(--paper);
+  box-shadow: 0 17px 62px #061c175e;
+  font-size: 13px;
+  line-height: 1.4;
+  color-scheme: light;
+}
+
+.header {
+  padding: 14px 18px 12px;
+  border-bottom: 2px solid #697f63;
+}
+
+.title {
+  margin: 0;
+  font: 700 28px/1.2 var(--serif);
+  letter-spacing: .06em;
+}
+
+@media (max-width: 760px) {
+  .header { padding: 10px 12px; }
+  .title { font-size: 23px; }
+}
+
+@media (max-width: 520px) and (orientation: portrait) {
+  .title { font-size: 22px; }
+}
+
+@media (max-height: 600px) and (orientation: landscape) {
+  .header { padding: 6px 12px; }
+  .title { font-size: 20px; }
+}

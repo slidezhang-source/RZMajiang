@@ -1,0 +1,73 @@
+.area {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+}
+
+
+.groups {
+  max-width: 100%;
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.groups::-webkit-scrollbar {
+  display: none;
+}
+
+.group {
+  flex: 0 0 auto;
+  display: flex;
+  gap: 0;
+}
+
+.tileSlot { position: relative; display: inline-flex; flex: 0 0 auto; }
+
+.tile {
+  width: 40px;
+  height: 54px;
+  border-radius: 3px;
+  user-select: none;
+  rotate: var(--seat-tile-rotation);
+}
+
+.tile[data-back-rotation] {
+  object-fit: contain;
+}
+
+.related {
+  position: relative;
+  z-index: 3;
+  outline: 3px solid #66eaff;
+  outline-offset: -2px;
+  filter: brightness(1.18) saturate(1.1);
+  box-shadow: 0 0 14px rgba(71, 226, 255, 0.95);
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .area {
+    max-width: 100%;
+    flex-direction: row;
+    align-items: center;
+    gap: 4px;
+  }
+
+
+  .groups {
+    gap: 2px;
+  }
+
+  .tile {
+    width: var(--rack-width);
+    height: var(--rack-height);
+  }
+}
+
+@media (max-width: 900px) and (orientation: portrait) {
+  .groups { flex-wrap: wrap; justify-content: center; }
+}

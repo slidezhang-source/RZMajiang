@@ -1,0 +1,51 @@
+.scene { position:relative; width:260px; height:192px; pointer-events:none; animation:presence var(--effect-duration,4000ms) linear both; }
+.art { position:absolute; width:205px; height:205px; left:50%; top:-39px; margin-left:-102.5px; filter:drop-shadow(0 4px 5px #061e1b88); }
+.whole,.fragments { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; overflow:visible; }
+.aura { position:absolute; inset:-20px 12px 34px; border-radius:50%; background:radial-gradient(ellipse,#d7f7a830, #8fd4a40e 45%,transparent 70%); animation:glow 3200ms both; }
+.ornaments { position:absolute; inset:0; width:100%; height:100%; overflow:visible; }
+.scene strong { position:absolute; bottom:0; left:0; width:100%; text-align:center; font:900 32px/1.35 'STKaiti','KaiTi',serif; letter-spacing:.12em; color:#f5e6b3; text-shadow:0 2px 3px #122f25,0 0 16px #e1c57a38; animation:titleIn 650ms 900ms both; }
+.chime .whole { transform-origin:64% 10%; animation:ringBell 3200ms ease-in-out both; }
+.rings ellipse { transform-origin:130px 132px; animation:ripple 1900ms calc(350ms + var(--i)*430ms) ease-out both; }
+.stars path { animation:glint 1000ms calc(800ms + var(--i)*300ms) both; }
+.fragment { transform-origin:50px 50px; }
+.shatter .whole { animation:breakWhole 650ms linear both; }
+.shatter .fragment { animation:scatter 1150ms 620ms cubic-bezier(.3,.05,.6,1) both; }
+.shatter .rings,.shatter .stars { display:none; }
+.shatter .aura { animation:extinguish 1800ms both; }
+.stream { stroke-dasharray:320; animation:stream 1500ms 750ms both; }
+.capture .stream { animation-delay:1400ms; }
+.capture .fragment { animation:assemble 1050ms calc(1350ms + var(--i)*45ms) cubic-bezier(.16,.7,.25,1) both; }
+.capture .fragments { animation:finishAssembly 4000ms linear both; }
+.capture .whole { animation:restoreBell 4000ms linear both; }
+.capture .aura { animation:glow 1600ms 1900ms both; }
+.capture .rings ellipse { animation-delay:calc(2450ms + var(--i)*180ms); animation-duration:1200ms; }
+.capture .stars path { animation-delay:calc(2550ms + var(--i)*160ms); }
+.capture strong { animation-delay:2600ms; }
+@keyframes presence { 0%{opacity:0} 8%,90%{opacity:1} 100%{opacity:0} }
+@keyframes ringBell { 0%{opacity:0;transform:rotate(-9deg) scale(.88)} 12%{opacity:1;transform:rotate(8deg)} 30%{transform:rotate(-6deg)} 48%{transform:rotate(4deg)} 68%{transform:rotate(-2deg)} 88%,100%{transform:rotate(0)} }
+@keyframes ripple { 0%{opacity:0;transform:scale(.5)} 25%{opacity:.8} 100%{opacity:0;transform:scale(1.25)} }
+@keyframes glow { 0%{opacity:0;transform:scale(.7)} 40%{opacity:1;transform:scale(1.1)} 100%{opacity:.5;transform:scale(1)} }
+@keyframes glint { 0%,100%{opacity:0} 45%{opacity:1} }
+@keyframes titleIn { from{opacity:0;transform:translateY(6px)} to{opacity:1;transform:translateY(0)} }
+@keyframes breakWhole { 0%,94%{opacity:1} 100%{opacity:0} }
+@keyframes scatter {
+  0%{opacity:0;transform:translate(0,0)}
+  3%{opacity:1;transform:translate(0,0)}
+  40%{opacity:1;transform:translate(var(--sx),var(--sy)) rotate(var(--spin))}
+  100%{opacity:0;transform:translate(calc(var(--dx) + var(--sx)*.3),calc(var(--dy) + var(--sy)*.3)) rotate(calc(var(--spin)*2)) scale(.4)}
+}
+@keyframes assemble {
+  0%{opacity:0;transform:translate(calc(var(--dx)*-1 + var(--sx)),calc(var(--dy)*-1 + var(--sy))) rotate(var(--spin)) scale(.45)}
+  22%{opacity:1}
+  90%,100%{opacity:1;transform:translate(0,0) rotate(0) scale(1)}
+}
+@keyframes restoreBell { 0%,69%{opacity:0} 73%,100%{opacity:1} }
+@keyframes extinguish { 0%,35%{opacity:.7} 45%{opacity:1} 100%{opacity:0} }
+@keyframes stream { 0%{opacity:0;stroke-dashoffset:320} 25%{opacity:.8} 80%{opacity:.5} 100%{opacity:0;stroke-dashoffset:-320} }
+@media(prefers-reduced-motion:reduce) {
+  .scene,.scene * { animation:none!important; }
+  .fragments,.rings,.stars,.stream { display:none; }
+  .shatter .whole { opacity:.35; }
+}
+
+@keyframes finishAssembly { 0%,72%{opacity:1} 73%,100%{opacity:0} }

@@ -1,0 +1,12 @@
+.scene {position:absolute;left:-8%;top:-27%;width:116%;height:135%;overflow:visible;filter:drop-shadow(0 3px 3px #001c17);}
+.coin {animation:join 1450ms cubic-bezier(.2,.75,.2,1) both;}
+.cord {stroke-dasharray:1000;animation:weave 1600ms 650ms both;}
+.pendants {transform-origin:180px 178px;animation:sway 1700ms 1200ms both;}
+.sheen {animation:polish 1900ms 1300ms both;}
+.spark {animation:glint 1800ms calc(1300ms + var(--i)*50ms) both;}
+@keyframes join {from{opacity:0;transform:translateX(calc(var(--side)*45px)) rotate(calc(var(--side)*20deg)) scale(.75);} to{opacity:1;transform:none;}}
+@keyframes weave {from{opacity:0;stroke-dashoffset:1000;} 20%{opacity:1;} to{opacity:1;stroke-dashoffset:0;}}
+@keyframes sway {0%{opacity:0;transform:scaleY(.3) rotate(-8deg);} 45%{opacity:1;transform:rotate(5deg);} 75%{transform:rotate(-2deg);} 100%{opacity:1;transform:none;}}
+@keyframes polish {from{opacity:0;transform:translateX(0);} 30%{opacity:.8;} to{opacity:0;transform:translateX(200px);}}
+@keyframes glint {0%,100%{opacity:0;} 40%{opacity:1;}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important;}.sheen,.spark{display:none;}}

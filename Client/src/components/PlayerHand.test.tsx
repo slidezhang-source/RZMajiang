@@ -1,0 +1,166 @@
+import { renderToStaticMarkup } from 'react-dom/server';
+import { describe, expect, it } from 'vitest';
+import type { Card } from '@engine/types/card';
+import PlayerHand from './PlayerHand';
+import type { TingHint } from './tingHints';
+
+const wan1: Card = { suit: 'wan', rank: 1 };
+const wan2: Card = { suit: 'wan', rank: 2 };
+
+function renderedTiles(hand: Card[], lastDrawnIndex: number) {
+  const html = renderToStaticMarkup(
+    <PlayerHand
+      hand={hand}
+      lastDrawnIndex={lastDrawnIndex}
+      canDiscard
+      legalDiscards={[{ type: 'discard', card: wan1 }, { type: 'discard', card: wan2 }]}
+      recommendedAction={{ type: 'discard', card: wan1 }}
+      onDiscard={() => {}}
+    />,
+  );
+  return html.match(/<img[^>]+>/g) ?? [];
+}
+
+describe('PlayerHand AI 建议高亮', () => {
+  it('只在发牌阶段标记入场动画，正常出牌阶段不会重复触发', () => {
+    const props = {
+      hand: [wan1, wan2], lastDrawnIndex: -1, canDiscard: false,
+      legalDiscards: [], recommendedAction: null, onDiscard: () => {},
+    };
+    const playing = renderToStaticMarkup(<PlayerHand {...props} />);
+    const dealing = renderToStaticMarkup(<PlayerHand {...props} animateDeal />);
+    expect(playing).not.toContain('data-dealing-tile');
+    expect(dealing.match(/data-dealing-tile="true"/g)).toHaveLength(2);
+  });
+
+  it('重复牌中只高亮匹配的刚摸牌', () => {
+    const tiles = renderedTiles([wan1, wan2, wan1], 2);
+    expect(tiles.filter(tile => tile.includes('data-recommended="true"'))).toHaveLength(1);
+    expect(tiles[2]).toContain('data-recommended="true"');
+  });
+
+  it('同名牌均显示打出后听牌标记', () => {
+    const hint: TingHint = {
+      waits: [{ card: wan2, remaining: 3, score: 3, normalDianPaoEligible: false }],
+      totalRemaining: 3,
+    };
+    const html = renderToStaticMarkup(
+      <PlayerHand
+        hand={[wan1, wan2, wan1]}
+        lastDrawnIndex={2}
+        canDiscard
+        legalDiscards={[{ type: 'discard', card: wan1 }, { type: 'discard', card: wan2 }]}
+        recommendedAction={null}
+        tingHints={new Map([['w1', hint]])}
+        onDiscard={() => {}}
+      />,
+    );
+
+    expect(html.match(/data-ting-discard="true"/g)).toHaveLength(2);
+    expect(html.match(/data-ting-marker="glow"/g)).toHaveLength(2);
+    expect(html.match(/<img[^>]*data-ting-discard="true"[^>]*><span[^>]*data-ting-marker="glow"/g)).toHaveLength(2);
+    expect(html).not.toContain('打出一万后听牌');
+    expect(html).not.toContain('aria-label="听牌提示"');
+  });
+
+  it('等待报听决策时锁定并置灰所有手牌', () => {
+    const html = renderToStaticMarkup(
+      <PlayerHand
+        hand={[wan1, wan2]}
+        lastDrawnIndex={1}
+        canDiscard={false}
+        legalDiscards={[{ type: 'discard', card: wan1 }, { type: 'discard', card: wan2 }]}
+        recommendedAction={null}
+        interactionMode="locked"
+        tingHints={new Map([['w1', { waits: [], totalRemaining: 0 }]])}
+        onDiscard={() => {}}
+      />,
+    );
+
+    expect(html).not.toContain('data-ting-marker="glow"');
+    expect(html.match(/dimmed/g)).toHaveLength(2);
+    expect(html).not.toContain('role="button"');
+  });
+
+  it('选择报听后只亮起并启用合法报听牌', () => {
+    const hint: TingHint = {
+      waits: [{ card: wan2, remaining: 3, score: 3, normalDianPaoEligible: false }],
+      totalRemaining: 3,
+    };
+    const html = renderToStaticMarkup(
+      <PlayerHand
+        hand={[wan1, wan2, wan1]}
+        lastDrawnIndex={2}
+        canDiscard={false}
+        legalDiscards={[{ type: 'discard', card: wan1 }, { type: 'discard', card: wan2 }]}
+        baoTingActions={[{ type: 'bao_ting', card: wan1 }]}
+        recommendedAction={null}
+        interactionMode="bao_ting"
+        tingHints={new Map([['w1', hint]])}
+        onDiscard={() => {}}
+        onBaoTing={() => {}}
+      />,
+    );
+
+    expect(html.match(/data-bao-ting-candidate="true"/g)).toHaveLength(2);
+    expect(html.match(/data-ting-discard="true"/g)).toHaveLength(2);
+    expect(html.match(/role="button"/g)).toHaveLength(2);
+    expect(html.match(/dimmed/g)).toHaveLength(1);
+  });
+
+  it('报听后的出牌回合只亮起刚摸的牌，包括手中已有同名牌时', () => {
+    const hint: TingHint = {
+      waits: [{ card: wan2, remaining: 3, score: 3, normalDianPaoEligible: false }],
+      totalRemaining: 3,
+    };
+    const props = {
+      hand: [wan1, wan2, wan1], lastDrawnIndex: 2, isBaoTing: true,
+      legalDiscards: [{ type: 'discard' as const, card: wan1 }],
+      recommendedAction: null, tingHints: new Map([['w1', hint]]), onDiscard: () => {},
+    };
+    const html = renderToStaticMarkup(<PlayerHand {...props} canDiscard />);
+    const tiles = html.match(/<img[^>]+>/g) ?? [];
+
+    for (const tile of tiles.slice(0, 2)) {
+      expect(tile).toContain('dimmed');
+      expect(tile).not.toContain('role="button"');
+      expect(tile).not.toContain('data-ting-discard');
+    }
+    expect(tiles[2]).not.toContain('dimmed');
+    expect(tiles[2]).toContain('role="button"');
+    expect(tiles[2]).toContain('data-ting-discard="true"');
+    expect(renderToStaticMarkup(<PlayerHand {...props} canDiscard={false} />)).not.toContain('dimmed');
+  });
+
+  it('搓牌模式为每张手牌显示替换按钮并锁住原出牌交互', () => {
+    const html = renderToStaticMarkup(
+      <PlayerHand
+        hand={[wan1, wan2]}
+        lastDrawnIndex={1}
+        canDiscard
+        legalDiscards={[{ type: 'discard', card: wan1 }, { type: 'discard', card: wan2 }]}
+        recommendedAction={null}
+        debugReplaceEnabled
+        onDebugReplace={() => {}}
+        onDiscard={() => {}}
+      />,
+    );
+
+    expect(html).toContain('aria-label="替换一万"');
+    expect(html).toContain('aria-label="替换二万"');
+    expect(html.match(/aria-label="替换/g)).toHaveLength(2);
+    expect(html.match(/<img[^>]+role="button"/g)).toBeNull();
+  });
+});
+
+it('marks only legal draggable tiles and disables drag for incompatible modes', () => {
+  const props = { hand: [wan1, wan2], lastDrawnIndex: 1, canDiscard: true,
+    legalDiscards: [{type: 'discard' as const, card: wan1}], recommendedAction: null, onDiscard: () => {} };
+  const tiles = renderToStaticMarkup(<PlayerHand {...props}/>).match(/<img[^>]+>/g)!;
+  expect(tiles[0]).toContain('data-drag-enabled="true"');
+  expect(tiles[1]).not.toContain('data-drag-enabled');
+  for (const overrides of [{interactionMode:'locked' as const}, {debugReplaceEnabled:true}, {canDiscard:false},
+    {exchange:{selected:[],canToggle:()=>true,onToggle:()=>{}}}]) {
+    expect(renderToStaticMarkup(<PlayerHand {...props} {...overrides}/>)).not.toContain('data-drag-enabled');
+  }
+});

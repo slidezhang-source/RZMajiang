@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "types": ["node"],
+    "allowSyntheticDefaultImports": true,
+    "skipLibCheck": true,
+    "composite": true
+  },
+  "include": ["vite.config.ts", "vite/**/*.ts"],
+  "exclude": ["vite/**/*.test.ts"]
+}

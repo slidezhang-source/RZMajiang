@@ -1,0 +1,68 @@
+.root {
+  position: relative;
+  width: 46px;
+  height: 46px;
+}
+
+.trigger {
+  width: 46px;
+  height: 46px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 2px;
+  padding: 0 7px;
+  color: #15351e;
+  border: 2px solid #c6ffd4;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 28%, #caffd6, #65df87 68%, #34a85b);
+  box-shadow: 0 0 16px rgba(92, 255, 137, 0.55);
+  cursor: pointer;
+}
+
+.trigger span {
+  font-size: 20px;
+  font-weight: 900;
+}
+
+.trigger small {
+  align-self: end;
+  margin-bottom: 9px;
+  font-size: 9px;
+  font-weight: 800;
+}
+
+.popover {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 10px);
+  z-index: 50;
+  transform: none;
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .root { width: 36px; height: 36px; }
+  .trigger, .root .popover { pointer-events: auto; }
+  .root .popover { max-width: 100cqw; max-height: calc(100cqh - 44px); }
+
+  .trigger {
+    width: 36px;
+    height: 36px;
+    padding: 0 5px;
+  }
+
+  .trigger span {
+    font-size: 16px;
+  }
+
+  .trigger small {
+    margin-bottom: 7px;
+    font-size: 8px;
+  }
+
+  .popover {
+    right: 0;
+    bottom: calc(100% + 8px);
+    transform: none;
+  }
+}

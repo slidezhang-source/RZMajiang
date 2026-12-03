@@ -1,0 +1,31 @@
+{
+  schemaVersion: 3,
+  scoringMode: 'detailed',
+  tierScores: [5, 15, 25, 40, 60, 100, 150, 200, 300],
+  patternScores: {
+    normal: 5,
+    da_dui_zi: 10,
+    qing_yi_se: 20,
+    qi_dui: 20,
+    long_qi_dui: 40,
+    tian_di_hu: 40,
+    bao_ting_hu: 20,
+  },
+  specialHuMultipliers: {
+    qiang_gang: 2,
+    gang_shang_hua: 2,
+    gang_shang_pao: 2,
+    tong_xing_zheng: 1,
+  },
+  suGuaDouMultiplier: 2,
+  enabledPatterns: {
+    diLong: true,
+  },
+  ji: {
+    changJiScore: 2,
+    fanPaiJiScore: 1,
+    jinJiMultiplier: 3,
+    chongFengJiMultiplier: 2,
+  },
+  gangScores: { ming: 5, an: 10, bu: 5 },
+}

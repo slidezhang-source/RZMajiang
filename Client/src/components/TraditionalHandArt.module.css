@@ -1,0 +1,31 @@
+.scene {position:absolute;left:-8%;top:-21%;width:116%;height:130%;overflow:visible;filter:drop-shadow(0 3px 3px #001c17);}
+.coinLeft {animation:coinLeft 1100ms cubic-bezier(.2,.8,.2,1) both;}
+.coinRight {animation:coinRight 1100ms 100ms cubic-bezier(.2,.8,.2,1) both;}
+.cord {stroke-dasharray:1000;animation:weave 1600ms 400ms both;}
+.tassels {transform-origin:160px 155px;animation:tassels 1800ms 800ms both;}
+.pendant {transform-origin:160px 95px;animation:reveal 1800ms cubic-bezier(.16,.8,.2,1) both;}
+.glint {animation:glint 2200ms 800ms both;}
+.refraction {animation:refraction 3200ms ease-in-out both;}
+.palace {animation:palace 1600ms var(--delay) cubic-bezier(.16,.8,.2,1) both;}
+.heaven {transform-origin:160px 82px;animation:heaven 2200ms both;}
+.clouds {animation:clouds 2500ms 400ms both;}
+.landscape {animation:palace 1500ms cubic-bezier(.16,.8,.2,1) both;}
+.rivers path {stroke-dasharray:1;animation:riverFlow 2200ms 500ms both;}
+.waves {animation:waveFlow 2600ms 800ms both;}
+.jewelSparkles {animation:jewelLight 2600ms 600ms both;filter:drop-shadow(0 0 3px #fff4bb);}
+.jadeParticle {animation:jadeDrift 2800ms var(--delay) both;filter:drop-shadow(0 0 3px #aaffdf);}
+@keyframes jadeDrift {0%{opacity:0;transform:translateY(8px);} 35%{opacity:.9;} 100%{opacity:0;transform:translateY(-12px);}}
+@keyframes riverFlow {from{stroke-dashoffset:1;opacity:0;} 20%{opacity:1;} to{stroke-dashoffset:0;opacity:.85;}}
+@keyframes waveFlow {from{opacity:0;transform:translateY(-4px);} 50%{opacity:.8;} to{opacity:.55;transform:translateY(3px);}}
+@keyframes jewelLight {0%,100%{opacity:.35;} 30%,70%{opacity:1;} 50%{opacity:.5;}}
+@keyframes coinLeft {from{opacity:0;transform:translateX(-55px) rotate(-45deg);} to{opacity:1;transform:none;}}
+@keyframes coinRight {from{opacity:0;transform:translateX(55px) rotate(45deg);} to{opacity:1;transform:none;}}
+@keyframes weave {from{opacity:0;stroke-dashoffset:1000;} 20%{opacity:1;} to{opacity:1;stroke-dashoffset:0;}}
+@keyframes tassels {0%{opacity:0;transform:scaleY(.2) rotate(-12deg);} 50%{opacity:1;transform:rotate(7deg);} 75%{transform:rotate(-3deg);} 100%{opacity:1;transform:none;}}
+@keyframes reveal {from{opacity:0;transform:translateY(18px) scale(.7) rotate(-15deg);} 70%{opacity:1;transform:translateY(-2px) rotate(2deg);} to{opacity:1;transform:none;}}
+@keyframes glint {from{transform:translateX(0);opacity:0;} 25%{opacity:1;} to{transform:translateX(360px);opacity:0;}}
+@keyframes refraction {0%{opacity:.1;transform:translateY(4px);} 50%{opacity:.7;} 100%{opacity:.4;transform:translateY(-3px);}}
+@keyframes palace {from{opacity:0;transform:translateY(32px);} to{opacity:1;transform:none;}}
+@keyframes heaven {from{opacity:0;transform:scale(.6) rotate(-20deg);} to{opacity:1;transform:none;}}
+@keyframes clouds {from{opacity:0;transform:translateY(10px);} to{opacity:.65;transform:none;}}
+@media(prefers-reduced-motion:reduce){.scene *{animation:none!important;}.glint{display:none;}}

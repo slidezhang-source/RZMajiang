@@ -1,0 +1,25 @@
+.reveal {position:absolute;inset:0;perspective:500px;}
+.tile {position:absolute;left:36px;top:5px;width:40px;height:55px;transform-style:preserve-3d;animation:turn 1100ms cubic-bezier(.22,.65,.3,1) both;}
+.back,.face {position:absolute;inset:0;border-radius:5px;backface-visibility:hidden;box-shadow:0 3px 0 #82957c,0 5px 8px #001a1855;overflow:hidden;}
+.back {transform:rotateY(180deg);background:repeating-linear-gradient(45deg,#247d67 0 3px,#20634f 3px 5px);border:3px solid #dedcbd;display:grid;place-items:center;color:#d6dcad;font-size:24px;}
+.face {background:#f5ebcf;animation:ignite 800ms 1000ms both;}
+.face img {width:100%;height:100%;object-fit:fill;}
+.lacquer {position:absolute;inset:0;background:linear-gradient(125deg,#f58b49,#a61925 33%,#5f1020 57%,#d94131 85%,#ffd58b);border:2px solid #ffe29b;border-radius:5px;animation:material 600ms 1000ms both;}
+.face .gilded {position:absolute;inset:4px;width:32px;height:47px;background:transparent;filter:grayscale(1) invert(1) sepia(1) saturate(3);mix-blend-mode:screen;animation:material 600ms 1000ms both;}
+.seal {position:absolute;right:-1px;bottom:0;width:15px;height:16px;border:1px solid #f7c86b;border-radius:50%;background:#931c23;color:#fff0b1;text-shadow:0 0 5px #ffb549;font:900 12px/16px 'STKaiti','KaiTi',serif;text-align:center;animation:material 600ms 1100ms both;}
+.shine {position:absolute;inset:-20%;background:linear-gradient(110deg,transparent 35%,#fff3c9bb 50%,transparent 65%);animation:polish 1000ms 1250ms both;}
+.particles {position:absolute;left:56px;top:32px;}
+.particles i {position:absolute;width:var(--size);height:var(--size);border-radius:50%;background:#ffe6a3;box-shadow:0 0 5px #ffbb4e;animation:spark 1150ms var(--delay) both;}
+.particles i:nth-child(3n){background:#ff8b65;clip-path:polygon(50% 0,60% 40%,100% 50%,60% 60%,50% 100%,40% 60%,0 50%,40% 40%);border-radius:0;}
+@keyframes turn {0%{transform:translateY(12px) rotateY(180deg) rotateZ(-12deg);} 35%{transform:translateY(-15px) rotateY(140deg) rotateZ(8deg);} 80%{transform:translateY(-3px) rotateY(-12deg);} 100%{transform:none;}}
+@keyframes material {from{opacity:0;} to{opacity:1;}}
+@keyframes ignite {from{box-shadow:0 3px 0 #82957c;} to{box-shadow:0 3px 0 #9c5526,0 0 16px #ffc64d99,0 0 30px #cf352c66;}}
+@keyframes polish {from{opacity:0;transform:translateX(-65px);} 40%{opacity:1;} to{opacity:0;transform:translateX(65px);}}
+@keyframes spark {0%{opacity:0;transform:translate(0,0) scale(.2);} 15%{opacity:1;} 50%{opacity:.9;transform:translate(var(--mx),var(--my)) scale(1.2);} 100%{opacity:0;transform:translate(var(--x),var(--y)) scale(.1);}}
+@media(prefers-reduced-motion:reduce){.reveal *{animation:none!important;}.particles,.shine{display:none;}}
+
+.tile { animation-delay: var(--reveal-delay, 0ms); }
+.face,.lacquer,.face .gilded { animation-delay: calc(var(--reveal-delay, 0ms) + 1000ms); }
+.seal { animation-delay: calc(var(--reveal-delay, 0ms) + 1100ms); }
+.shine { animation-delay: calc(var(--reveal-delay, 0ms) + 1250ms); }
+.particles i { animation-delay: calc(var(--reveal-delay, 0ms) + var(--delay)); }

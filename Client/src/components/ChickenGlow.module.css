@@ -1,0 +1,180 @@
+.tile {
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.fanTile {
+  filter: brightness(1.08) saturate(1.1);
+}
+
+.changTile {
+  filter: brightness(1.04) saturate(1.12);
+}
+
+.goldTile {
+  filter: brightness(1.1) saturate(1.22) sepia(.07);
+}
+
+.specialTile {
+  filter: brightness(1.08) saturate(1.24);
+}
+
+.reverseTile {
+  filter: grayscale(.78) brightness(.52) contrast(.92);
+}
+
+.group {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: inherit;
+  flex: 0 0 auto;
+  isolation: isolate;
+  border-radius: 5px;
+  overflow: visible;
+}
+
+.overlay {
+  position: fixed;
+  z-index: 0;
+  display: block;
+  border-radius: 6px;
+  overflow: visible;
+  pointer-events: none;
+  box-sizing: border-box;
+}
+
+.fan,
+.chang,
+.gold,
+.special,
+.reverse {
+  --glow-inset: 0;
+}
+
+.fan::before,
+.chang::before,
+.gold::before,
+.special::before,
+.reverse::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: var(--glow-inset);
+  border-radius: inherit;
+  pointer-events: none;
+}
+
+.fan::before {
+  border: 1px solid rgba(255, 222, 135, .76);
+  background: radial-gradient(ellipse, rgba(255, 218, 119, .2), transparent 70%);
+  box-shadow: 0 0 10px 3px rgba(232, 181, 62, .55), 0 0 22px 6px rgba(255, 216, 106, .22);
+  animation: fanChickenGlow 1150ms ease-in-out infinite alternate;
+}
+
+.chang::before {
+  border: 1px solid rgba(255, 222, 135, .76);
+  background: radial-gradient(ellipse, rgba(255, 218, 119, .2), transparent 70%);
+  box-shadow: 0 0 10px 3px rgba(232, 181, 62, .55), 0 0 22px 6px rgba(255, 216, 106, .22);
+  animation: fanChickenGlow 1120ms ease-in-out infinite alternate;
+}
+
+.special::before {
+  border: 1px solid rgba(255, 112, 86, .86);
+  background: radial-gradient(ellipse, rgba(225, 45, 32, .25), transparent 70%);
+  box-shadow: 0 0 11px 3px rgba(218, 43, 31, .72), 0 0 24px 7px rgba(255, 72, 48, .3);
+  animation: specialChickenGlow 980ms ease-in-out infinite alternate;
+}
+
+.gold::before {
+  border: 1px solid rgba(255, 204, 78, .82);
+  background: radial-gradient(ellipse, rgba(255, 214, 99, .25) 0 28%, rgba(211, 54, 39, .27) 52%, transparent 74%);
+  box-shadow: 0 0 9px 3px rgba(255, 211, 83, .62), 0 0 24px 8px rgba(211, 51, 38, .58);
+  animation: goldChickenGlow var(--gold-cycle, 1200ms) var(--gold-phase, 0ms) ease-in-out infinite alternate;
+}
+
+.gold::after {
+  content: '';
+  position: absolute;
+  z-index: 2;
+  inset: 1px;
+  border-radius: 4px;
+  background: linear-gradient(112deg, transparent 25%, rgba(255, 242, 183, 0) 40%, rgba(255, 248, 207, .88) 49%, rgba(255, 190, 57, .25) 56%, transparent 69%);
+  background-size: 240% 100%;
+  mix-blend-mode: screen;
+  animation: goldSweep 1700ms var(--gold-phase, 0ms) ease-in-out infinite;
+  pointer-events: none;
+}
+
+.reverse::before {
+  border: 1px solid rgba(6, 9, 8, .9);
+  background: rgba(6, 11, 10, .16);
+  box-shadow: none;
+}
+
+.particleField {
+  position: absolute;
+  z-index: 4;
+  inset: -7px;
+  overflow: visible;
+  pointer-events: none;
+}
+
+.particleField i {
+  position: absolute;
+  left: var(--particle-x);
+  top: var(--particle-y);
+  width: var(--particle-size);
+  height: var(--particle-size);
+  border-radius: 50%;
+  background: var(--particle-color);
+  box-shadow: 0 0 2px .5px var(--particle-color), 0 0 5px 1px rgba(220, 52, 35, .55);
+  opacity: 0;
+  animation: chickenParticle var(--particle-duration) var(--particle-delay) cubic-bezier(.18, .68, .24, 1) both;
+}
+
+.enter { animation: chickenGroupEnter 440ms cubic-bezier(.16, .78, .18, 1) both; }
+
+@keyframes fanChickenGlow {
+  from { opacity: .55; filter: brightness(.92); transform: scale(.985); }
+  to { opacity: 1; filter: brightness(1.16); transform: scale(1.025); }
+}
+
+@keyframes changChickenGlow {
+  from { opacity: .52; filter: brightness(.88); transform: scale(.985); }
+  to { opacity: 1; filter: brightness(1.18); transform: scale(1.025); }
+}
+
+@keyframes specialChickenGlow {
+  from { opacity: .56; filter: brightness(.88); transform: scale(.985); }
+  to { opacity: 1; filter: brightness(1.2); transform: scale(1.03); }
+}
+
+@keyframes goldChickenGlow {
+  from { opacity: .58; filter: brightness(.9); transform: scale(.975); }
+  to { opacity: 1; filter: brightness(1.2); transform: scale(1.04); }
+}
+
+@keyframes goldSweep {
+  0%, 18% { background-position: 145% 0; opacity: 0; }
+  34% { opacity: .95; }
+  64%, 100% { background-position: -70% 0; opacity: 0; }
+}
+
+@keyframes chickenGroupEnter {
+  0% { opacity: 0; transform: scale(.82); }
+  62% { opacity: 1; transform: scale(1.055); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes chickenParticle {
+  0% { opacity: 0; translate: 0 0; scale: .2; }
+  24% { opacity: .95; scale: 1; }
+  68% { opacity: .65; scale: .72; }
+  100% { opacity: 0; translate: var(--particle-dx) var(--particle-dy); scale: .08; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fan::before, .chang::before, .special::before, .gold::before, .gold::after, .particleField i, .enter { animation-duration: 1ms; animation-iteration-count: 1; }
+}

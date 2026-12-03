@@ -1,0 +1,43 @@
+.effect { --gold:#eac879; --light:#fff0bc; position:relative; width:220px; height:184px; animation:presence var(--effect-duration) both; }
+.source { --gold:#d28d76; --light:#ffd8c3; }
+.stage { position:relative; height:145px; perspective:600px; }
+.halo { position:absolute; inset:9px 24px 2px; border-radius:50%; background:radial-gradient(ellipse,#f6d78d35,transparent 68%); animation:halo 2300ms 650ms both; }
+.source .halo { background:radial-gradient(ellipse,#ea6c4f35,transparent 68%); }
+.ornament { position:absolute; inset:0; width:220px; height:145px; stroke:var(--gold); stroke-width:.8; }
+.ornament ellipse { transform-origin:110px 94px; animation:ring 2300ms 700ms both; }
+.ornament path { stroke-dasharray:1; animation:ink 1700ms 450ms both; }
+.meld { position:absolute; left:57px; top:87px; display:flex; gap:3px; transform:rotate(-7deg); }
+.meld i { width:23px; height:32px; border:2px solid #c6bd99; border-radius:4px; background:linear-gradient(135deg,#528b6d,#16483b); box-shadow:0 3px 0 #779381,0 5px 7px #001e2470; animation:assemble 650ms calc(var(--i)*75ms) both; }
+.travel { position:absolute; left:86px; top:32px; width:48px; height:66px; animation:receive 1500ms 550ms both; }
+.travel img { width:100%; height:100%; border-radius:5px; box-shadow:2px 3px 0 #b8ba9a,0 8px 18px #00231980; }
+.travel>i { position:absolute; inset:0; border-radius:5px; background:linear-gradient(115deg,transparent 25%,#fff9dba0 50%,transparent 75%); background-size:300% 100%; animation:sheen 1200ms 1550ms both; }
+.gang_shang_hua .travel { animation:rise 1600ms 300ms both; }
+.flower { position:absolute; left:110px; top:76px; }
+.flower i { position:absolute; left:-17px; top:-64px; width:34px; height:66px; border:1px solid #f7d789b0; border-radius:80% 12% 70% 25%; background:linear-gradient(15deg,#b5893333,#e2b96580,#fff0b840); transform-origin:50% 100%; rotate:calc(var(--i)*45deg); animation:bloom 1500ms calc(550ms + var(--i)*65ms) both; }
+.source .travel { animation:depart 1400ms 250ms both; }
+.qiang_gang.source .travel { animation:robbed 1400ms 250ms both; }
+.qiang_gang.source .meld i { animation:assemble 650ms calc(var(--i)*75ms) both; }
+.qiang_gang.source .meld i:last-child { visibility:hidden; }
+.gang_shang_pao.source .meld { animation:recoil 650ms 900ms both; }
+.slash { position:absolute; left:44px; top:71px; width:138px; height:3px; rotate:-27deg; background:linear-gradient(90deg,transparent,var(--light),transparent); box-shadow:0 0 9px var(--gold); animation:cut 750ms 800ms both; }
+.particles { position:absolute; left:110px; top:76px; }
+.particles i { position:absolute; width:3px; height:10px; border-radius:50%; background:var(--gold); rotate:calc(var(--i)*36deg); animation:spark 1600ms calc(950ms + var(--i)*22ms) both; }
+.seal { position:absolute; right:38px; top:87px; padding:3px; border:1px solid var(--gold); border-radius:4px; color:var(--gold); font:20px/1 'STKaiti','KaiTi',serif; rotate:9deg; animation:stamp 700ms 1550ms both; }
+.title { display:block; text-align:center; white-space:nowrap; color:var(--light); font:800 27px/1.4 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.1em; text-shadow:0 2px 3px #001e17; animation:title 650ms 1100ms both; }
+@keyframes presence { 0% {opacity:0;} 8%,85% {opacity:1;} 100% {opacity:0;transform:translateY(-6px);} }
+@keyframes assemble { from {opacity:0;transform:translateY(15px);} to {opacity:1;transform:none;} }
+@keyframes rise { 0% {opacity:0;transform:translateY(49px) rotateY(100deg) scale(.7);} 55% {opacity:1;transform:translateY(-10px) rotateY(-12deg);} 100% {transform:none;opacity:1;} }
+@keyframes receive { 0%,18% {opacity:0;transform:translate(60px,-23px) rotate(25deg) scale(.7);} 70% {opacity:1;transform:translate(-4px,3px) rotate(-7deg);} 100% {opacity:1;transform:none;} }
+@keyframes depart { 0% {opacity:0;transform:translateY(42px) scale(.6);} 30%,42% {opacity:1;transform:none;} 75%,100% {opacity:0;transform:translate(-60px,-30px) rotate(-22deg) scale(.6);} }
+@keyframes robbed { 0%,30% {opacity:1;transform:translate(27px,46px) scale(.55);} 45% {opacity:1;transform:translate(27px,30px) scale(.65);} 80%,100% {opacity:0;transform:translate(-68px,-28px) rotate(-30deg);} }
+@keyframes bloom { from {opacity:0;transform:scale(.1);} 70% {opacity:1;transform:scale(1.08);} to {opacity:.8;transform:scale(1);} }
+@keyframes halo { from {opacity:0;transform:scale(.3);} 45% {opacity:1;transform:scale(1.15);} to {opacity:.6;transform:scale(1);} }
+@keyframes ring { from {opacity:0;transform:scale(.2);} 30% {opacity:.85;} to {opacity:.15;transform:scale(1.05);} }
+@keyframes ink { from {opacity:0;stroke-dashoffset:1;} 40% {opacity:.8;} to {opacity:.3;stroke-dashoffset:0;} }
+@keyframes spark { from {opacity:0;transform:translateY(-15px) scale(.2);} 25% {opacity:1;} to {opacity:0;transform:translateY(-76px) scale(.4);} }
+@keyframes cut { from {opacity:0;transform:scaleX(0);} 40% {opacity:1;transform:scaleX(1);} to {opacity:0;transform:scaleX(1.15);} }
+@keyframes recoil { 30% {transform:translateY(5px) rotate(-10deg);} to {transform:rotate(-7deg);opacity:.5;} }
+@keyframes stamp { from {opacity:0;transform:scale(1.8);} 65% {opacity:1;transform:scale(.9);} to {opacity:1;transform:none;} }
+@keyframes sheen { from {opacity:0;background-position:100% 0;} 25% {opacity:.7;} to {opacity:0;background-position:0 0;} }
+@keyframes title { from {opacity:0;transform:translateY(8px);} to {opacity:1;transform:none;} }
+@media(prefers-reduced-motion:reduce) { .effect,.effect * {animation:none!important;} .particles,.slash,.travel>i {display:none;} .source .travel {opacity:.55;} }

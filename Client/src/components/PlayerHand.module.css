@@ -1,0 +1,242 @@
+.handShell {
+  position: relative;
+  max-width: 100%;
+}
+
+.hand {
+  display: flex;
+  justify-content: center;
+  align-items: flex-end;
+  gap: 0;
+  padding: 8px 0;
+  max-width: 100%;
+}
+
+.tileWrap {
+  position: relative;
+  width: var(--hand-tile-width, 56px);
+  height: var(--hand-tile-height, 75px);
+  flex: 0 0 auto;
+}
+
+.tileWrap[data-dealing-tile="true"] { animation: dealIn .18s cubic-bezier(.2,.8,.3,1) both; }
+
+.replaceButton {
+  position: absolute;
+  left: 50%;
+  top: -29px;
+  z-index: 8;
+  min-width: 42px;
+  height: 23px;
+  padding: 0 7px;
+  transform: translateX(-50%);
+  color: #f1d99f;
+  border: 1px solid #b69b62;
+  border-radius: 6px;
+  background: #173a31f2;
+  box-shadow: 0 5px 12px #03171377;
+  cursor: pointer;
+  font-size: 10px;
+  font-weight: 700;
+}
+.replaceButton:hover { color: #17382e; background: #e0c789; }
+
+@keyframes dealIn {
+  from { opacity: 0; transform: translateY(-24px) scale(.9); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.tile {
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  border-radius: 4px;
+  transition: transform 0.15s;
+  border: 2px solid transparent;
+  user-select: none;
+}
+
+.enabled {
+  cursor: pointer;
+}
+
+.disabled {
+  cursor: default;
+}
+
+.dimmed {
+  opacity: 0.5;
+  filter: grayscale(0.9) brightness(0.62);
+}
+
+.gap {
+  margin-left: 12px;
+}
+
+.tingMark {
+  --ting-mark-size: min(32px, calc(var(--hand-tile-width, 56px) - 6px));
+  position: absolute;
+  top: calc(-1 * (var(--ting-mark-size) + 4px));
+  left: 50%;
+  width: var(--ting-mark-size);
+  height: var(--ting-mark-size);
+  transform: translateX(-50%);
+  z-index: 3;
+  pointer-events: none;
+  animation: tingFloat 2.2s ease-in-out infinite;
+}
+
+.tingMark::before {
+  content: "";
+  position: absolute;
+  inset: calc(var(--ting-mark-size) * -0.15);
+  border-radius: 50%;
+  background: radial-gradient(circle,
+    rgba(255, 232, 168, 0.55) 0%,
+    rgba(255, 214, 120, 0.22) 45%,
+    rgba(255, 214, 120, 0) 70%);
+  animation: tingGlowPulse 1.6s ease-in-out infinite;
+  transform-origin: 50% 50%;
+}
+
+.tingMark svg {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter:
+    drop-shadow(0 0 2px #fff6dd)
+    drop-shadow(0 0 8px rgba(244, 205, 116, 0.95))
+    drop-shadow(0 0 18px rgba(244, 205, 116, 0.6))
+    drop-shadow(0 2px 2px rgba(6, 28, 24, 0.65));
+}
+
+@keyframes tingGlowPulse {
+  0%, 100% { opacity: 0.55; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.12); }
+}
+
+@keyframes tingFloat {
+  0%, 100% { transform: translate(-50%, -1.5px); }
+  50% { transform: translate(-50%, 1.5px); }
+}
+
+.handHint {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 10px);
+  z-index: 45;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.recommended {
+  transform: translateY(-10px);
+  border-color: var(--gold);
+  box-shadow: 0 0 16px rgba(214, 186, 126, 0.4);
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .hand {
+    width: 100%;
+    padding: 3px 4px 1px;
+  }
+
+  .tileWrap {
+    width: var(--rack-width);
+    height: max(44px, var(--rack-height));
+    display: flex;
+    align-items: flex-end;
+  }
+
+  .tile {
+    height: var(--rack-height);
+    border-width: 1px;
+    border-radius: 3px;
+  }
+
+  .gap {
+    margin-left: min(8px, 1.4vw);
+  }
+
+  .recommended {
+    --recommended-hover-lift: -5px;
+    transform: translateY(-5px);
+  }
+
+}
+
+@media (max-width: 600px) and (orientation: portrait) {
+  .hand {
+    padding-inline: 2px;
+  }
+
+
+  .gap {
+    margin-left: min(5px, 1vw);
+  }
+}
+
+.exchangeSelected .tile { transform:translateY(-16px); border-color:#efd08d; box-shadow:0 0 12px #efd08d66; }
+
+@media (hover: hover) and (pointer: fine) {
+  .enabled:hover {
+    transform: translateY(-8px);
+  }
+
+  .recommended:hover {
+    transform: translateY(var(--recommended-hover-lift, -12px));
+  }
+
+  .exchangeSelected .enabled:hover {
+    transform: translateY(-18px);
+  }
+}
+
+.tile[aria-disabled="true"]:not([aria-pressed="true"]) { opacity:.55; }
+@media(prefers-reduced-motion:reduce) { .tile { transition:none; } }
+
+@media (prefers-reduced-motion: reduce) {
+  .tingMark { animation: none; }
+  .tingMark::before { animation: none; opacity: 0.8; transform: none; }
+}
+
+@media (max-width: 900px), (max-height: 600px) {
+  .replacePrefix { display: none; }
+  .replaceButton {
+    top: -22px;
+    width: min(23px, calc(100% - 2px));
+    min-width: 0;
+    height: 19px;
+    padding: 0;
+    border-radius: 4px;
+    font-size: 9px;
+  }
+}
+
+.tile[data-touch-selected="true"] { transform: translateY(-8px); }
+.recommended[data-touch-selected="true"] { transform: translateY(-12px); }
+
+.hand[aria-disabled="true"] { pointer-events: none; }
+
+.tile[data-drag-enabled] { touch-action: none; -webkit-touch-callout: none; }
+.hand:has([data-drag-enabled]) {
+  touch-action: none;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+.hand .tile[data-dragging="true"] {
+  opacity: .28;
+  transform: none;
+  transition: none;
+}
+.dragLayer {
+  position: fixed;
+  inset: 0 auto auto 0;
+  z-index: 60;
+  pointer-events: none;
+  box-sizing: border-box;
+  border: 2px solid transparent;
+  border-radius: 4px;
+}

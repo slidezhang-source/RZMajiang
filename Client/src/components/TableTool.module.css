@@ -1,0 +1,45 @@
+.control {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 12px;
+  border: 1px solid #567065;
+  border-radius: 8px;
+  background: linear-gradient(#204039, #17362f);
+  color: #f1e9d7;
+  font: 550 12px/1 system-ui, sans-serif;
+  white-space: nowrap;
+  list-style: none;
+  cursor: pointer;
+  font-variant-numeric: tabular-nums;
+}
+.control::-webkit-details-marker { display: none; }
+.control:hover:not(:disabled) { border-color: #a89972; background: #294a40; }
+.control:focus-visible, .control:focus-within:has(select:focus-visible) { outline: 2px solid #e5c78b; outline-offset: 2px; }
+.control[data-tone="danger"] { color: #e9b5a6; }
+.control:disabled { opacity: .48; cursor: not-allowed; }
+.control[aria-pressed="true"], .control[aria-expanded="true"], details[open] > .control {
+  border-color: #c6a76b;
+  color: #f3d99d;
+  background: #32463a;
+}
+summary.control::after, .control[aria-expanded]:not([aria-haspopup="dialog"])::after {
+  content: '';
+  width: 5px;
+  height: 5px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-1px) rotate(45deg);
+}
+details[open] > .control::after, .control[aria-expanded="true"]::after { transform: translateY(1px) rotate(225deg); }
+.control select { color: inherit; background: transparent; border: 0; font: inherit; cursor: pointer; }
+.control option { color: #f1e9d7; background: #17362f; }
+@media (max-width: 900px), (max-height: 600px) {
+  .control { height: 30px; padding-inline: 7px; gap: 4px; font-size: 11px; }
+}
+@media (max-width: 380px) {
+  .control { padding-inline: 4px; }
+}

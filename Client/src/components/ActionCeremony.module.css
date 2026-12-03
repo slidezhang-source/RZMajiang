@@ -1,0 +1,35 @@
+.ceremony { --accent:#97d9c5; --light:#e6fbe1; --shadow:#296f61; position:relative; width:210px; height:168px; animation:presence var(--effect-duration) both; }
+.chong_feng_ji { --accent:#e1b664; --light:#fff0bd; --shadow:#856028; }
+.responsibility_ji { --accent:#dba58a; --light:#ffe2b1; --shadow:#963f35; }
+.art { position:absolute; inset:0 0 33px; }
+.glow { position:absolute; inset:18% 15% 0; background:radial-gradient(ellipse,color-mix(in srgb,var(--accent) 24%,transparent),transparent 70%); animation:illuminate 2200ms both; }
+.drawing { width:100%; height:100%; overflow:visible; filter:drop-shadow(0 3px 2px #001d18) drop-shadow(0 0 2px color-mix(in srgb,var(--accent) 30%,transparent)); }
+.bell { transform-origin:120px 13px; animation:chime 1800ms cubic-bezier(.2,.6,.3,1) both; }
+.wind { animation:wind 2100ms 200ms both; }
+.tile { position:absolute; width:28px; height:38px; left:141px; top:85px; border-radius:3px; box-shadow:0 2px 0 #9aa68b,0 4px 5px #001c1880; animation:listenTile 1400ms 300ms both; }
+.flag { transform-origin:168px 30px; animation:banner 1500ms 300ms both; }
+.feathers { transform-origin:112px 106px; animation:plume 1500ms both; }
+.rooster { transform-origin:120px 120px; animation:charge 1700ms cubic-bezier(.2,.7,.3,1) both; }
+.chong_feng_ji .tile { left:45px; top:94px; animation:leap 1500ms 120ms both; }
+.contract { animation:unroll 1400ms both; transform-origin:center; }
+.ribbon { stroke-dasharray:200; animation:bind 1600ms 400ms both; }
+.stamp { transform-origin:174px 104px; animation:seal 1100ms 900ms both; }
+.responsibility_ji .tile { left:92px; top:60px; animation:deliver 1600ms 150ms both; }
+.sparks { position:absolute; inset:0; }.sparks i { position:absolute; width:2px; height:3px; background:var(--light); left:var(--x); top:var(--y); border-radius:50%; box-shadow:0 0 4px var(--accent); animation:spark 1700ms calc(300ms + var(--i)*40ms) both; }
+.title { position:absolute; bottom:1px; left:0; width:100%; text-align:center; font:800 29px/1.3 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.12em; color:var(--light); background:linear-gradient(170deg,var(--light),var(--accent) 55%,var(--light)); background-clip:text; -webkit-background-clip:text; -webkit-text-fill-color:transparent; filter:drop-shadow(0 2px 1px #07271f); animation:inscription 700ms 900ms both; }
+@keyframes presence { 0% {opacity:0;transform:scale(.86);} 10%,83% {opacity:1;transform:none;} 100% {opacity:0;transform:translateY(-6px);} }
+@keyframes illuminate { from {opacity:0;transform:scale(.4);} 45% {opacity:1;transform:scale(1.1);} to {opacity:.65;transform:none;} }
+@keyframes chime { 0% {opacity:0;transform:translateY(-18px) rotate(-25deg);} 25% {opacity:1;transform:rotate(18deg);} 48% {transform:rotate(-13deg);} 68% {transform:rotate(7deg);} 86% {transform:rotate(-3deg);} 100% {transform:none;} }
+@keyframes wind { 0% {opacity:0;transform:scale(.5);transform-origin:center;} 45% {opacity:.85;} 100% {opacity:0;transform:scale(1.15);transform-origin:center;} }
+@keyframes listenTile { from {opacity:0;transform:translate(-15px,14px) rotateY(85deg);} to {opacity:1;transform:rotate(8deg);} }
+@keyframes banner { from {opacity:0;transform:scaleX(.1) skewY(-12deg);} 55% {opacity:1;transform:scaleX(1.1) skewY(5deg);} to {transform:none;} }
+@keyframes plume { from {opacity:0;transform:scale(.2) rotate(-35deg);} 70% {opacity:1;transform:rotate(5deg);} to {transform:none;} }
+@keyframes charge { from {opacity:0;transform:translate(-35px,10px) rotate(-16deg);} 35% {opacity:1;transform:translate(-8px,-16px) rotate(6deg);} 65% {transform:translate(3px,2px) rotate(-3deg);} 85% {transform:translate(0,-4px);} to {transform:none;} }
+@keyframes leap { from {opacity:0;transform:translate(-23px,9px) rotate(-20deg);} 40% {opacity:1;transform:translate(-10px,-25px) rotate(10deg);} 75% {transform:translateY(3px) rotate(-5deg);} to {opacity:1;transform:rotate(-8deg);} }
+@keyframes unroll { from {opacity:0;transform:scaleX(.1);} 70% {opacity:1;transform:scaleX(1.05);} to {transform:none;} }
+@keyframes bind { from {opacity:0;stroke-dashoffset:200;} 55% {opacity:1;} to {opacity:.65;stroke-dashoffset:0;} }
+@keyframes seal { from {opacity:0;transform:translate(10px,-20px) scale(1.8) rotate(-20deg);} 65% {opacity:1;transform:scale(.9);} to {opacity:1;transform:none;} }
+@keyframes deliver { from {opacity:0;transform:translate(-50px,5px) rotate(-15deg);} 40% {opacity:1;transform:translate(-20px,-15px) rotate(5deg);} 75% {transform:translate(4px,2px) rotate(-4deg);} to {opacity:1;transform:none;} }
+@keyframes spark { 0%,15% {opacity:0;transform:translateY(12px);} 50% {opacity:.8;} 100% {opacity:0;transform:translateY(-18px);} }
+@keyframes inscription { from {opacity:0;transform:translateY(8px) scale(1.12);} to {opacity:1;transform:none;} }
+@media(prefers-reduced-motion:reduce) { .ceremony,.ceremony * {animation:none!important;}.sparks,.wind {display:none;} }

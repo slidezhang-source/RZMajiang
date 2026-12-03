@@ -1,0 +1,32 @@
+.overlay { position:fixed; inset:0; z-index:130; display:grid; place-items:center; padding:18px; box-sizing:border-box; background:#061916c9; backdrop-filter:blur(5px); animation:fadeIn .2s ease both; }
+.modal { width:min(820px,100%); max-height:min(720px,calc(100dvh - 36px)); display:flex; flex-direction:column; overflow:hidden; color:#f4eddb; border:1px solid #d6ba7e4a; border-radius:16px; background:linear-gradient(145deg,#173c36,#0e2b27); box-shadow:0 24px 80px #0009; }
+.modal>header { display:flex; align-items:flex-start; justify-content:space-between; padding:22px 24px 17px; border-bottom:1px solid #d6ba7e26; }
+.modal h2 { margin:5px 0 2px; font:600 28px/1.2 'STKaiti','KaiTi','Songti SC',serif; letter-spacing:.1em; }
+.modal p { margin:0; color:#91aaa0; font-size:11px; }
+.close { width:34px; height:34px; color:#b8c9c0; border:1px solid #506c61; border-radius:50%; background:#ffffff05; cursor:pointer; font-size:22px; line-height:1; }
+.close:hover { color:#f0d898; border-color:#a88f5f; }
+.overview { display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:16px 24px; }
+.overview article { min-width:0; display:grid; grid-template-columns:1fr auto; grid-template-areas:'rank score' 'name score'; gap:2px 8px; padding:11px 12px; border:1px solid #49665a; border-radius:9px; background:#ffffff05; }
+.overview article.self { border-color:#b19762; background:#d6ba7e0d; }
+.overview span { grid-area:rank; color:#789389; font-size:9px; }
+.overview strong { grid-area:name; overflow:hidden; text-overflow:ellipsis; font-size:13px; white-space:nowrap; }
+.overview b { grid-area:score; align-self:center; font:700 21px/1 ui-monospace,monospace; }
+.positive { color:#e8cd8d; }.negative { color:#dda092; }
+.historyHeader { display:flex; align-items:center; min-height:37px; padding:0 24px; }
+.historyHeader h3 { margin:0 auto 0 0; color:#b7c8bf; font-size:12px; font-weight:600; letter-spacing:.08em; }
+.historyHeader button { padding:5px 9px; color:#9eb4aa; border:1px solid #4c685d; border-radius:6px; background:#ffffff05; cursor:pointer; font-size:10px; }
+.historyHeader button:disabled { opacity:.35; cursor:default; }
+.confirmClear { display:flex; align-items:center; gap:6px; color:#dda092; font-size:10px; }
+.confirmClear .danger { color:#ffe4dc; border-color:#a9675e; background:#8a443b66; }
+.history { min-height:0; overflow:auto; margin:4px 12px 14px 24px; padding-right:12px; }
+.empty { display:grid; place-items:center; min-height:150px; color:#789087; border:1px dashed #496258; border-radius:10px; font-size:11px; }
+.gameRow { display:grid; grid-template-columns:210px minmax(0,1fr); gap:12px; padding:11px 12px; border-top:1px solid #3c574d; }
+.gameRow:first-child { border-top:0; }
+.gameMeta { min-width:0; display:grid; grid-template-columns:auto 1fr; gap:2px 9px; align-items:baseline; }
+.gameMeta strong { color:#dfc585; font-size:12px; }.gameMeta span { overflow:hidden; color:#c4d1cb; font-size:11px; text-overflow:ellipsis; white-space:nowrap; }
+.gameMeta small { grid-column:1/-1; color:#718b81; font-size:9px; }
+.gameScores { display:grid; grid-template-columns:repeat(4,1fr); gap:5px; }
+.gameScores>span { display:flex; align-items:center; justify-content:space-between; gap:5px; padding:6px 7px; border-radius:6px; background:#071f1c55; }
+.gameScores small { overflow:hidden; color:#89a197; font-size:9px; text-overflow:ellipsis; white-space:nowrap; }.gameScores b { font:700 12px ui-monospace,monospace; }
+@keyframes fadeIn { from {opacity:0;} to {opacity:1;} }
+@media(max-width:680px) { .overlay{padding:8px}.modal{max-height:calc(100dvh - 16px)}.modal>header{padding:16px}.overview{grid-template-columns:1fr 1fr;padding:12px 16px}.historyHeader{padding:0 16px}.history{margin-left:16px}.gameRow{grid-template-columns:1fr}.gameScores{gap:3px}.gameScores>span{display:grid;gap:2px}.confirmClear>span{display:none} }

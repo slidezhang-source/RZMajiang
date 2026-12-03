@@ -1,0 +1,18 @@
+.editor { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 24px; align-items: start; }
+.group { display: grid; gap: 10px; align-content: start; }
+.group h3 { font: 700 20px var(--serif); }
+.modeGroup,.tierGroup,.optionalGroup,.gangGroup { grid-column: 1/-1; }
+.modeGroup,.optionalGroup { border-block-end: 1px solid var(--line); padding-bottom: 18px; }
+.note,.toggleField small { color: var(--muted); font-size: 13px; line-height: 1.55; }
+.modeSwitch { display: flex; gap: 8px; }
+.modeSwitch button,.toggleField { border: 1px solid var(--line); border-radius: 4px; color: var(--ink); background: var(--surface); padding: 9px 16px; cursor: pointer; }
+.modeSwitch button[aria-pressed=true] { border-color: var(--gold); background: #e1e6d7; font-weight: 600; }
+.grid { display: grid; gap: 8px 18px; }
+.tierGroup .grid,.gangGroup .grid { grid-template-columns: repeat(auto-fit,minmax(130px,1fr)); }
+.scoreField { display: grid; grid-template-columns: 1fr 74px; align-items: center; gap: 6px; font-size: 15px; }
+.inputShell { display: flex; align-items: center; padding-right: 8px; border: 1px solid var(--line); border-radius: 4px; background: var(--surface); }
+.inputShell input { width: 100%; min-width: 0; padding: 8px; border: 0; background: transparent; color: var(--ink); }
+.inputShell small { color: var(--muted); }
+.toggleField { display: flex; gap: 10px; align-items: center; }
+.toggleField span { display: grid; gap: 3px; }
+@media (max-width: 900px) { .editor { grid-template-columns: 1fr; } }

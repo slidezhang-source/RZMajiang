@@ -1,0 +1,31 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+:root {
+  font-family: 'PingFang SC', 'Microsoft YaHei', system-ui, sans-serif;
+  color: #f4eddb;
+  background: #0c2421;
+  --surface: #102d2a;
+  --surface-raised: #173c36;
+  --ink: #f4eddb;
+  --muted: #9fb8ae;
+  --gold: #d6ba7e;
+  --line: rgba(214,186,126,.22);
+  color-scheme: dark;
+}
+html, body, #root { width: 100%; height: 100%; }
+body { overflow: hidden; overscroll-behavior: none; }
+button, input, select { font: inherit; }
+button { touch-action: manipulation; }
+button:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 4px;
+}
+button:disabled { cursor: not-allowed; }
+
+/* 80×104 透明牌面共用浅色牌底，组件仍负责尺寸、朝向和高亮。 */
+:where(img[src*="tiles/mahjong_tiles/"][src$=".png"]:not([src$="/back.png"])) {
+  background: linear-gradient(135deg, #fffef8, #f0e8d5);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
