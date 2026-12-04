@@ -195,7 +195,7 @@ describe('DecisionSnapshot', () => {
     });
     engine.on('action:request', event => {
       if (event.player === 0 && !discardAction) {
-        discardAction = event.available.find(action => action.type === 'discard');
+        discardAction = event.available.find((action: Action) => action.type === 'discard');
       }
     });
     engine.start(0);
