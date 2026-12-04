@@ -43,7 +43,7 @@ describe('PlayerHand AI 建议高亮', () => {
     expect(tiles[2]).toContain('data-recommended="true"');
   });
 
-  it('同名牌均显示打出后听牌标记', () => {
+  it('同名普通候选均可出牌，只有第一张显示绿色角标', () => {
     const hint: TingHint = {
       waits: [{ card: wan2, remaining: 3, score: 3, normalDianPaoEligible: false }],
       totalRemaining: 3,
@@ -61,8 +61,11 @@ describe('PlayerHand AI 建议高亮', () => {
     );
 
     expect(html.match(/data-ting-discard="true"/g)).toHaveLength(2);
-    expect(html.match(/data-ting-marker="glow"/g)).toHaveLength(2);
-    expect(html.match(/<span data-tile-src=[^>]*data-ting-discard="true"[^>]*><\/span><span[^>]*data-ting-marker="glow"/g)).toHaveLength(2);
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    expect(dom.querySelectorAll('[data-ting-marker]')).toHaveLength(1);
+    expect(dom.querySelector('[data-card-key="w1"] + [data-ting-marker]')?.getAttribute('data-best')).toBe('false');
+    expect(dom.querySelectorAll('[data-card-key="w1"]')[0].nextElementSibling?.hasAttribute('data-ting-marker')).toBe(true);
+    expect(dom.querySelector('[data-best-ring]')).toBeNull();
     expect(html).not.toContain('打出一万后听牌');
     expect(html).not.toContain('aria-label="听牌提示"');
   });
@@ -178,9 +181,16 @@ it('TC-TINGEV-07 duplicated best tile gets one ring, bao ting stays green', () =
     recommendedAction: { type: 'discard' as const, card: wan2 },
     tingHints: new Map([['w1', hint], ['w2', hint]]), onDiscard: () => {} };
   const normal = renderToStaticMarkup(<PlayerHand {...props} />);
-  expect(normal.match(/data-best="(?:true|false)"/g)).toEqual(['data-best="true"', 'data-best="false"', 'data-best="false"']);
+  const dom = new DOMParser().parseFromString(normal, 'text/html');
+  const copies = dom.querySelectorAll('[data-card-key="w1"]');
+  expect(copies).toHaveLength(2);
+  expect(copies[0].className).toContain('bestTile');
+  expect(copies[0].nextElementSibling?.getAttribute('data-best')).toBe('true');
+  expect(copies[1].className).not.toContain('bestTile');
+  expect(copies[1].parentElement?.querySelector('[data-ting-marker], [data-best]')).toBeNull();
+  expect(dom.querySelectorAll('[data-best="true"]')).toHaveLength(1);
   expect(normal.match(/data-best-ring="true"/g)).toHaveLength(1);
   const bao = renderToStaticMarkup(<PlayerHand {...props} interactionMode="bao_ting" />);
-  expect(bao.match(/data-best="false"/g)).toHaveLength(3);
+  expect(bao.match(/data-best="false"/g)).toHaveLength(2);
   expect(bao).not.toContain('data-best-ring');
 });
