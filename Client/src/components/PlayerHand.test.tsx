@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { Card } from '@engine/types/card';
@@ -18,7 +19,10 @@ function renderedTiles(hand: Card[], lastDrawnIndex: number) {
       onDiscard={() => {}}
     />,
   );
-  return html.match(/<img[^>]+>/g) ?? [];
+  const dom = new DOMParser().parseFromString(html, 'text/html');
+  expect(dom.querySelector('img[src*="/tiles/"]')).toBeNull();
+  expect(dom.querySelectorAll('[data-tile-src]')).toHaveLength(hand.length);
+  return html.match(/<span data-tile-src=[^>]+>/g) ?? [];
 }
 
 describe('PlayerHand AI 建议高亮', () => {
@@ -58,7 +62,7 @@ describe('PlayerHand AI 建议高亮', () => {
 
     expect(html.match(/data-ting-discard="true"/g)).toHaveLength(2);
     expect(html.match(/data-ting-marker="glow"/g)).toHaveLength(2);
-    expect(html.match(/<img[^>]*data-ting-discard="true"[^>]*><span[^>]*data-ting-marker="glow"/g)).toHaveLength(2);
+    expect(html.match(/<span data-tile-src=[^>]*data-ting-discard="true"[^>]*><\/span><span[^>]*data-ting-marker="glow"/g)).toHaveLength(2);
     expect(html).not.toContain('打出一万后听牌');
     expect(html).not.toContain('aria-label="听牌提示"');
   });
@@ -119,7 +123,7 @@ describe('PlayerHand AI 建议高亮', () => {
       recommendedAction: null, tingHints: new Map([['w1', hint]]), onDiscard: () => {},
     };
     const html = renderToStaticMarkup(<PlayerHand {...props} canDiscard />);
-    const tiles = html.match(/<img[^>]+>/g) ?? [];
+    const tiles = html.match(/<span data-tile-src=[^>]+>/g) ?? [];
 
     for (const tile of tiles.slice(0, 2)) {
       expect(tile).toContain('dimmed');
@@ -149,14 +153,14 @@ describe('PlayerHand AI 建议高亮', () => {
     expect(html).toContain('aria-label="替换一万"');
     expect(html).toContain('aria-label="替换二万"');
     expect(html.match(/aria-label="替换/g)).toHaveLength(2);
-    expect(html.match(/<img[^>]+role="button"/g)).toBeNull();
+    expect(html.match(/<span data-tile-src=[^>]+role="button"/g)).toBeNull();
   });
 });
 
 it('marks only legal draggable tiles and disables drag for incompatible modes', () => {
   const props = { hand: [wan1, wan2], lastDrawnIndex: 1, canDiscard: true,
     legalDiscards: [{type: 'discard' as const, card: wan1}], recommendedAction: null, onDiscard: () => {} };
-  const tiles = renderToStaticMarkup(<PlayerHand {...props}/>).match(/<img[^>]+>/g)!;
+  const tiles = renderToStaticMarkup(<PlayerHand {...props}/>).match(/<span data-tile-src=[^>]+>/g)!;
   expect(tiles[0]).toContain('data-drag-enabled="true"');
   expect(tiles[1]).not.toContain('data-drag-enabled');
   for (const overrides of [{interactionMode:'locked' as const}, {debugReplaceEnabled:true}, {canDiscard:false},

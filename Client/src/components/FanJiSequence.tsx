@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import type { CSSProperties } from 'react';
 import { cardEq, cardName } from '@engine/types/card';
 import type { GameEffect } from '../state/gameReducer';
@@ -14,7 +15,7 @@ export default function FanJiSequence({ effect }: { effect: GameEffect }) {
   const chickens = effect.relatedCards ?? [];
   return <div className={styles.row} data-fan-ji-sequence="true">
     <div className={styles.source} data-reveal-role="source">
-      <img className={styles.tile} src={tileImage(effect.card)} alt={cardName(effect.card)} />
+      <TileFace className={styles.tile} src={tileImage(effect.card)} alt={cardName(effect.card)} />
       <span>翻牌</span>
     </div>
     {chickens.length > 0 && <div className={styles.group}>
@@ -25,7 +26,7 @@ export default function FanJiSequence({ effect }: { effect: GameEffect }) {
           return <div className={styles.slot} key={`${card.suit}${card.rank}`} data-reveal-role="chicken"
             style={{ '--delay': `${delay}ms` } as CSSProperties}>
             {gold ? <div className={styles.gold} aria-label={`金鸡：${cardName(card)}`}><GoldChickenReveal card={card} delayMs={delay} /></div>
-              : <img className={styles.tile} src={tileImage(card)} alt={cardName(card)} />}
+              : <TileFace className={styles.tile} src={tileImage(card)} alt={cardName(card)} />}
           </div>;
         })}
       </div>

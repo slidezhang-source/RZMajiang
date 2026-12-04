@@ -1,7 +1,7 @@
 import { clampFloatPosition, DRAG_RETURN_MS, isDropAccepted, nextDragPhase, TOUCH_LIFT_OFFSET_PX } from './dragDiscard';
 import styles from './PlayerHand.module.css';
 
-export function startHandDrag(down: PointerEvent, tile: HTMLImageElement, zone: HTMLElement,
+export function startHandDrag(down: PointerEvent, tile: HTMLSpanElement, zone: HTMLElement,
   onEnd: (dragged: boolean, committed: boolean) => void) {
   const start = { x: down.clientX, y: down.clientY };
   const source = tile.getBoundingClientRect();
@@ -10,7 +10,7 @@ export function startHandDrag(down: PointerEvent, tile: HTMLImageElement, zone: 
     : { x: source.width / 2, y: source.height / 2 + TOUCH_LIFT_OFFSET_PX };
   let zoneBottom: number;
   let accepted = false;
-  let layer: HTMLImageElement | undefined;
+  let layer: HTMLSpanElement | undefined;
   const events = new AbortController();
   const options = { signal: events.signal };
   const translate = (x: number, y: number) => `translate3d(${x}px, ${y}px, 0)`;
@@ -21,9 +21,10 @@ export function startHandDrag(down: PointerEvent, tile: HTMLImageElement, zone: 
       if (nextDragPhase('armed', { type: 'pointermove', start, current }) !== 'dragging') return;
       tile.setPointerCapture?.(down.pointerId);
       zoneBottom = zone.getBoundingClientRect().bottom;
-      layer = new Image();
-      layer.src = tile.src;
-      layer.alt = tile.alt;
+      layer = document.createElement('span');
+      layer.dataset.tileSrc = tile.dataset.tileSrc;
+      layer.style.setProperty('--tile-art', tile.style.getPropertyValue('--tile-art'));
+      layer.setAttribute('aria-hidden', 'true');
       layer.className = styles.dragLayer;
       layer.dataset.dragLayer = 'true';
       layer.dataset.dragPhase = 'dragging';

@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { ownScoreValue, settlementScoreSummary } from './settlementScoreSummary';
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { cardKey, cardName, type Card } from '@engine/types/card';
@@ -206,7 +207,7 @@ function SmallTile({
     );
   }
   if (!jiStatus) {
-    return <img className={tileClass} src={tileImage(card)} alt={alt} title={title} draggable={false} />;
+    return <TileFace className={tileClass} src={tileImage(card)} alt={alt} title={title} draggable={false} />;
   }
   return (
     <span
@@ -216,7 +217,7 @@ function SmallTile({
       data-ji-status={jiStatus}
       data-chong-feng-ji={isChongFengJi || undefined}
     >
-      <img src={tileImage(card)} alt={alt} draggable={false} />
+      <TileFace src={tileImage(card)} alt={alt} draggable={false} />
       {jiStatus === 'special' && <b className={styles.seal} aria-hidden="true">{isChongFengJi ? '冲' : '责'}</b>}
     </span>
   );

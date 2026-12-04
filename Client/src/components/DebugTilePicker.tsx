@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { allCards, cardKey, cardName, cardsToCountMap, type Card } from '@engine/types/card';
 import { tileImage } from '../utils/tileMap';
 import styles from './DebugTilePicker.module.css';
@@ -43,7 +44,7 @@ export default function DebugTilePicker({
                 aria-label={`${cardName(card)}，牌墙剩余${count}张`}
                 title={count > 0 ? `牌墙剩余 ${count} 张` : '牌墙中没有这张牌'}
               >
-                <img src={tileImage(card)} alt="" draggable={false} />
+                <TileFace src={tileImage(card)} alt="" draggable={false} />
                 <span>{count}</span>
               </button>
             );

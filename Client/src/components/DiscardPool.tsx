@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { DEFAULT_DISCARD_LAYOUT, landscapeDiscardLayout, MAX_LANDSCAPE_DISCARD_WIDTH } from './discardPoolLayout';
 import { tileImage } from '../utils/tileMap';
@@ -51,7 +52,7 @@ export default function DiscardPool({ playerId, cards, position, highlightLast, 
         const isLast = highlightLast && !hidden && i === cards.length - 1;
         const isRelated = Boolean(highlightCard && cardEq(card, highlightCard));
         return (
-          <img
+          <TileFace
             key={i}
             src={tileImage(card)}
             alt={hidden ? '' : isLast ? `最新弃牌：${cardName(card)}` : `弃牌：${cardName(card)}`}

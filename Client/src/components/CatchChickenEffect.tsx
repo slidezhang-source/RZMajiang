@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { cardKey, cardName } from '@engine/types/card';
 import type { GameEffect } from '../state/gameReducer';
@@ -66,7 +67,7 @@ export default function CatchChickenEffect({ effect }: Props) {
             const gold = goldKeys.has(key);
             return (
               <span key={key} className={`${styles.legendCard} ${gold ? styles.legendGold : ''}`}>
-                <img src={tileImage(card)} alt="" draggable={false} />
+                <TileFace src={tileImage(card)} alt="" draggable={false} />
                 <b>{gold ? '金鸡' : cardName(card)}</b>
               </span>
             );
