@@ -18,18 +18,30 @@ export function conservativeTileDanger(snapshot: DecisionSnapshot, card: Card): 
     ...Object.values(snapshot.discardsByPlayer).flat(),
     ...snapshot.opponents.flatMap(p => [...p.pengArea, ...p.gangArea.flatMap(g => g.cards)]),
   ]);
+  return publicTileDanger(visible, snapshot.opponents.map(p => ({
+    isBaoTing: p.isBaoTing, meldCount: p.pengArea.length / 3 + p.gangArea.length,
+    discards: snapshot.discardsByPlayer[p.id],
+  })), snapshot.wallRemaining, card);
+}
+
+export function publicTileDanger(
+  visible: ReadonlyMap<string, number>,
+  opponents: readonly { isBaoTing: boolean; meldCount: number; discards: Card[] }[],
+  wallRemaining: number,
+  card: Card,
+): number {
   const unseen = (rank: number) => rank < 1 || rank > 9 ? 0
     : Math.max(0, 4 - (visible.get(cardKey({ ...card, rank })) ?? 0));
   const pair = unseen(card.rank) / 4;
   const sequence = (unseen(card.rank - 2) * unseen(card.rank - 1)
     + unseen(card.rank - 1) * unseen(card.rank + 1)
     + unseen(card.rank + 1) * unseen(card.rank + 2)) / 48;
-  return Math.max(0, ...snapshot.opponents.map(p => {
-    const melds = p.pengArea.length / 3 + p.gangArea.length;
+  return Math.max(0, ...opponents.map(p => {
+    const melds = p.meldCount;
     const pressure = Math.min(1, (p.isBaoTing ? 0.7 : 0)
-      + melds * 0.13 + (1 - Math.min(1, snapshot.wallRemaining / 68)) * 0.35);
+      + melds * 0.13 + (1 - Math.min(1, wallRemaining / 68)) * 0.35);
     // An opponent's prior discard is evidence, never guaranteed safety in this ruleset.
-    const discarded = snapshot.discardsByPlayer[p.id].some(c => cardEq(c, card));
+    const discarded = p.discards.some(c => cardEq(c, card));
     return pressure * (0.2 + pair * 0.4 + sequence * 0.4) * (discarded ? 0.8 : 1);
   }));
 }

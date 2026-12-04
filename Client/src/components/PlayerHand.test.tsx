@@ -164,3 +164,19 @@ it('marks only legal draggable tiles and disables drag for incompatible modes', 
     expect(renderToStaticMarkup(<PlayerHand {...props} {...overrides}/>)).not.toContain('data-drag-enabled');
   }
 });
+
+it('TC-TINGEV-07 duplicated best tile gets one ring, bao ting stays green', () => {
+  const hand = [wan1, wan2, wan1];
+  const hint: TingHint = { waits: [], totalRemaining: 0 };
+  const props = { hand, lastDrawnIndex: 2, canDiscard: true, bestKey: 'w1',
+    legalDiscards: hand.map(card => ({ type: 'discard' as const, card })),
+    baoTingActions: hand.map(card => ({ type: 'bao_ting' as const, card })),
+    recommendedAction: { type: 'discard' as const, card: wan2 },
+    tingHints: new Map([['w1', hint], ['w2', hint]]), onDiscard: () => {} };
+  const normal = renderToStaticMarkup(<PlayerHand {...props} />);
+  expect(normal.match(/data-best="(?:true|false)"/g)).toEqual(['data-best="true"', 'data-best="false"', 'data-best="false"']);
+  expect(normal.match(/data-best-ring="true"/g)).toHaveLength(1);
+  const bao = renderToStaticMarkup(<PlayerHand {...props} interactionMode="bao_ting" />);
+  expect(bao.match(/data-best="false"/g)).toHaveLength(3);
+  expect(bao).not.toContain('data-best-ring');
+});

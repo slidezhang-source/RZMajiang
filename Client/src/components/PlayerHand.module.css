@@ -1,4 +1,16 @@
 .handShell {
+  --ting-green-1: #e6fff0;
+  --ting-green-2: #8ff0b4;
+  --ting-green-3: #2f9e63;
+  --ting-green-4: #b8f5cf;
+  --ting-green-glow: rgba(92,255,137,.95);
+  --ting-green-glow-soft: rgba(92,255,137,.55);
+  --ting-gold-1: #fff1cd;
+  --ting-gold-2: #e6c887;
+  --ting-gold-3: #b58b49;
+  --ting-gold-4: #e9cc91;
+  --ting-gold-glow: rgba(244,205,116,.95);
+  --ting-gold-glow-soft: rgba(244,205,116,.55);
   position: relative;
   max-width: 100%;
 }
@@ -74,6 +86,12 @@
 }
 
 .tingMark {
+  --mark-1: var(--ting-green-1);
+  --mark-2: var(--ting-green-2);
+  --mark-3: var(--ting-green-3);
+  --mark-4: var(--ting-green-4);
+  --mark-glow: var(--ting-green-glow);
+  --mark-glow-soft: var(--ting-green-glow-soft);
   --ting-mark-size: min(32px, calc(var(--hand-tile-width, 56px) - 6px));
   position: absolute;
   top: calc(-1 * (var(--ting-mark-size) + 4px));
@@ -86,15 +104,27 @@
   animation: tingFloat 2.2s ease-in-out infinite;
 }
 
+.tingMark[data-best="true"] {
+  --mark-1: var(--ting-gold-1);
+  --mark-2: var(--ting-gold-2);
+  --mark-3: var(--ting-gold-3);
+  --mark-4: var(--ting-gold-4);
+  --mark-glow: var(--ting-gold-glow);
+  --mark-glow-soft: var(--ting-gold-glow-soft);
+  width: calc(var(--ting-mark-size) * 1.15);
+  height: calc(var(--ting-mark-size) * 1.15);
+  top: calc(-1.15 * var(--ting-mark-size) - 8px);
+}
+
 .tingMark::before {
   content: "";
   position: absolute;
   inset: calc(var(--ting-mark-size) * -0.15);
   border-radius: 50%;
   background: radial-gradient(circle,
-    rgba(255, 232, 168, 0.55) 0%,
-    rgba(255, 214, 120, 0.22) 45%,
-    rgba(255, 214, 120, 0) 70%);
+    var(--mark-glow-soft) 0%,
+    var(--mark-glow-soft) 45%,
+    transparent 70%);
   animation: tingGlowPulse 1.6s ease-in-out infinite;
   transform-origin: 50% 50%;
 }
@@ -105,9 +135,9 @@
   width: 100%;
   height: 100%;
   filter:
-    drop-shadow(0 0 2px #fff6dd)
-    drop-shadow(0 0 8px rgba(244, 205, 116, 0.95))
-    drop-shadow(0 0 18px rgba(244, 205, 116, 0.6))
+    drop-shadow(0 0 2px var(--mark-1))
+    drop-shadow(0 0 8px var(--mark-glow))
+    drop-shadow(0 0 18px var(--mark-glow-soft))
     drop-shadow(0 2px 2px rgba(6, 28, 24, 0.65));
 }
 
@@ -130,9 +160,9 @@
   pointer-events: none;
 }
 
-.recommended {
+.bestTile {
   transform: translateY(-10px);
-  border-color: var(--gold);
+  border-color: var(--ting-gold-4);
   box-shadow: 0 0 16px rgba(214, 186, 126, 0.4);
 }
 
@@ -159,8 +189,8 @@
     margin-left: min(8px, 1.4vw);
   }
 
-  .recommended {
-    --recommended-hover-lift: -5px;
+  .bestTile {
+    --best-hover-lift: -5px;
     transform: translateY(-5px);
   }
 
@@ -184,8 +214,8 @@
     transform: translateY(-8px);
   }
 
-  .recommended:hover {
-    transform: translateY(var(--recommended-hover-lift, -12px));
+  .bestTile:hover {
+    transform: translateY(var(--best-hover-lift, -12px));
   }
 
   .exchangeSelected .enabled:hover {
@@ -215,7 +245,7 @@
 }
 
 .tile[data-touch-selected="true"] { transform: translateY(-8px); }
-.recommended[data-touch-selected="true"] { transform: translateY(-12px); }
+.bestTile[data-touch-selected="true"] { transform: translateY(-12px); }
 
 .hand[aria-disabled="true"] { pointer-events: none; }
 
