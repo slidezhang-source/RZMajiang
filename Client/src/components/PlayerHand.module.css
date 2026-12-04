@@ -1,4 +1,5 @@
 .handShell {
+  --best-tile-lift: 10px;
   --ting-green-1: #e6fff0;
   --ting-green-2: #8ff0b4;
   --ting-green-3: #2f9e63;
@@ -92,9 +93,9 @@
   --mark-4: var(--ting-green-4);
   --mark-glow: var(--ting-green-glow);
   --mark-glow-soft: var(--ting-green-glow-soft);
-  --ting-mark-size: min(32px, calc(var(--hand-tile-width, 56px) - 6px));
+  --ting-mark-size: min(24px, calc(var(--hand-tile-width, 56px) - 6px));
   position: absolute;
-  top: calc(-1 * (var(--ting-mark-size) + 4px));
+  top: calc(-1 * (var(--ting-mark-size) + 3px));
   left: 50%;
   width: var(--ting-mark-size);
   height: var(--ting-mark-size);
@@ -113,7 +114,7 @@
   --mark-glow-soft: var(--ting-gold-glow-soft);
   width: calc(var(--ting-mark-size) * 1.15);
   height: calc(var(--ting-mark-size) * 1.15);
-  top: calc(-1.15 * var(--ting-mark-size) - 8px);
+  top: calc(-1.15 * var(--ting-mark-size) - 6px - var(--best-tile-lift));
 }
 
 .tingMark::before {
@@ -161,7 +162,7 @@
 }
 
 .bestTile {
-  transform: translateY(-10px);
+  transform: translateY(calc(-1 * var(--best-tile-lift)));
   border-color: var(--ting-gold-4);
   box-shadow: 0 0 16px rgba(214, 186, 126, 0.4);
 }
@@ -189,9 +190,10 @@
     margin-left: min(8px, 1.4vw);
   }
 
+  .handShell { --best-tile-lift: 5px; }
+
   .bestTile {
     --best-hover-lift: -5px;
-    transform: translateY(-5px);
   }
 
 }

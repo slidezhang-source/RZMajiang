@@ -72,6 +72,7 @@ export default function PlayerHand({
     onHoverCard?.(null);
   }, [promptRevision, handKey, lastDrawnIndex, interactionMode, canDiscard, isBaoTing, debugReplaceEnabled, onHoverCard]);
   const recommendedIndex = recommendedDiscardIndex(hand, lastDrawnIndex, recommendedAction);
+  const markedKeys = new Set<string>();
   const bestIndex = isBaoTing ? lastDrawnIndex : hand.findIndex(card => cardKey(card) === bestKey);
   return (
     <div className={styles.handShell} onClickCapture={event => {
@@ -94,10 +95,13 @@ export default function PlayerHand({
             || (interactionMode === 'bao_ting' && !isBaoTingCandidate)
             || isLockedAfterBaoTing;
           const isRecommended = interactionMode === 'normal' && !isLockedAfterBaoTing && i === recommendedIndex;
+          const key = cardKey(card);
           const tingHint = isEnabled
-            ? tingHints.get(cardKey(card)) : undefined;
-          const isBest = Boolean(tingHint) && interactionMode === 'normal' && canDiscard
-            && i === bestIndex && cardKey(card) === bestKey;
+            ? tingHints.get(key) : undefined;
+          const showMarker = Boolean(tingHint || isBaoTingCandidate) && !markedKeys.has(key);
+          if (showMarker) markedKeys.add(key);
+          const isBest = showMarker && Boolean(tingHint) && interactionMode === 'normal' && canDiscard
+            && i === bestIndex && key === bestKey;
           const playAction = () => {
             // 出牌后清空关联牌悬停状态，避免鼠标仍停在原手牌上时牌桌高亮残留。
             if(exchange) { exchange.onToggle(i); return; }
@@ -169,7 +173,7 @@ export default function PlayerHand({
                 data-ting-discard={tingHint || isBaoTingCandidate ? 'true' : undefined}
                 data-bao-ting-candidate={isBaoTingCandidate ? 'true' : undefined}
                 data-table-tile="true"
-                data-card-key={cardKey(card)}
+                data-card-key={key}
                 data-touch-selected={selectedIndex === i || undefined}
                 onFocus={enterCard}
                 onBlur={leaveCard}
@@ -186,7 +190,7 @@ export default function PlayerHand({
                 tabIndex={canPlay ? 0 : -1}
                 draggable={false}
               />
-              {(tingHint || isBaoTingCandidate) && <span className={styles.tingMark} data-ting-marker="glow" data-best={isBest} aria-hidden="true">
+              {showMarker && <span className={styles.tingMark} data-ting-marker="glow" data-best={isBest} aria-hidden="true">
                 <svg viewBox="0 0 28 24" fill="none" focusable="false">
                   {isBest && <ellipse data-best-ring="true" cx="14" cy="12" rx="13" ry="11" stroke="var(--ting-gold-4)" strokeWidth="1.5" />}
                   <defs>
