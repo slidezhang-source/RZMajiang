@@ -23,7 +23,7 @@
 .scores .total b, .scores .total span { color: #a9f0c4; }
 .waits { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px; }
 .wait { display: flex; align-items: center; gap: 5px; min-width: 0; padding: 4px 5px; border: 1px solid #c1d2bd12; border-radius: 7px; background: #e2edda05; }
-.wait img { flex: none; width: 35px; height: 48px; border-radius: 3px; background: #e6fff0; box-shadow: 0 2px 4px #0003; }
+.wait img { flex: none; width: 35px; height: 48px; border-radius: 3px; background: #f4efdf; box-shadow: 0 2px 4px #0003; }
 .waitInfo { display: grid; flex: 1; align-content: center; gap: 2px; min-width: 0; color: #a4b9aa; font-size: 10px; }
 .waitNumber { color: #a9f0c4; font-size: 13px; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 .tags { display: flex; flex-wrap: wrap; gap: 3px; }
