@@ -10,16 +10,16 @@ describe('杠牌与特殊胡共用牌桌坐标', () => {
     const html = renderToStaticMarkup(<GameEffectLayer selfPlayerId={self} activeKong={kong}
       effect={{id: 35, kind: 'gang_shang_pao', player: 2, sourcePlayer: 1, card}} onComplete={()=>{}}/>);
     expect(html).toContain('data-art="ember-chrysanthemum"');
-    expect(html.match(/alt="暗杠牌背"/g)).toHaveLength(3);
-    expect(html.match(/alt="二万"/g)).toHaveLength(1);
-    expect(html.match(/alt="九筒"/g)).toHaveLength(1);
+    expect(html.match(/aria-label="暗杠牌背"/g)).toHaveLength(3);
+    expect(html.match(/aria-label="二万"/g)).toHaveLength(1);
+    expect(html.match(/aria-label="九筒"/g)).toHaveLength(1);
   });
 
   it('抢杠胡从原碰牌和未落定的第四张开始', () => {
     const html = renderToStaticMarkup(<GameEffectLayer selfPlayerId={0}
       effect={{id: 36, kind: 'qiang_gang', player: 2, sourcePlayer: 1, card}} onComplete={()=>{}}/>);
     expect(html).toContain('data-art="jade-blade-orchid"');
-    expect(html.match(/alt="九筒"/g)).toHaveLength(4);
+    expect(html.match(/aria-label="九筒"/g)).toHaveLength(4);
     expect(html).not.toContain('data-kong-cap');
   });
 });

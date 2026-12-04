@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { PlayerId, SettlementResult } from '@engine/types/game';
@@ -116,10 +117,13 @@ describe('SettlementModal', () => {
     expect(html).toMatch(/<span[^>]*>明牌鸡<\/span>/);
     expect(html).not.toContain('data-ji="true"');
     expect(html).not.toContain('data-chong-feng-ji="true"');
-    const hiddenJi = html.match(/<img[^>]*alt="玩家C手牌：一条"[^>]*>/)?.[0];
+    const dom = new DOMParser().parseFromString(html, 'text/html');
+    expect(dom.querySelector('img[src*="/tiles/"]')).toBeNull();
+    expect(dom.querySelectorAll('[data-tile-src]')).not.toHaveLength(0);
+    const hiddenJi = html.match(/<span data-tile-src=[^>]*aria-label="玩家C手牌：一条"[^>]*>/)?.[0];
     expect(hiddenJi).toBeTruthy();
     expect(hiddenJi).not.toContain('data-ji');
-    expect(html.match(/alt="玩家C暗杠：八筒"[^>]*data-ji="true"/g) ?? []).toHaveLength(0);
+    expect(html.match(/aria-label="玩家C暗杠：八筒"[^>]*data-ji="true"/g) ?? []).toHaveLength(0);
   });
 
   it('为胡牌、听牌和未听输出相互独立的状态样式标记', () => {
@@ -175,7 +179,7 @@ describe('SettlementModal', () => {
     expect(html.match(/data-ji-status="reverse"/g)).toHaveLength(4);
     expect(html).toContain('一条（金鸡）');
     expect(html).toContain('一条（反赔鸡）');
-    const invalidHandJi = html.match(/<img[^>]*alt="玩家C手牌：一条"[^>]*>/)?.[0];
+    const invalidHandJi = html.match(/<span data-tile-src=[^>]*aria-label="玩家C手牌：一条"[^>]*>/)?.[0];
     expect(invalidHandJi).toBeTruthy();
     expect(invalidHandJi).not.toContain('data-ji');
   });
@@ -213,8 +217,8 @@ describe('SettlementModal', () => {
       />,
     );
 
-    expect(html).toContain('alt="玩家B打出的明牌鸡：一条"');
-    expect(html).toMatch(/data-ji-status="reverse"[^>]*><img[^>]*alt="玩家B打出的明牌鸡：一条"/);
+    expect(html).toContain('aria-label="玩家B打出的明牌鸡：一条"');
+    expect(html).toMatch(/data-ji-status="reverse"[^>]*><span data-tile-src=[^>]*aria-label="玩家B打出的明牌鸡：一条"/);
   });
 
   it('分别标记普通翻牌鸡和常鸡，保留每张牌的类别提示', () => {
@@ -350,7 +354,7 @@ describe('SettlementModal', () => {
     );
 
     expect(html).toContain('aria-label="翻牌鸡：八筒、七筒、六筒"');
-    expect(html.match(/alt="翻牌鸡：/g)).toHaveLength(3);
+    expect(html.match(/<span data-tile-src=[^>]*aria-label="翻牌鸡：/g)).toHaveLength(3);
   });
 
   it('一炮多响时同时标记全部胡牌者并展示各自牌型', () => {

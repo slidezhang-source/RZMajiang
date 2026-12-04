@@ -38,7 +38,7 @@ it('三家可胡五万时同一轮微任务内全部过，下一家已摸牌且�
     expect(Date.now()).toBe(before);
     expect(engine.getContext().table).toMatchObject({ currentPlayer: 1, currentPhase: 'discard' });
     await act(async () => { await vi.advanceTimersByTimeAsync(999); });
-    expect(container.querySelector('[data-pending-discard="waiting"] img')?.getAttribute('alt')).toBe('刚打出的五万');
+    expect(container.querySelector('[data-pending-discard="waiting"] [data-tile-src]')?.getAttribute('aria-label')).toBe('刚打出的五万');
   } finally {
     act(() => root.unmount());
     vi.restoreAllMocks();

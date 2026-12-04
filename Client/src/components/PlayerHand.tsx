@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useEffect, useId, useLayoutEffect, useRef, useState } from 'react';
 import { CLICK_SUPPRESS_AFTER_DRAG_MS } from './dragDiscard';
 import { startHandDrag } from './handDragGesture';
@@ -139,7 +140,7 @@ export default function PlayerHand({
                   aria-label={`替换${cardName(card)}`}
                 ><span className={styles.replacePrefix}>替</span>换</button>
               )}
-              <img
+              <TileFace
                 data-drag-enabled={canDiscard && canPlay && !exchange || undefined}
                 onPointerDown={event => {
                   if (!event.currentTarget.dataset.dragEnabled || !event.isPrimary || event.button !== 0 || gesture.current || committed.current) return;

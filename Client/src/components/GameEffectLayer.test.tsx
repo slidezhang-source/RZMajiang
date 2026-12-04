@@ -28,7 +28,7 @@ describe('GameEffectLayer', () => {
     expect(html).toContain('data-effect-kind="responsibility_ji"');
     expect(html).toContain('责任鸡');
     expect(html).toContain('你 → 玩家C · 一条');
-    expect(html).toContain('alt="一条"');
+    expect(html).toContain('aria-label="一条"');
     expect(html.match(/data-effect-position=/g)).toHaveLength(2);
     expect(html).toContain('data-chicken-role="escape"');
     expect(html).toContain('data-chicken-role="receive"');
@@ -105,10 +105,11 @@ describe('GameEffectLayer tile choreography', () => {
       effect={{ id: 50, kind: 'gang', gangType, player: 2, sourcePlayer: 0, card: { suit: 'tong', rank: 6 } }} onComplete={() => {}} />);
     expect(html).toContain(`data-kong-type="${gangType}"`);
     expect(html.match(/data-kong-cap/g)).toHaveLength(1);
-    expect(html.match(/<img /g)).toHaveLength(4);
-    expect(html.match(/alt="六筒"/g)).toHaveLength(gangType === 'an' ? 1 : 4);
+    expect(html).not.toMatch(/<img[^>]+src="[^"]*\/tiles\//);
+    expect(html.match(/<span data-tile-src=/g)).toHaveLength(4);
+    expect(html.match(/aria-label="六筒"/g)).toHaveLength(gangType === 'an' ? 1 : 4);
     expect(html).toContain(gangType === 'ming' ? '--from-y:27%' : '--from-y:67%');
-    expect(html.match(/alt="暗杠牌背"/g) ?? []).toHaveLength(gangType === 'an' ? 3 : 0);
+    expect(html.match(/aria-label="暗杠牌背"/g) ?? []).toHaveLength(gangType === 'an' ? 3 : 0);
     expect(html).toContain('/tiles/mahjong_tiles/6tong.png');
     expect(html).not.toContain('<svg');
     expect(html).not.toContain('data-motion="gang"');
@@ -118,7 +119,7 @@ describe('GameEffectLayer tile choreography', () => {
   ] as const)('%s 使用对应数量的牌面参与动画', (kind, count) => {
     const html = renderToStaticMarkup(<GameEffectLayer selfPlayerId={0}
       effect={{ id: 5, kind, player: 1, card: { suit: 'tiao', rank: 1 } }} onComplete={() => {}} />);
-    expect(html.match(/<img /g)).toHaveLength(count);
+    expect(html.match(/<span data-tile-src=/g)).toHaveLength(count);
     expect(html).toContain(`data-motion="${kind}"`);
     expect(html).toContain('data-effect-position="right"');
   });

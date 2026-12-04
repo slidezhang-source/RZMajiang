@@ -133,7 +133,7 @@
   white-space: nowrap;
 }
 
-.legendCard img {
+.legendCard [data-tile-src] {
   width: 23px;
   height: 31px;
   border-radius: 3px;
@@ -142,7 +142,7 @@
 
 .legendCard b { font-weight: 500; }
 .legendGold { color: #ffd681; }
-.legendGold img {
+.legendGold [data-tile-src] {
   box-shadow:
     inset 0 0 7px rgba(255, 204, 84, .38),
     inset 0 -5px 9px rgba(177, 36, 27, .2),
@@ -212,5 +212,5 @@
 @media (prefers-reduced-motion: reduce) {
   .scan { display: none; }
   .vignette, .announcement, .legend, .holdNote { animation-timing-function: step-end; }
-  .legendGold img { animation: none; }
+  .legendGold [data-tile-src] { animation: none; }
 }

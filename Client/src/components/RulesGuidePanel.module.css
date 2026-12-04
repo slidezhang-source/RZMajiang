@@ -164,17 +164,17 @@
   gap: 2px;
 }
 
-.tiles img {
+.tiles [data-tile-src] {
   display: block;
   flex: 1 1 0;
   min-width: 18px;
   max-width: 40px;
   height: auto;
   aspect-ratio: 10 / 13;
-  object-fit: contain;
+  --tile-fit: contain;
 }
 
-.tiles img[data-highlight] {
+.tiles [data-tile-src][data-highlight] {
   border-radius: 4px;
   outline: 2px solid var(--dialog-focus);
   outline-offset: -2px;

@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { GAME_EFFECT_CONFIG } from './gameEffectConfig';
 import moonStyles from './MoonEffect.module.css';
 import { pickHuVariant } from './huVariants';
@@ -160,7 +161,7 @@ export default function EffectsPreviewPage() {
           <div className={styles.wallRight}>{Array.from({ length: 8 }, (_, i) => <i key={i} />)}</div>
           <div className={styles.centerMark}><strong>捉 鸡</strong><span>{sea ? '海底 · 余 3 张' : '牌墙余量 46'}</span></div>
           <div className={styles.hand} aria-hidden="true">
-            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(rank => <img key={rank} src={tileImage({ suit: 'tong', rank })} alt="" />)}
+            {[1, 2, 3, 4, 5, 6, 7, 8, 9].map(rank => <TileFace key={rank} src={tileImage({ suit: 'tong', rank })} alt="" />)}
           </div>
 
           <GameEffectLayer

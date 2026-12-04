@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useState } from 'react';
 import {
   DEFAULT_CHICKEN_RULES,
@@ -92,7 +93,7 @@ export default function ChickenRulesEditor({ value, scoringRules, onChange, onSc
                 const selected = value.changJiCards.some(candidate => cardEq(candidate, card));
                 return <button key={`${card.suit}-${card.rank}`} type="button" className={selected ? styles.selectedTile : ''}
                   aria-label={`${selected ? '取消' : '选择'}${cardName(card)}为常鸡`} aria-pressed={selected} onClick={() => toggleChangJi(card)}>
-                  <img src={tileImage(card)} alt="" draggable={false} />
+                  <TileFace src={tileImage(card)} alt="" draggable={false} />
                 </button>;
               })}
             </div></div>
