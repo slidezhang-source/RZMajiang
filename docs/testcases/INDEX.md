@@ -2,6 +2,29 @@
 
 Owner：测试 Agent。下表登记 TC-ID 与 REQ-ID 的对应关系。层级：单元 / 集成 / UI / 手工；套件：smoke / regression / full。
 
+## 验收用例：REQ-2026-1204-02（听牌提示绿色化 + 唯一金色最优张，RZW-134）
+
+验证对象：`feat/req-2026-1204-02-ting-hint-ev` @ `6bb10b62d8e9dd97d9516eefa8c5ded33e1ffbcf`（目标 `dev`，PR #3，未合入）；本地端口 15173 / 18787 / 18788（`deploy.sh` 环境变量覆盖，Agent 为 fake 模式），联机 `/health` 的 `buildCommit` = `6bb10b62d8e9dd97d9516eefa8c5ded33e1ffbcf`。UI 脚本在仓库根目录以 `node Client/e2e/rzw-134-tingev-acceptance.mjs http://127.0.0.1:15173` 运行（依赖仓库本地可解析的 playwright 包和 Chromium，截图输出到 `EVIDENCE_DIR`，默认 `./evidence`）。
+
+| TC-ID | 标题 | 层级 | 对应 REQ / 依据 | 套件 | 自动化状态与位置 | 最近执行结果 |
+|---|---|---|---|---|---|---|
+| TC-TINGEV-01 | 3 候选固定快照：avgScore/totalRemaining/danger/ev 与写死期望误差 ≤1e-6，bestKey 一致 | 单元 | REQ-2026-1204-02-1；PRD 4.1/6 | smoke, regression | `Client/src/components/discardTingValue.test.ts`（固定风险注入，不调用被测函数生成期望） | 通过 2026-12-04 `6bb10b6`：期望 [[5,4,0.1,0.55],[3,2,0.5,0.05],[7,0,0.9,0.3]]，bestKey=w5 |
+| TC-TINGEV-02 | 单候选 bestKey=该张且 ev=0.3 | 单元 | -1 | smoke | 同上 | 通过：bestKey=T2，ev=0.3 |
+| TC-TINGEV-03 | 两候选 ev 并列取手牌索引较小者 | 单元 | -1 | regression | 同上 | 通过：并列 ev=0.3，bestKey=w8（插入顺序第一） |
+| TC-TINGEV-04 | 同分同张数时 danger 小者胜 | 单元 | -1 | regression | 同上 | 通过：danger 0.5 vs 0.8，bestKey=w5 |
+| TC-TINGEV-05 | 空候选集 bestKey=null | 单元 | -1 | regression | 同上 | 通过：`{values:[],bestKey:null}` |
+| TC-TINGEV-06 | 14 个候选 100 次中位数 ≤50ms | 单元 | -1 | regression | 同上 | 通过：14 候选（allCards 每 rank 取一）100 次计时，中位数远小于 50ms |
+| TC-TINGEV-07 | 正常出牌阶段 3 个角标 data-best true=1/false=2，金色唯一 | UI | -2；PRD 4.2 | smoke | `Client/e2e/rzw-134-tingev-acceptance.mjs` 场景 A（seed 13175，1440×900） | 通过 2026-12-04：w5/w8 绿、T2 金；bestTrue=1，bestFalse=2 |
+| TC-TINGEV-08 | 普通角标命中 --ting-green-*，最优命中 --ting-gold-*，光晕对应令牌 | UI | -2 | smoke | 同上（计算样式 + SVG stop 解析） | 通过：绿 stop = #e6fff0/#8ff0b4/#2f9e63/#b8f5cf、光晕 rgba(92,255,137,.95)；金 stop = #fff1cd/#e6c887/#b58b49/#e9cc91、光晕 rgba(244,205,116,.95) |
+| TC-TINGEV-09 | 金色尺寸 ≥ 绿色 1.1 倍且存在 data-best-ring | UI | -2 | smoke | 同上；场景 D（390×844） | 通过：1440 下 36.8/32=1.15；390 下 23.16/20.14=1.15；ring 仅金色存在；金色张 bestTile 描边 #e9cc91 |
+| TC-TINGEV-10 | 报听选择模式候选全绿、无金色、无外环 | UI | -2；PRD 4.2 | smoke | 同上场景 B（seed 13175 点「报听」） | 通过：3 角标 data-best 全 false、无 ring、绿色令牌 |
+| TC-TINGEV-11 | 打出金色张后角标消失、新候选集 bestKey 唯一 | UI | -2；PRD 5 | regression | 同上场景 A（点击 T2 出牌后等待下一轮） | 通过：T2 角标消失；新候选集 w5/w8/t2，bestTrue=1 且为 t2 |
+| TC-TINGEV-12 | 听牌面板 .waitNumber/.tags/.total 绿色、无金色 | UI | -3；PRD 4.3 | smoke | 同上场景 A（悬停候选牌，计算样式 + CSSOM 规则） | 通过：waitNumber/total = rgb(169,240,196)；tags 规则 color rgb(169,232,194)/border rgba(127,216,164,.19)；面板边框 rgba(127,216,164,.376)=#7fd8a460；无金色值 |
+| TC-TINGEV-13 | AI 推荐张不在候选集时无金色 | UI | -4；PRD 4.4 | regression | 同上场景 E（seed 1 无候选局，点「提示」） | 通过：推荐张 T1 无 bestTile 类、border transparent、无金色光晕；全屏无金色 |
+| TC-TINGEV-14 | AI 推荐张 = bestKey 时金色唯一且无叠加类名 | 单元（UI 等价渲染） | -4；PRD 4.4 | regression | `Client/src/components/PlayerHand.tingev.test.tsx` | 通过：同张同时 data-recommended=true 与 data-best=true，class 仅 bestTile，ring 唯一 |
+| 补充：托管 | 托管开启后手牌提示与金色不显示 | UI | PRD 5（托管） | smoke | `Client/e2e/rzw-134-tingev-acceptance.mjs` 场景 C | 通过：托管前 3 角标，开启后 marker=0、data-best=true=0 |
+| 补充：全量回归 | 根目录 `npm test` 全绿 | 集成 | 回归基线 | smoke, regression | 命令：根目录 `npm test`（vitest run） | 通过 2026-12-04 `6bb10b6` + 本轮测试资产：103 套 / 678 项（删临时扫描文件后 102 套 / 677 项）0 失败 |
+
 ## 验收用例：REQ-RZW-18（dev 基线测试红灯修复，RZW-25）
 
 | TC-ID | 标题 | 层级 | 对应 REQ / 依据 | 套件 | 自动化状态与位置 | 最近执行结果 |
