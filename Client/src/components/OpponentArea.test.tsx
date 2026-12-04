@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import type { PlayerView } from '../state/gameReducer';
@@ -17,10 +18,13 @@ describe('OpponentArea', () => {
     };
     const hidden = renderToStaticMarkup(<OpponentArea player={player} position={position} />);
     const revealed = renderToStaticMarkup(<OpponentArea player={player} position={position} revealHand />);
-    const handBack = hidden.match(/<img [^>]*alt="手牌背面"[^>]*>/)?.[0];
-    const handFace = revealed.match(/<img [^>]*alt="玩家C手牌：三万"[^>]*>/)?.[0];
-    const kongBacks = hidden.match(/<img [^>]*alt="暗杠牌背"[^>]*>/g) ?? [];
-    const kongFace = hidden.match(/<img [^>]*alt="暗杠：八筒"[^>]*>/)?.[0];
+    const dom = new DOMParser().parseFromString(hidden, 'text/html');
+    expect(dom.querySelector('img[src*="/tiles/"]')).toBeNull();
+    expect(dom.querySelectorAll('[data-tile-src]')).toHaveLength(5);
+    const handBack = hidden.match(/<span data-tile-src=[^>]*aria-label="手牌背面"[^>]*>/)?.[0];
+    const handFace = revealed.match(/<span data-tile-src=[^>]*aria-label="玩家C手牌：三万"[^>]*>/)?.[0];
+    const kongBacks = hidden.match(/<span data-tile-src=[^>]*aria-label="暗杠牌背"[^>]*>/g) ?? [];
+    const kongFace = hidden.match(/<span data-tile-src=[^>]*aria-label="暗杠：八筒"[^>]*>/)?.[0];
 
     expect(handBack).toContain(`data-back-rotation="${rotation}"`);
     expect(handFace).toContain(`data-seat-rotation="${rotation}"`);
@@ -34,7 +38,7 @@ describe('OpponentArea', () => {
     const html = renderToStaticMarkup(<OpponentArea player={player} position="top" />);
     expect(html).toContain('aria-label="玩家C已报听"');
     expect(html).toContain('>报听</span>');
-    expect(html.match(/alt="手牌背面"/g)).toHaveLength(13);
+    expect(html.match(/aria-label="手牌背面"/g)).toHaveLength(13);
   });
   it('只在发牌阶段标记牌背入场动画', () => {
     const player: PlayerView = {
@@ -66,9 +70,9 @@ describe('OpponentArea', () => {
     const html = renderToStaticMarkup(<OpponentArea player={player} position="top" />);
 
     expect(html).toContain('aria-label="暗杠：八筒"');
-    expect(html.match(/alt="暗杠：八筒"/g)).toHaveLength(1);
-    expect(html.match(/alt="暗杠牌背"/g)).toHaveLength(3);
-    expect(html.match(/src="\/tiles\/mahjong_tiles\/8tong.png"/g)).toHaveLength(1);
+    expect(html.match(/<span data-tile-src=[^>]*aria-label="暗杠：八筒"/g)).toHaveLength(1);
+    expect(html.match(/aria-label="暗杠牌背"/g)).toHaveLength(3);
+    expect(html.match(/data-tile-src="\/tiles\/mahjong_tiles\/8tong.png"/g)).toHaveLength(1);
   });
 
   it('结算后用明牌替换手牌背面', () => {
@@ -89,8 +93,8 @@ describe('OpponentArea', () => {
 
     const html = renderToStaticMarkup(<OpponentArea player={player} position="right" revealHand />);
 
-    expect(html).toContain('alt="玩家B手牌：三万"');
-    expect(html).toContain('alt="玩家B手牌：二条"');
+    expect(html).toContain('aria-label="玩家B手牌：三万"');
+    expect(html).toContain('aria-label="玩家B手牌：二条"');
     expect(html).not.toContain('手牌背面');
     expect(html).not.toContain('/back.png');
   });

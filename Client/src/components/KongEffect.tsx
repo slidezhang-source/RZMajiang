@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import type { CSSProperties } from 'react';
 import { cardName } from '@engine/types/card';
 import type { PlayerId } from '@engine/types/game';
@@ -37,17 +38,17 @@ export default function KongEffect({ kong, duel, selfPlayerId }: {
     data-kong-phase={duel?.kind ?? 'stack'}>
     {base && <div key={`stack-${base.id}`} className={duel ? styles.recede : undefined}>
       <div className={styles.base}>
-        {[0, 1, 2].map(i => <img key={i} className={styles.tile}
+        {[0, 1, 2].map(i => <TileFace key={i} className={styles.tile}
           src={kind === 'an' ? tileBack() : tileImage(base.card)}
           alt={kind === 'an' ? '暗杠牌背' : cardName(base.card)} draggable={false} />)}
       </div>
-      {!robbed && <img data-kong-cap className={`${styles.cap} ${styles.tile}`}
+      {!robbed && <TileFace data-kong-cap className={`${styles.cap} ${styles.tile}`}
         src={tileImage(base.card)} alt={cardName(base.card)} draggable={false} />}
       <strong className={styles.stackTitle}>{KONG_TITLES[kind]}</strong>
     </div>}
     {duel && <div key={duel.id} className={styles.sequence}>
       <div className={styles.art}><KongDuelArt kind={robbed ? 'qiang_gang' : 'gang_shang_pao'}/></div>
-      <img className={`${styles.tile} ${styles.transfer} ${robbed ? styles.intercept : ''}`}
+      <TileFace className={`${styles.tile} ${styles.transfer} ${robbed ? styles.intercept : ''}`}
         src={tileImage(duel.card)} alt={cardName(duel.card)} draggable={false} />
       <strong className={styles.winTitle}>{title}</strong>
     </div>}

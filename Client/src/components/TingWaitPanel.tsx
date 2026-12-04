@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { cardName } from '@engine/types/card';
 import type { Pattern } from '@engine/types/game';
 import { tileImage } from '../utils/tileMap';
@@ -34,7 +35,7 @@ export default function TingWaitPanel({ hint, label = '听牌提示', className 
           const baoTing = hint.baoTing || wait.patterns?.includes('bao_ting_hu');
           return (
             <article key={`${wait.card.suit}-${wait.card.rank}`} className={`${styles.wait} ${wait.remaining === 0 ? styles.exhausted : ''}`}>
-              <img src={tileImage(wait.card)} alt={`听张：${cardName(wait.card)}`} draggable={false} />
+              <TileFace src={tileImage(wait.card)} alt={`听张：${cardName(wait.card)}`} draggable={false} />
               <div className={styles.waitInfo}>
                 <div>剩 <b className={styles.waitNumber}>{wait.remaining}</b></div>
                 <div><b className={styles.waitNumber}>{wait.score}</b> 分</div>

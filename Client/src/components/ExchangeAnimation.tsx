@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import {useContext} from 'react';
 import {TableSeats, tableSeatIndex} from './TableSeats';
 import { useEffect, useRef, type CSSProperties } from 'react';
@@ -47,10 +48,10 @@ export function ExchangeHand({value}:{value:Exchange}) {
     return index<0?0:remaining.splice(index,1)[0].index;
   });
   return <div className={styles.exchangeHand} data-card-zone="hand" style={{'--count':total} as CSSProperties} aria-label="换入牌展示并插入手牌">
-    {layout.map(entry=><img key={entry.id} src={tileImage(entry.card)} alt={cardName(entry.card)}
+    {layout.map(entry=><TileFace key={entry.id} src={tileImage(entry.card)} alt={cardName(entry.card)}
       data-incoming={entry.incoming} className={entry.incoming?styles.incoming:styles.kept}
       style={{'--origin':entry.incoming?entry.from:remaining[entry.from]?.index??entry.from,'--from':entry.from,'--to':entry.to} as CSSProperties}/>)}
-    {value.outgoing.map((card,i)=><img key={`out-${i}`} src={tileImage(card)} alt="" className={styles.outgoing}
+    {value.outgoing.map((card,i)=><TileFace key={`out-${i}`} src={tileImage(card)} alt="" className={styles.outgoing}
       style={{'--from':outgoingIndices[i]} as CSSProperties}/>)}
     {value.incoming.length>0&&<span className={styles.receivedLabel}>换入 {value.incoming.length} 张 · 正在理牌</span>}
   </div>;

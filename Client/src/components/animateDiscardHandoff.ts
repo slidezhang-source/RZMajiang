@@ -18,8 +18,8 @@ function sameRect(a: TileRect | undefined, b: TileRect): boolean {
 
 export function animateDiscardHandoff(
   motion: HTMLDivElement,
-  image: HTMLImageElement,
-  target: () => HTMLImageElement | null,
+  image: HTMLSpanElement,
+  target: () => HTMLSpanElement | null,
   sideways: boolean,
   finish: () => void,
 ): () => void {

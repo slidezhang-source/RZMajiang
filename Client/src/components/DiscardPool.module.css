@@ -15,7 +15,7 @@
 
 /* Grow the bottom river toward the center without reversing the individual faces. */
 .bottom,
-.bottom > img { scale: 1 -1; }
+.bottom > [data-tile-src] { scale: 1 -1; }
 
 .tile,
 .current {
@@ -41,7 +41,7 @@
 }
 
 /* 减少动态效果的全局样式会设置 transition-duration；池牌始终直接接棒。 */
-.pool > img {
+.pool > [data-tile-src] {
   transition-property: none;
 }
 

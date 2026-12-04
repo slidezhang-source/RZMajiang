@@ -17,7 +17,7 @@
 .packet rect{fill:#24664f;stroke:#e7d29b;stroke-width:2}
 .packet text{fill:#ffedbe;font-size:23px;font-weight:bold}
 .exchangeHand{--tile-w:var(--hand-tile-width,56px);--tile-h:var(--hand-tile-height,75px);position:relative;width:calc(var(--count)*var(--tile-w));height:var(--tile-h);margin:28px 0 8px}
-.exchangeHand img{position:absolute;left:0;bottom:0;width:var(--tile-w);height:var(--tile-h);border-radius:4px;box-sizing:border-box;transform:translateX(calc(var(--from)*var(--tile-w)))}
+.exchangeHand [data-tile-src]{position:absolute;left:0;bottom:0;width:var(--tile-w);height:var(--tile-h);border-radius:4px;box-sizing:border-box;transform:translateX(calc(var(--from)*var(--tile-w)))}
 .kept{animation:keptInsert 2800ms both}
 .incoming{z-index:2;border:2px solid #f4d28c;box-shadow:0 0 12px #efce8755;animation:receiveInsert 2800ms both}
 .outgoing{z-index:3;animation:sendAway 500ms both}

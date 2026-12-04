@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useId } from 'react';
 import { cardName, type Card } from '@engine/types/card';
 import { tileBack, tileImage } from '../utils/tileMap';
@@ -62,8 +63,8 @@ export default function HuEffect({variant, mode, card}: {variant: HuVariant; mod
         {variant === 'plum' ? <Plum departing={mode === 'discard'} pigment={pigment}/> : variant === 'orchid' ? <Orchid departing={mode === 'discard'} pigment={pigment} leaf={leaf}/> : <Lotus departing={mode === 'discard'} pigment={pigment} leaf={leaf}/>}
       </svg>
       <div className={styles.travel}><div className={styles.turn}>
-        <img className={styles.face} src={tileImage(card)} alt={cardName(card)} draggable={false}/>
-        {mode === 'zimo' && <img className={styles.back} src={tileBack()} alt="" draggable={false}/>}
+        <TileFace className={styles.face} src={tileImage(card)} alt={cardName(card)} draggable={false}/>
+        {mode === 'zimo' && <TileFace className={styles.back} src={tileBack()} alt="" draggable={false}/>}
       </div></div>
     </div>
     <strong>{mode === 'zimo' ? '自摸' : mode === 'receive' ? '点炮胡' : '放炮'}</strong>

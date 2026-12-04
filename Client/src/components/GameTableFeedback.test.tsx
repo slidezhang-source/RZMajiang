@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it } from 'vitest';
 import DiscardPool from './DiscardPool';
@@ -22,6 +23,9 @@ describe('牌桌操作焦点', () => {
       cards: [{ suit: 'wan' as const, rank: 1 }, { suit: 'tong' as const, rank: 2 }],
     };
     const visible = renderToStaticMarkup(<DiscardPool {...props} />);
+    const dom = new DOMParser().parseFromString(visible, 'text/html');
+    expect(dom.querySelector('img[src*="/tiles/"]')).toBeNull();
+    expect(dom.querySelectorAll('[data-tile-src]')).toHaveLength(2);
     expect(visible).toContain('最新弃牌：二筒');
     const waiting = renderToStaticMarkup(<DiscardPool {...props} hiddenIndexes={new Set([1])} />);
     expect(waiting).toContain('弃牌：一万');

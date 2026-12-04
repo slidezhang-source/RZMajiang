@@ -20,7 +20,7 @@
 .ring { border: 1.5px solid var(--light); box-shadow: 0 1px 4px #90cfcf; animation: circle 2600ms ease-out infinite; }
 .ring:nth-child(2) { animation-delay: 840ms; }
 .reflection { background: repeating-linear-gradient(0deg,transparent 0 3px,#f4efc388 4px 6px); mask-image: radial-gradient(ellipse,#000,transparent 65%); }
-.arrival img { position: absolute; height: 48%; bottom: -3%; right: -9%; transform: rotate(8deg); filter: drop-shadow(1px 3px 3px #142c33); }
+.arrival [data-tile-src] { position: absolute; height: 48%; bottom: -3%; right: -9%; transform: rotate(8deg); filter: drop-shadow(1px 3px 3px #142c33); }
 .arrival strong { position:absolute; top: 122%; width:210%; left:-55%; text-align:center; color:#fff0c3; font:700 clamp(18px,3vmin,34px) 'Songti SC',serif; letter-spacing:.14em; text-shadow:0 2px 6px #032525; }
 .fracture { left:var(--from-x); top:var(--from-y); }
 .fracture i { clip-path: polygon(0 0,58% 0,35% 100%,0 100%); animation: breakMoon 1450ms both; --dx:-24px; --angle:-18deg; }

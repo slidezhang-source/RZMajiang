@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '../engine';
+import type { Action } from '../types/action';
 import type { Card } from '../types/card';
 import type { PlayerId, SettlementResult } from '../types/game';
 
@@ -129,7 +130,7 @@ describe('GameEngine', () => {
 
     const requests: Array<{ player: PlayerId; actions: string[] }> = [];
     engine.on('action:request', event => {
-      requests.push({ player: event.player, actions: event.available.map(action => action.type) });
+      requests.push({ player: event.player, actions: event.available.map((action: Action) => action.type) });
     });
 
     (engine as unknown as { askResponses: (playerId: PlayerId) => void }).askResponses(3);
@@ -169,7 +170,7 @@ describe('GameEngine', () => {
 
     let actions: string[] = [];
     engine.on('action:request', event => {
-      if (event.player === 0) actions = event.available.map(action => action.type);
+      if (event.player === 0) actions = event.available.map((action: Action) => action.type);
     });
 
     (engine as unknown as { askResponses: (playerId: PlayerId) => void }).askResponses(2);
