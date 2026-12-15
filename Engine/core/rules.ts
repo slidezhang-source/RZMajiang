@@ -187,7 +187,7 @@ function canFormMeldsRec(countMap: Map<string, number>, remaining: number): bool
   return false;
 }
 
-function keyToCard(key: string): Card | null {
+export function keyToCard(key: string): Card | null {
   const m = key.match(/^([wtT])(\d+)$/);
   if (!m) return null;
   const suitMap: Record<string, Suit> = { w: 'wan', t: 'tiao', T: 'tong' };

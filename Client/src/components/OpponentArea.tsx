@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import type { CSSProperties } from 'react';
 import { cardEq, cardKey, cardName, type Card } from '@engine/types/card';
 import { tileImage, tileBack } from '../utils/tileMap';
@@ -34,7 +35,7 @@ export default function OpponentArea({ player, position, highlightCard = null, r
           {visibleHand
             ? visibleHand.map((card, i) => (
               <span key={i} className={styles.handTileSlot} data-dealing-tile={animateDeal || undefined}>
-                <img
+                <TileFace
                   src={tileImage(card)}
                   alt={`${player.name}手牌：${cardName(card)}`}
                   className={styles.revealedTile}
@@ -47,7 +48,7 @@ export default function OpponentArea({ player, position, highlightCard = null, r
               ))
             : Array.from({ length: player.handCount }).map((_, i) => (
               <span key={i} className={styles.handTileSlot} data-dealing-tile={animateDeal || undefined}>
-                <img src={tileBack()} alt="手牌背面" className={styles.backTile} data-back-rotation={rotation} draggable={false} />
+                <TileFace src={tileBack()} alt="手牌背面" className={styles.backTile} data-back-rotation={rotation} draggable={false} />
               </span>
               ))}
         </div>
@@ -65,7 +66,7 @@ export default function OpponentArea({ player, position, highlightCard = null, r
                   const isRelated = !hidden && Boolean(highlightCard && cardEq(c, highlightCard));
                   return (
                     <span key={cardIndex} className={styles.meldTileSlot}>
-                      <img
+                      <TileFace
                         src={hidden ? tileBack() : tileImage(c)}
                         alt={hidden ? '暗杠牌背' : `${actionName}：${cardName(c)}`}
                         className={`${styles.meldTile} ${isRelated ? styles.related : ''}`}

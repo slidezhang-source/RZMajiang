@@ -19,6 +19,13 @@ async function openDiscardTurn(page) {
   await page.locator('[data-game-table][data-waiting-for-self="true"]').waitFor();
   const tile = page.locator(playableSelector).first();
   await tile.waitFor();
+  assert.equal(await page.locator('img[src*="/tiles/"]').count(), 0);
+  await tile.evaluate(async element => {
+    const background = getComputedStyle(element, '::before').backgroundImage;
+    const image = new Image();
+    image.src = background.match(/^url\("(.*)"\)$/)?.[1] ?? '';
+    await image.decode();
+  });
   return tile;
 }
 
@@ -65,7 +72,7 @@ async function ipadCase(context, page) {
   const blank = { x: 24, y: 120 };
   assert.ok(await page.evaluate(({ x, y }) => {
     const target = document.elementFromPoint(x, y);
-    return target?.closest('[data-game-table]') && !target.closest('button, img, [role="button"]');
+    return target?.closest('[data-game-table]') && !target.closest('button, [data-tile-src], [role="button"]');
   }, blank), '触点应落在牌桌空白处');
   await page.touchscreen.tap(blank.x, blank.y);
   await assertFlatHand(page, '轻点牌桌空白处后手牌应保持平放');

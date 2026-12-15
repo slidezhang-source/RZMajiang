@@ -189,11 +189,11 @@ describe('规则速查面板', () => {
       const cards = [...dialog.querySelectorAll('[role="tabpanel"] > ul > li')];
       expect(cards.length).toBeGreaterThan(0);
       for (const card of cards) {
-        const images = [...card.querySelectorAll('img')];
+        const images = [...card.querySelectorAll('[data-tile-src]')];
         expect(images.length).toBeGreaterThan(0);
         for (const image of images) {
-          expect(image.getAttribute('src')).toMatch(/\/tiles\/mahjong_tiles\//);
-          expect(image.alt).not.toBe('');
+          expect(image.getAttribute('data-tile-src')).toMatch(/\/tiles\/mahjong_tiles\//);
+          expect(image.getAttribute('aria-label')).toBeTruthy();
         }
       }
       return cards.length;
@@ -201,7 +201,7 @@ describe('规则速查面板', () => {
 
     expect(countCards()).toEqual([5, 11, 5, 7]);
     const seaBottom = dialog.querySelector('[role="tabpanel"] > ul > li:nth-last-child(2)')!;
-    expect(seaBottom.querySelectorAll('img[src$="/back.png"]')).toHaveLength(3);
+    expect(seaBottom.querySelectorAll('[data-tile-src$="/back.png"]')).toHaveLength(3);
     const noSea = { ...defaultRules, gameRules: { ...defaultRules.gameRules, seaBottom: undefined } };
     renderGuide(noSea);
     expect(countCards()).toEqual([5, 11, 5, 7]);

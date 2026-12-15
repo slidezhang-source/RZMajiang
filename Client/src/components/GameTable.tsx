@@ -14,7 +14,9 @@ import { useGameEngine } from '../hooks/useGameEngine';
 import { useOnlineGame } from '../hooks/useOnlineGame';
 import { useTableVoice } from '../hooks/useTableVoice';
 import type { BaoTingAction, DiscardAction } from '@engine/types/action';
-import { cardKey, cardName, type Card } from '@engine/types/card';
+import { publicTileDanger } from '../../../Agent/algorithm/guizhou-v3';
+import { rankDiscardTingCandidates } from './discardTingValue';
+import { cardsToCountMap, cardKey, cardName, type Card } from '@engine/types/card';
 import type { PlayerId } from '@engine/types/game';
 import { DEFAULT_AGENT_STRATEGY } from '@engine/agent/types';
 import type { PlayerView } from '../state/gameReducer';
@@ -263,6 +265,20 @@ export default function GameTable() {
       : new Map(),
     [canShowDiscardTingHints, selfPlayer.hand, selfMeldCount, visibleCards, scoreContext, handInteractionMode],
   );
+  const bestKey = useMemo(() => {
+    if (!canDiscard || !discardTingHints.size) return null;
+    // Moving the candidate from our hand to our river preserves visible counts.
+    const visible = cardsToCountMap(visibleCards);
+    const opponents = activeState.players.filter(p => p.id !== selfPlayerId).map(p => ({
+      isBaoTing: Boolean(p.isBaoTing),
+      meldCount: p.pengCards.length / 3 + p.gangEntries.length,
+      discards: activeState.publicDiscardRecords?.filter(r => r.playerId === p.id).map(r => r.card) ?? p.discards,
+    }));
+    const legalKeys = new Set(activeState.availableActions.flatMap(a => a.type === 'discard' ? [cardKey(a.card)] : []));
+    const candidates = new Map([...discardTingHints].filter(([key]) => legalKeys.has(key)));
+    return rankDiscardTingCandidates(candidates, card => publicTileDanger(visible, opponents, activeState.wallRemaining, card)).bestKey;
+  }, [canDiscard, discardTingHints, visibleCards, activeState.players, selfPlayerId, activeState.publicDiscardRecords,
+    activeState.availableActions, activeState.wallRemaining]);
   const hoveredTingHint = hoveredHandCard && handInteractionMode !== 'locked'
     ? discardTingHints.get(cardKey(hoveredHandCard)) : undefined;
   const currentTingHint = useMemo(
@@ -508,10 +524,11 @@ export default function GameTable() {
               canDiscard={(canDiscard || (handInteractionMode === 'bao_ting' && !trusteeshipEnabled)) && !debugSwapEnabled}
               isBaoTing={selfPlayer.isBaoTing}
               legalDiscards={legalDiscards}
-              interactionMode={handInteractionMode}
+              interactionMode={trusteeshipEnabled ? 'locked' : handInteractionMode}
               baoTingActions={baoTingActions}
               recommendedAction={handInteractionMode === 'normal' && (aiHint.action?.type === 'discard' || aiHint.action?.type === 'bao_ting') ? aiHint.action : null}
               tingHints={discardTingHints}
+              bestKey={bestKey}
               onHoverCard={setHoveredHandCard}
               onDiscard={activePerformAction}
               onBaoTing={activePerformAction}

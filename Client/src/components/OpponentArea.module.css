@@ -127,7 +127,7 @@
 }
 
 .opponent [data-back-rotation] {
-  object-fit: contain;
+  --tile-fit: contain;
 }
 
 :is(.left, .right) :is(.backTile, .revealedTile, .meldTile) {

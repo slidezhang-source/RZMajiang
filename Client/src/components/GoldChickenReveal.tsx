@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useState, type CSSProperties } from 'react';
 import type { Card } from '@engine/types/card';
 import { tileImage } from '../utils/tileMap';
@@ -15,9 +16,9 @@ export default function GoldChickenReveal({ card, delayMs = 0 }: { card: Card; d
     <div className={styles.tile}>
       <div className={styles.back}><span>◆</span></div>
       <div className={styles.face}>
-        <img src={tileImage(card)} alt="" />
+        <TileFace src={tileImage(card)} alt="" />
         <span className={styles.lacquer} />
-        <img className={styles.gilded} src={tileImage(card)} alt="" />
+        <TileFace className={styles.gilded} src={tileImage(card)} alt="" />
         <span className={styles.seal}>金</span>
         <span className={styles.shine}/>
       </div>

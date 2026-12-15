@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useSeatIndex } from './TableSeats';
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { cardKey, cardName } from '@engine/types/card';
@@ -30,14 +31,14 @@ export default function PendingDiscardTile({
 }) {
   const seatIndex = useSeatIndex();
   const position = (['bottom', 'right', 'top', 'left'] as const)[seatIndex(selfPlayerId, discard.playerId)];
-  const image = useRef<HTMLImageElement>(null);
+  const image = useRef<HTMLSpanElement>(null);
   const motion = useRef<HTMLDivElement>(null);
   const { id, playerId, poolIndex, status } = discard;
   const key = cardKey(discard.card);
   useClientLayoutEffect(() => {
     if (status !== 'returning' || id === undefined || !onComplete || !motion.current || !image.current) return;
     const table = image.current.closest('[data-game-table]');
-    const target = () => table?.querySelector<HTMLImageElement>(
+    const target = () => table?.querySelector<HTMLSpanElement>(
       `[data-discard-slot="${poolIndex}"][data-player-id="${playerId}"][data-card-key="${key}"][data-discard-hidden]`,
     ) ?? null;
     return animateDiscardHandoff(motion.current, image.current, target, position === 'left' || position === 'right',
@@ -55,7 +56,7 @@ export default function PendingDiscardTile({
       aria-hidden={discard.status !== 'waiting' || undefined}
     >
       <div className={styles.motion} ref={motion}>
-        <img
+        <TileFace
           ref={image}
           data-player-id={playerId}
           src={tileImage(discard.card)}

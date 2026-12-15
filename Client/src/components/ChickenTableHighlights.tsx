@@ -158,10 +158,10 @@ function createGoldMaterial(tile: HTMLElement): GoldMaterialRecord {
   element.setAttribute('aria-hidden', 'true');
   const lacquer = document.createElement('span');
   lacquer.className = materialStyles.lacquer;
-  const face = document.createElement('img');
+  const face = document.createElement('span');
   face.className = materialStyles.gilded;
-  face.src = tile.getAttribute('src') ?? '';
-  face.alt = '';
+  face.dataset.tileSrc = tile.dataset.tileSrc;
+  face.style.setProperty('--tile-art', tile.style.getPropertyValue('--tile-art'));
   // The fixed overlay is outside the seat, so its face needs the source tile's rotation.
   const transform = getComputedStyle(tile).transform;
   if (transform !== 'none') {

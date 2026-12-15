@@ -53,6 +53,7 @@ describe('开局换牌',()=>{
       const engine=new GameEngine({openingExchange:rules});
       let result:Extract<GameEvent,{type:'exchange:resolved'}>|undefined;
       engine.on('exchange:resolved',event=>{result=event;});
+      // @ts-expect-error Preserve the original out-of-range seat in this runtime fixture.
       engine.start({seed,humanSeat:0});
       for(const id of [0,1,2,3] as PlayerId[]) engine.play(id,{type:'exchange',cards:defaultExchangeCards(engine.getPlayer(id).hand,rules)});
       directions.add(result!.direction!);

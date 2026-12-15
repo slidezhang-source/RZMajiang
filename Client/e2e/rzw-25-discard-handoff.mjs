@@ -56,8 +56,21 @@ async function startSampling(page) {
       return { x: x + width / 2, y: y + height / 2, width, height };
     }
 
+    const artwork = new Map();
+    function loaded(element) {
+      const background = getComputedStyle(element, '::before').backgroundImage;
+      const url = background.match(/^url\("(.*)"\)$/)?.[1];
+      if (!url) return false;
+      if (!artwork.has(url)) {
+        const image = new Image();
+        image.src = url;
+        artwork.set(url, image);
+      }
+      return artwork.get(url).naturalWidth > 0;
+    }
+
     function visible(element, box) {
-      if (!box || !element.naturalWidth || box.width === 0 || box.height === 0
+      if (!box || !loaded(element) || box.width === 0 || box.height === 0
         || box.x + box.width / 2 <= 0 || box.x - box.width / 2 >= innerWidth
         || box.y + box.height / 2 <= 0 || box.y - box.height / 2 >= innerHeight) return false;
       let opacity = 1;
@@ -73,7 +86,7 @@ async function startSampling(page) {
       const overlays = new Map([...document.querySelectorAll('[data-discard-event]')]
         .map(element => [element.dataset.discardEvent, element]));
       for (const [id, element] of overlays) {
-        const image = element.querySelector('img');
+        const image = element.querySelector('[data-tile-src]');
         records[id] ??= {
           player: element.dataset.playerId,
           index: element.dataset.pendingSlot,
@@ -85,7 +98,7 @@ async function startSampling(page) {
       for (const [id, entry] of Object.entries(records)) {
         if (entry.done) continue;
         const overlay = overlays.get(id);
-        const img = overlay?.querySelector('img');
+        const img = overlay?.querySelector('[data-tile-src]');
         const pool = document.querySelector(`[data-player-id="${entry.player}"][data-discard-position]`);
         const slot = pool?.querySelector(`[data-discard-slot="${entry.index}"][data-card-key="${entry.key}"]`);
         const imageRect = rect(img);
@@ -97,9 +110,9 @@ async function startSampling(page) {
         // 同玩家打出同名牌时，按物理槽位区分各张牌。
         const sameTile = [...overlays.values()].filter(node =>
           node.dataset.playerId === entry.player && node.dataset.pendingSlot === entry.index
-          && node.querySelector('img').dataset.cardKey === entry.key);
+          && node.querySelector('[data-tile-src]').dataset.cardKey === entry.key);
         const count = Number(poolVisible) + sameTile.filter(node => {
-          const image = node.querySelector('img');
+          const image = node.querySelector('[data-tile-src]');
           return visible(image, rect(image));
         }).length;
         const rotation = img && getComputedStyle(img).rotate;

@@ -37,7 +37,7 @@
 }
 
 .tile[data-back-rotation] {
-  object-fit: contain;
+  --tile-fit: contain;
 }
 
 .related {

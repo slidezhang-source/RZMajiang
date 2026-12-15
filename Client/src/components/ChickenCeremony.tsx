@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useId, type CSSProperties } from 'react';
 import { cardName, type Card } from '@engine/types/card';
 import { tileImage } from '../utils/tileMap';
@@ -43,7 +44,7 @@ export default function ChickenCeremony({ card, mode, direction = [1, 0] }: {
           </g>
         </svg>
       </div>
-      <img className={styles.tile} src={tileImage(card)} alt={cardName(card)} draggable={false}/>
+      <TileFace className={styles.tile} src={tileImage(card)} alt={cardName(card)} draggable={false}/>
     </div>
     <div className={styles.dust}>{[0,1,2,3,4].map(i=><i key={i} style={{'--i':i} as CSSProperties}/>)}</div>
     {mode === 'escape' && <span className={styles.empty}>鸡跑了</span>}

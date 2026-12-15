@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { cardName, type Card } from '@engine/types/card';
 import { tileImage } from '../utils/tileMap';
 import styles from './SuGuaDouEffect.module.css';
@@ -11,7 +12,7 @@ export default function SuGuaDouEffect({card}:{card:Card}) {
         <path className={styles.gold} pathLength="1" d="M50 113Q110 146 177 106M57 107Q110 132 168 103"/>
         <path className={styles.spark} d="M110 8V19M104 13H116M182 55V66M177 60H187"/>
       </svg>
-      <div className={styles.tile}><img src={tileImage(card)} alt={cardName(card)} draggable={false}/><span/></div>
+      <div className={styles.tile}><TileFace src={tileImage(card)} alt={cardName(card)} draggable={false}/><span/></div>
       <span className={styles.seal}>素</span>
     </div>
     <strong>素瓜豆</strong>

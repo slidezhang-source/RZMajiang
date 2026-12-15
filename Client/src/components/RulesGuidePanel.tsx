@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useEffect, useId, useRef, useState, type KeyboardEvent } from 'react';
 import { cardName } from '@engine/types/card';
 import {
@@ -29,9 +30,9 @@ function RuleTiles({ example }: { example: RuleGuideEntry['example'] }) {
   return (
     <div className={styles.tiles}>
       {example.backCount
-        ? Array.from({ length: example.backCount }, (_, index) => <img key={index} src={tileBack()} alt="牌背" />)
+        ? Array.from({ length: example.backCount }, (_, index) => <TileFace key={index} src={tileBack()} alt="牌背" />)
         : example.tiles.map((card, index) => (
-          <img key={index} src={tileImage(card)} alt={cardName(card)} data-highlight={highlighted[index] || undefined} />
+          <TileFace key={index} src={tileImage(card)} alt={cardName(card)} data-highlight={highlighted[index] || undefined} />
         ))}
     </div>
   );

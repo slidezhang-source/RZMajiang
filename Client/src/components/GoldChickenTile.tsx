@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import type { Card } from '@engine/types/card';
 import { tileImage } from '../utils/tileMap';
 import styles from './GoldChickenTile.module.css';
@@ -29,7 +30,7 @@ export default function GoldChickenTile({
       data-chong-feng-ji={isChongFengJi && Boolean(jiStatus) || undefined}
     >
       <span className={styles.lacquer} aria-hidden="true" />
-      <img className={styles.gilded} src={tileImage(card)} alt={alt} draggable={false} />
+      <TileFace className={styles.gilded} src={tileImage(card)} alt={alt} draggable={false} />
       <span className={styles.seal} aria-hidden="true">金</span>
       <span className={styles.shine} aria-hidden="true" />
       {settlement && <span className={styles.dust} aria-hidden="true"><i /><i /><i /></span>}

@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import type { CSSProperties } from 'react';
 import { cardEq, cardKey, cardName } from '@engine/types/card';
 import type { GangEntry } from '@engine/types/game';
@@ -50,7 +51,7 @@ export default function PlayerMeldArea({ pengCards, gangEntries, highlightCard =
                 const isRelated = !hidden && Boolean(highlightCard && cardEq(card, highlightCard));
                 return (
                   <span key={cardIndex} className={styles.tileSlot}>
-                  <img
+                  <TileFace
                     src={hidden ? tileBack() : tileImage(card)}
                     alt={hidden ? '暗杠牌背' : `${actionName}：${cardName(card)}`}
                     className={`${styles.tile} ${isRelated ? styles.related : ''}`}

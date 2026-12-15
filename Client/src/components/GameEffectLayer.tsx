@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import MoonEffect from './MoonEffect';
 import {useSeatIndex} from './TableSeats';
 import FanJiSequence, { fanJiSequenceDuration } from './FanJiSequence';
@@ -151,7 +152,7 @@ function TimedEffect({ effect, selfPlayerId, onComplete }: GameEffectLayerProps)
         {!specialKind && !bigPattern && !ceremonyKind && effect.kind !== 'hu' && <div className={styles.scene} aria-hidden="true" data-motion={effect.kind}>
           <span className={styles.ground} />
           {effect.kind === 'fan_ji' && effect.isGold ? <GoldChickenReveal key={effect.id} card={displayCard} /> : Array.from({ length: effect.kind === 'peng' ? 3 : 1 }, (_, index) => (
-            <img key={index} className={styles.motionTile} src={tileImage(displayCard)}
+            <TileFace key={index} className={styles.motionTile} src={tileImage(displayCard)}
               alt={cardName(displayCard)} draggable={false}
               style={{ '--tile-index': index } as CSSProperties} />
           ))}

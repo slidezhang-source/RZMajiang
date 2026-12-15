@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import type { CSSProperties } from 'react';
 import type { GameEffect } from '../state/gameReducer';
 import { tileImage } from '../utils/tileMap';
@@ -21,7 +22,7 @@ export default function MoonEffect({ effect, winner, source, title, description 
     <div className={styles.arrival}>
       <div className={styles.ring}/><div className={styles.ring}/>
       <div className={styles.moon}/><div className={styles.reflection}/>
-      <img src={tileImage(effect.card)} alt="" />
+      <TileFace src={tileImage(effect.card)} alt="" />
       <strong>{title}</strong>
     </div>
   </div>;

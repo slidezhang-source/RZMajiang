@@ -45,7 +45,7 @@
   animation: discardClaim 280ms cubic-bezier(.22, .72, .24, 1) both;
 }
 
-.motion img {
+.motion [data-tile-src] {
   position: relative;
   z-index: 2;
   display: block;
@@ -53,12 +53,12 @@
   height: 100%;
   border-radius: 5px;
   box-sizing: border-box;
-  object-fit: fill;
+  --tile-fit: 100% 100%;
 }
 
-.top img { rotate: 180deg; }
-.left img { rotate: 90deg; }
-.right img { rotate: -90deg; }
+.top [data-tile-src] { rotate: 180deg; }
+.left [data-tile-src] { rotate: 90deg; }
+.right [data-tile-src] { rotate: -90deg; }
 
 @keyframes discardEnter {
   from { opacity: 0; transform: translate(var(--entry-x), var(--entry-y)) scale(.62); }

@@ -136,7 +136,7 @@ describe('胡牌特效编排', () => {
     />);
     expect(html).toContain('data-fan-ji-choreography="tile-turn"');
     expect(html).toContain('>翻牌<');
-    expect(html).toContain('alt="九条"');
+    expect(html).toContain('aria-label="九条"');
     expect(html).toContain('data-reveal-role="source"');
     expect(html.match(/data-reveal-role="chicken"/g)).toHaveLength(2);
   });

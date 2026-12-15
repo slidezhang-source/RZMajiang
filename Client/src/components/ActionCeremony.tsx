@@ -1,3 +1,4 @@
+import TileFace from './TileFace';
 import { useId, type CSSProperties } from 'react';
 import type { Card } from '@engine/types/card';
 import { cardName } from '@engine/types/card';
@@ -42,7 +43,7 @@ export default function ActionCeremony({ kind, card }: { kind: CeremonyKind; car
           </>}
         </g>
       </svg>
-      <img className={styles.tile} src={tileImage(card)} alt={cardName(card)} draggable={false}/>
+      <TileFace className={styles.tile} src={tileImage(card)} alt={cardName(card)} draggable={false}/>
       <div className={styles.sparks}>{Array.from({length:14},(_,i)=><i key={i} style={{'--i':i,'--x':`${15+i*37%72}%`,'--y':`${20+i*23%65}%`} as CSSProperties}/>)}</div>
     </div>
     <strong className={styles.title}>{TITLES[kind]}</strong>

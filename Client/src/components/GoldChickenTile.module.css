@@ -29,7 +29,7 @@
   inset: 7%;
   width: 86%;
   height: 86%;
-  object-fit: fill;
+  --tile-fit: 100% 100%;
   background: transparent;
   filter: grayscale(1) invert(1) sepia(1) saturate(3.4) brightness(1.12);
   mix-blend-mode: screen;
@@ -99,7 +99,7 @@
   inset: 1% 2% 7%;
   width: 96%;
   height: 92%;
-  object-fit: contain;
+  --tile-fit: contain;
   filter: sepia(.72) saturate(2.4) hue-rotate(339deg) contrast(1.15);
   mix-blend-mode: multiply;
 }
