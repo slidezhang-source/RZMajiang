@@ -66,6 +66,8 @@ export interface PendingDiscard {
 }
 
 export interface UIState {
+  opening?: { dealer: PlayerId; seed: number };
+  wallTailDraws?: number;
   gameRules?: GameRules;
   exchange: {rules:import('@engine/config/exchange').OpeningExchangeRules;submitted:PlayerId[]} | null;
   exchangeAnimation: {source:'players'|'wall';direction:1|-1|2|null;counts:Record<PlayerId,number>;kept:Card[];originalHand:Card[];outgoing:Card[];incoming:Card[]} | null;
@@ -103,7 +105,7 @@ export type UIAction =
   | {type:'EXCHANGE_STATUS'; rules:import('@engine/config/exchange').OpeningExchangeRules;submitted:PlayerId[]}
   | {type:'EXCHANGE_RESOLVED'; source:'players'|'wall';direction:1|-1|2|null;counts:Record<PlayerId,number>;hands?:Record<PlayerId,Card[]>;outgoing?:Card[];incoming?:Card[]}
   | {type:'END_EXCHANGE_ANIMATION'}
-  | { type: 'BEGIN_DEAL'; gameRules?: GameRules; dealer: PlayerId; wallSize: number }
+  | { type: 'BEGIN_DEAL'; seed?: number; gameRules?: GameRules; dealer: PlayerId; wallSize: number }
   | { type: 'DEAL_BATCH'; player: PlayerId; cards: Card[] }
   | { type: 'INIT_GAME'; hands: Record<PlayerId, Card[]>; wallRemaining: number; dealer: PlayerId }
   | { type: 'DRAW'; player: PlayerId; card: Card }
@@ -256,6 +258,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
           : player),
         currentPlayer: action.dealer,
         wallRemaining: action.wallSize,
+        opening: action.seed !== undefined ? { dealer: action.dealer, seed: action.seed } : undefined,
+        wallTailDraws: 0,
         promptRevision: state.promptRevision,
       };
     }
@@ -428,6 +432,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
         currentPlayer: action.player,
         activeKong: state.activeKong?.player === action.player ? state.activeKong : null,
         wallRemaining: state.wallRemaining - 1,
+        // 杠成立到补摸之间仍有独立的动画帧，收到 DRAW 才能扣牌尾。
+        wallTailDraws: players.reduce((count, p) => count + p.gangEntries.length, 0),
         lastDrawnIndex,
         pendingDiscard: state.pendingDiscard?.status === 'waiting'
           ? { ...state.pendingDiscard, status: 'returning' }

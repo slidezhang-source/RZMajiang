@@ -35,6 +35,54 @@ function table(wall: number, mustWin: boolean | undefined, simple = false, enabl
   return {engine, ctx, snapshot: () => snapshot!, result: () => result!};
 }
 
+describe('杠牌必须能从牌尾补摸', () => {
+  it.each(['an_gang', 'bu_gang'] as const)('空墙拒绝 %s，剩一张时可以杠并补摸', type => {
+    const { engine, ctx } = table(0, false);
+    const player = ctx.players[0];
+    player.hand = [w(1), w(1), w(1), w(1), t(2), t(3), t(4), c(2), c(3), c(4), w(9)];
+    player.pengArea = [w(9), w(9), w(9)];
+    ctx.table.lastDrawn = w(9);
+    const actions = () => getAvailableActions(player, ctx.table, ctx).map(action => action.type);
+    const kong = type === 'an_gang'
+      ? { type, cards: [w(1), w(1), w(1), w(1)] as [Card, Card, Card, Card] }
+      : { type, card: w(9) };
+
+    expect(actions()).toContain('discard');
+    expect(actions()).not.toContain(type);
+    expect(engine.play(0, kong)).toMatchObject({ accepted: false, reason: 'illegal_action' });
+    expect(player.gangArea).toHaveLength(0);
+    expect(player.pengArea).toHaveLength(3);
+
+    ctx.table.wall = [c(5)];
+    expect(actions()).toContain(type);
+    expect(engine.play(0, kong).accepted).toBe(true);
+    expect(ctx.table.lastDrawn).toEqual(c(5));
+    expect(ctx.table.wall).toHaveLength(0);
+    expect(actions()).not.toContain('an_gang');
+  });
+
+  it.each([0, 1])('牌墙剩 %i 张时，明杠响应取决于能否补摸，仍可碰或过', remaining => {
+    const game = table(remaining, false);
+    const { players } = game.ctx;
+    players[0].hand = [w(7)];
+    players[1].hand = [w(7), w(7), w(7), ...ready.slice(0, 6), t(1), t(2), t(6), t(9)];
+    expect(game.engine.play(0, { type: 'discard', card: w(7) }).accepted).toBe(true);
+    const actions = game.snapshot().availableActions.map(action => action.type);
+    expect(actions).toEqual(expect.arrayContaining(['peng', 'pass']));
+    expect(actions.includes('ming_gang')).toBe(remaining > 0);
+
+    const result = game.engine.play(1, { type: 'ming_gang', discard: w(7) });
+    if (remaining === 0) {
+      expect(result).toMatchObject({ accepted: false, reason: 'illegal_action' });
+      expect(game.engine.play(1, { type: 'peng', discard: w(7) }).accepted).toBe(true);
+    } else {
+      expect(result.accepted).toBe(true);
+      expect(game.ctx.table.lastDrawn).toEqual(c(5));
+      expect(game.ctx.table.wall).toHaveLength(0);
+    }
+  });
+});
+
 describe('默认海底捞月', () => {
   it('开局使用不可改写的默认倍率 2，海底必胡关闭', () => {
     const engine = new GameEngine();
