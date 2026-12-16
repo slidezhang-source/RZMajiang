@@ -109,7 +109,8 @@ function initialNoShuffleEnabled(): boolean {
   return browserStorage()?.getItem(NO_SHUFFLE_STORAGE_KEY) === 'true';
 }
 
-export function useGameEngine(): {
+export function useGameEngine({ pauseBeforeDeal = false } = {}): {
+  resumeDeal: () => void;
   state: UIState;
   performAction: (action: Action) => void;
   getDebugWallCards: () => Card[];
@@ -133,8 +134,8 @@ export function useGameEngine(): {
   scoreLedger: LocalScoreLedger;
   clearScoreLedger: () => void;
   dismissGameEffect: (id: number) => void;
-  startNewGame: (options: LocalGameStartOptions) => Promise<void>;
-  rematchLocalGame: () => Promise<void>;
+  startNewGame: (options: LocalGameStartOptions, dealer?: PlayerId) => Promise<void>;
+  rematchLocalGame: (dealer?: PlayerId) => Promise<void>;
   returnToStart: () => void;
 } {
   const engineRef = useRef<GameEngine | null>(null);
@@ -171,6 +172,7 @@ export function useGameEngine(): {
   const lastStartOptionsRef = useRef<LocalGameStartOptions | null>(null);
   const previousRoundWallRef = useRef<import('@engine/types/card').Card[] | null>(null);
   const previousRoundDealerRef = useRef<PlayerId | null>(null);
+  const dealPaused = useRef(false);
   const currentSeedRef = useRef(0);
   const currentDecisionRef = useRef(new Map<PlayerId, number>());
   const pendingDecisionSnapshotsRef = useRef(new Map<PlayerId, DecisionSnapshot>());
@@ -521,8 +523,18 @@ export function useGameEngine(): {
       availableActionsRef.current = [];
     }
     dispatch(action);
+    if (pauseBeforeDeal && action.type === 'BEGIN_DEAL') {
+      dealPaused.current = true;
+      return;
+    }
     timerRef.current = setTimeout(processQueue, action.type === 'EXCHANGE_RESOLVED' ? EXCHANGE_DURATION_MS : action.type === 'DEAL_BATCH' ? 110 : 60);
-  }, []);
+  }, [pauseBeforeDeal]);
+
+  const resumeDeal = useCallback(() => {
+    if (!dealPaused.current) return;
+    dealPaused.current = false;
+    processQueue();
+  }, [processQueue]);
 
   const enqueue = useCallback((action: UIAction) => {
     if (replayRef.current) {
@@ -636,7 +648,7 @@ export function useGameEngine(): {
         };
       }
       const dealtCardCount = e.dealSteps.reduce((count, step) => count + step.cards.length, 0);
-      enqueue({ type: 'BEGIN_DEAL', gameRules:engine.gameRules, dealer: e.dealer, wallSize: e.wallRemaining + dealtCardCount });
+      enqueue({ type: 'BEGIN_DEAL', seed: e.seed, gameRules:engine.gameRules, dealer: e.dealer, wallSize: e.wallRemaining + dealtCardCount });
       for (const step of e.dealSteps) {
         enqueue({ type: 'DEAL_BATCH', player: step.playerId, cards: step.cards });
       }
@@ -755,12 +767,13 @@ export function useGameEngine(): {
     return engine;
   }, [cancelAIHint, cancelAgentRequests, clearRound, enqueue, enqueueGameEffect, recordSettlementScore, routeActionRequest, strategyForPlayer]);
 
-  const startNewGame = useCallback(async (options: LocalGameStartOptions) => {
+  const startNewGame = useCallback(async (options: LocalGameStartOptions, dealer?: PlayerId) => {
     if (startingRef.current) return;
     startingRef.current = true;
 
     // 清理旧定时器
     if (timerRef.current) clearTimeout(timerRef.current);
+    dealPaused.current = false;
     queueRef.current = [];
     processingRef.current = false;
     availableActionsRef.current = [];
@@ -787,6 +800,7 @@ export function useGameEngine(): {
     const engine = initEngine(options.scoringRules, options.chickenRules, options.openingExchange, options.gameRules);
     const noShuffleWall = useNoShuffle ? previousRoundWallRef.current : null;
     const noShuffleDealer = noShuffleWall ? previousRoundDealerRef.current : null;
+    const resolvedDealer = dealer ?? (noShuffleDealer !== null ? noShuffleDealer : undefined);
     const round: LocalRoundSnapshot = {
       version: 1,
       sessionId: sessionIdRef.current,
@@ -799,7 +813,8 @@ export function useGameEngine(): {
       start: {
         humanSeat: options.humanSeat,
         seed: options.seed,
-        ...(noShuffleWall && noShuffleDealer !== null ? { wall: noShuffleWall, dealer: noShuffleDealer } : {}),
+        ...(noShuffleWall ? { wall: noShuffleWall } : {}),
+        ...(resolvedDealer !== undefined ? { dealer: resolvedDealer } : {}),
       },
       commands: [],
       playerDecisionConfigs: playerDecisionConfigsRef.current,
@@ -864,13 +879,13 @@ export function useGameEngine(): {
     }
   }, [enqueue, initEngine, routeActionRequest]);
 
-  const rematchLocalGame = useCallback(async () => {
+  const rematchLocalGame = useCallback(async (dealer?: PlayerId) => {
     const previous = lastStartOptionsRef.current;
     if (!previous) return;
     await startNewGame(localRematchOptions(
       { ...previous, noShuffle: noShuffleEnabled },
       createRandomSeed(),
-    ));
+    ), dealer);
   }, [noShuffleEnabled, startNewGame]);
 
   const setNoShuffleEnabled = useCallback((enabled: boolean) => {
@@ -880,6 +895,9 @@ export function useGameEngine(): {
   }, []);
 
   const returnToStart = useCallback(() => {
+    dealPaused.current = false;
+    previousRoundWallRef.current = null;
+    previousRoundDealerRef.current = null;
     clearRound();
     engineRef.current = null;
     if (timerRef.current) clearTimeout(timerRef.current);
@@ -1100,6 +1118,7 @@ export function useGameEngine(): {
     clearScoreLedger,
     dismissGameEffect,
     startNewGame,
+    resumeDeal,
     rematchLocalGame,
     returnToStart,
   };
