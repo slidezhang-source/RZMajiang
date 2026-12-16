@@ -424,7 +424,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 - 明杠、暗杠、补杠分值随本套规则。
 - 杠后从牌墙尾部补摸一张。
 - 杠分不当场收，牌局结束统一结算。
-- 杠后无牌可补时杠仍成立，随后流局。
+- 牌墙为空时，不能明杠、暗杠或补杠。
 
 `basic.hu`
 - 自摸：其余三家各付一份牌型分。

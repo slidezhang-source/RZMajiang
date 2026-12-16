@@ -638,13 +638,13 @@ function ordinaryActions(
     }
 
     // 暗杠
-    const anGangCards = canAnGang(hand);
+    const anGangCards = table.wall.length ? canAnGang(hand) : [];
     for (const cards of anGangCards) {
       actions.push({ type: 'an_gang', cards: cards as [Card, Card, Card, Card] });
     }
 
     // 补杠
-    const buGangCard = canBuGang(player, table.lastDrawn);
+    const buGangCard = table.wall.length ? canBuGang(player, table.lastDrawn) : null;
     if (buGangCard) {
       actions.push({ type: 'bu_gang', card: buGangCard });
     }
@@ -674,7 +674,7 @@ function ordinaryActions(
     }
 
     // 杠（明杠）
-    if (canMingGang(player.hand, discard)) {
+    if (table.wall.length && canMingGang(player.hand, discard)) {
       actions.push({ type: 'ming_gang', discard });
     }
 
