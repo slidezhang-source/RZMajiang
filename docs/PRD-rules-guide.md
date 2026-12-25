@@ -384,7 +384,9 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 | pattern.bao_ting_hu | 报听胡 | 报听之后，自摸或点炮胡都算报听胡。 | 1万 2万 3万 4万 5万 6万 7万 8万 9万 2筒 3筒 4筒 5条 【5条】 | 报听后胡出听张 | bao_ting_hu | 始终 |
 | pattern.sha_bao_hu | 杀报胡 | 胡了已报听玩家打出的牌。 | 1万 2万 3万 4条 5条 6条 3条 4条 5条 7筒 8筒 9筒 6筒 6筒 | 胡报听者打出的牌 | bao_ting_hu | 始终 |
 
-> 分值列写的是 `getPatternScore()` 的入参键，不是字面数字；单吊→清一色、地龙→龙七对、天胡/地胡→`tian_di_hu`、报听胡/杀报胡→`bao_ting_hu` 由该函数映射，开发不得手写。
+> 牌型分值由 `getPatternScore()` 读取。单吊、地龙可独立设置，缺省时分别取清一色、龙七对。天胡和地胡共用 `tian_di_hu`，报听胡和杀报胡共用 `bao_ting_hu`。关闭报听时，隐藏报听、报听胡和杀报胡。
+>
+> 特殊胡和鸡牌有固定分时优先显示分数，关闭素瓜豆时隐藏该条。海底范围根据本局配置展示最后一圈或最后一张，旧方案仍显示余三张的示例。
 
 ### A3 捉鸡（5）
 
@@ -392,20 +394,20 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 |---|---|---|---|---|---|---|
 | chicken.chang_ji | 常鸡 | 本套规则指定的固定鸡牌，默认一条和八筒。 | 【1条】 【8筒】 | 一条、八筒是常鸡 | ji.changJiScore | chicken.changJi |
 | chicken.fan_pai_ji | 翻牌鸡 | 胡牌时翻一张牌，同花色的下一点为鸡；九之后回到一。 | 【3条】 4条 | 翻出 3 条，4 条是鸡 | ji.fanPaiJiScore | chicken.fanPaiJi |
-| chicken.jin_ji | 金鸡 | 翻牌鸡正好是常鸡时，这张常鸡按金鸡倍数计。 | 7筒 【8筒】 | 翻 7 筒，八筒升金鸡 | ji.jinJiMultiplier | chicken.jinJi |
-| chicken.chong_feng_ji | 冲锋鸡 | 每种常鸡第一次打出且没人碰杠，按冲锋鸡倍数归打出者。 | 【1条】 | 第一条鸡打出去了 | ji.chongFengJiMultiplier | chicken.chongFengJi |
+| chicken.jin_ji | 金鸡 | 翻牌鸡正好是常鸡时，这张常鸡按金鸡规则计。 | 7筒 【8筒】 | 翻 7 筒，八筒升金鸡 | ji.jinJiMultiplier | chicken.jinJi |
+| chicken.chong_feng_ji | 冲锋鸡 | 每种常鸡第一次打出且没人碰杠，按冲锋鸡规则计给打出者。 | 【1条】 | 第一条鸡打出去了 | ji.chongFengJiMultiplier | chicken.chongFengJi |
 | chicken.responsibility_ji | 责任鸡 | 首张常鸡被碰或杠后归碰杠者，碰杠者按冲锋鸡分与打出者结算。 | 1条 1条 1条 | 第一条鸡被碰走 | ji.chongFengJiMultiplier | chicken.chongFengJi |
 
 ### A4 特殊与结算（7）
 
 | id | 标题 | 一句话（≤40） | 示例牌（tiles） | 示例说明（≤20） | 分值 | 可见性 |
 |---|---|---|---|---|---|---|
-| special.qiang_gang | 抢杠胡 | 补杠的第四张被抢胡；补杠不成立、不计杠分，牌型分加倍。 | 5万 5万 5万 【5万】 | 补杠的第四张被抢 | qiang_gang（×N） | 始终 |
-| special.gang_shang_hua | 杠上花 | 杠后补摸的牌直接自摸，牌型分加倍。 | 2条 2条 2条 2条 【9筒】 | 杠后补摸 9 筒自摸 | gang_shang_hua（×N） | 始终 |
-| special.gang_shang_pao | 杠上炮 | 杠后补摸的牌打出去被胡，牌型分加倍，点炮者烧鸡烧杠。 | 6万 6万 6万 6万 【3万】 | 杠后打出的 3 万被胡 | gang_shang_pao（×N） | 始终 |
+| special.qiang_gang | 抢杠胡 | 补杠的第四张被抢胡；补杠不成立、不计杠分，按当前规则计分。 | 5万 5万 5万 【5万】 | 补杠的第四张被抢 | qiang_gang（×N） | 始终 |
+| special.gang_shang_hua | 杠上花 | 杠后补摸的牌直接自摸，按当前规则计分。 | 2条 2条 2条 2条 【9筒】 | 杠后补摸 9 筒自摸 | gang_shang_hua（×N） | 始终 |
+| special.gang_shang_pao | 杠上炮 | 杠后补摸的牌打出去被胡，按当前规则计分，点炮者烧鸡烧杠。 | 6万 6万 6万 6万 【3万】 | 杠后打出的 3 万被胡 | gang_shang_pao（×N） | 始终 |
 | special.tong_xing_zheng | 通行证 | 有杠的玩家，小牌也能点炮胡；只给资格，不额外加分。 | 6万 6万 6万 【6万】 | 有杠才有通行证 | 无加成 | 始终 |
-| special.su_gua_dou | 素瓜豆 | 自摸且一张鸡都没有、又不是大牌，胡牌分加倍。 | 1万 2万 3万 4万 5万 6万 7万 8万 9万 2条 3条 4条 5条 5条 | 自摸、无鸡、非大牌 | suGuaDouMultiplier（×N） | 始终 |
-| special.sea_bottom | 海底捞月 | 从倒数第四张摸走起，胡牌的最终牌型分乘配置倍数。 | 牌背 牌背 牌背 | 牌墙只剩三张 | seaBottom.multiplier（×N） | seaBottom |
+| special.su_gua_dou | 素瓜豆 | 自摸且一张鸡都没有、又不是大牌，按当前规则计分。 | 1万 2万 3万 4万 5万 6万 7万 8万 9万 2条 3条 4条 5条 5条 | 自摸、无鸡、非大牌 | suGuaDouMultiplier（×N） | 始终 |
+| special.sea_bottom | 海底捞月 | 进入海底后，胡牌按海底规则计分。 | 牌背 牌背 牌背 | 牌墙只剩三张 | seaBottom.multiplier（×N） | seaBottom |
 | special.liuju | 流局查叫 | 牌墙摸完没人胡，未听牌者向每名听牌者支付其最高牌型分。 | 1万 2万 3万 4万 5万 6万 7万 8万 9万 2筒 3筒 4筒 【5条】 | 听 5 条，等待查叫 | 取最高牌型分 | 始终 |
 
 ## 附录 B：详细模式细则（每条 1–4 条，每条 ≤ 30 字）
@@ -465,7 +467,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 `pattern.dan_diao`
 - 四组面子必须全部碰或杠后成立。
 - 不再另计大对子。
-- 分值始终等同清一色。
+- 分值按当前规则结算。
 
 `pattern.di_long`
 - 碰过一组以上，或有过任何杠，都不成立。
@@ -503,7 +505,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 
 `chicken.jin_ji`
 - 翻牌鸡正好是常鸡时生效。
-- 金鸡叠冲锋鸡时按两倍相乘。
+- 冲锋鸡按倍计时以金鸡分为基数。
 - 需同时开启常鸡与翻牌鸡。
 
 `chicken.chong_feng_ji`
@@ -519,16 +521,16 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 `special.qiang_gang`
 - 只能抢补杠，不能抢明杠或暗杠。
 - 被抢后补杠不成立，也不计杠分。
-- 牌型分加倍。
+- 按当前规则计分。
 
 `special.gang_shang_hua`
 - 杠后补摸的牌直接自摸。
-- 牌型分加倍。
+- 按当前规则计分。
 - 可与素瓜豆叠加。
 
 `special.gang_shang_pao`
 - 杠后补摸的牌打出后被胡。
-- 牌型分加倍。
+- 按当前规则计分。
 - 点炮者烧鸡烧杠，鸡分与杠分清零。
 
 `special.tong_xing_zheng`
@@ -543,7 +545,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 
 `special.sea_bottom`
 - 从倒数第四张摸走、余三张时开始。
-- 最终牌型分乘配置倍数。
+- 按配置给最终牌型分加分或乘倍。
 - 流局不乘倍数。
 - 海底必胡开启时只能胡。
 

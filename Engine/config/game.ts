@@ -6,7 +6,8 @@ export interface GameRules {
   missingSuit: boolean;
   allowedSuits: Suit[];
   /** Omitted in older profiles and whenever the rule is off. */
-  seaBottom?: { multiplier: number; mustWin: boolean };
+  seaBottom?: { multiplier: number; mustWin: boolean; range?: 'round' | 'last' };
+  baoTing?: boolean;
 }
 export const DEFAULT_GAME_RULES: Readonly<GameRules> = Object.freeze({
   mode: 'standard', missingSuit: false, allowedSuits: ['wan', 'tiao', 'tong'] as Suit[],
@@ -22,16 +23,23 @@ export function validateGameRules(value?: unknown): GameRules {
     || new Set(v.allowedSuits).size !== v.allowedSuits.length
     || v.allowedSuits.some(s => !['wan', 'tiao', 'tong'].includes(s))) throw new Error('可选花色须选择两种或三种不同花色');
   const sea = v.seaBottom;
+  if (v.baoTing !== undefined && typeof v.baoTing !== 'boolean') throw new Error('报听必须是开关');
+  if (sea?.range !== undefined && sea.range !== 'round' && sea.range !== 'last') throw new Error('海底范围无效');
   if (sea !== undefined && (!sea || !Number.isFinite(sea.multiplier) || sea.multiplier <= 0
     || typeof sea.mustWin !== 'boolean')) throw new Error('海底倍率须为正数，海底必胡须为开关');
   return {
     mode: v.mode, missingSuit: v.missingSuit,
     allowedSuits: (['wan', 'tiao', 'tong'] as Suit[]).filter(suit => v.allowedSuits.includes(suit)),
-    ...(sea ? { seaBottom: { multiplier: sea.multiplier, mustWin: sea.mustWin } } : {}),
+    ...(v.baoTing === false ? { baoTing: false } : {}),
+    ...(sea ? { seaBottom: { multiplier: sea.multiplier, mustWin: sea.mustWin,
+      ...(sea.range ? { range: sea.range } : {}) } } : {}),
   };
 }
 export function seaBottomActive(rules: GameRules | undefined, wallRemaining: number): boolean {
-  return Boolean(rules?.seaBottom) && wallRemaining >= 0 && wallRemaining < 4;
+  if (!rules?.seaBottom || wallRemaining < 0) return false;
+  // 旧方案固定最后四张，新方案按实际座位数计算一圈。
+  if (rules.seaBottom.range === 'last') return wallRemaining === 0;
+  return wallRemaining < (rules.seaBottom.range === 'round' ? activePlayerIds(rules).length : 4);
 }
 
 export function activePlayerIds(rules: Pick<GameRules, 'mode'> = DEFAULT_GAME_RULES): PlayerId[] {

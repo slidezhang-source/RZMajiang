@@ -448,6 +448,7 @@ export function getTingCards(hand: Card[], meldCount = 0): Card[] {
  * 报听必须门清且只能发生在玩家自己的第一次出牌。
  */
 export function getBaoTingDiscards(player: PlayerState): Card[] {
+  if (player.gameRules?.baoTing === false) return [];
   if (
     player.isBaoTing
     || player.hasBaoTing
@@ -851,6 +852,15 @@ export function chargeDiscards(records: readonly DiscardRecord[], commonCards: r
   return charges;
 }
 
+function goldenChickenScore(rules: ScoringRules): number {
+  return rules.fixedScores?.jinJi ?? rules.ji.changJiScore * rules.ji.jinJiMultiplier;
+}
+
+// 冲锋鸡与责任鸡共用计分方式，基础鸡已入账，只补差额。
+function chargeAdjustment(base: number, rules: ScoringRules): number {
+  return (rules.fixedScores?.chongFengJi ?? base * rules.ji.chongFengJiMultiplier) - base;
+}
+
 /** 单个玩家已有的鸡牌值；不计算与其他玩家的收付。 */
 export function calcOwnedJiScore(
   player: PlayerState,
@@ -880,7 +890,7 @@ export function calcOwnedJiScore(
       && fanPaiJiCards.some(jiCard => cardEq(card, jiCard));
     if (!isCommonChicken && !isFlippedChicken) continue;
     const value = isCommonChicken && isFlippedChicken && chickenRules.enabled.jinJi
-      ? scoringRules.ji.changJiScore * scoringRules.ji.jinJiMultiplier
+      ? goldenChickenScore(scoringRules)
       : isCommonChicken
         ? scoringRules.ji.changJiScore
         : scoringRules.ji.fanPaiJiScore;
@@ -894,10 +904,9 @@ export function calcOwnedJiScore(
     if (record.playerId !== playerId) continue;
     const baseValue = chickenRules.enabled.fanPaiJi && chickenRules.enabled.jinJi
       && fanPaiJiCards.some(jiCard => cardEq(record.card, jiCard))
-      ? scoringRules.ji.changJiScore * scoringRules.ji.jinJiMultiplier
+      ? goldenChickenScore(scoringRules)
       : scoringRules.ji.changJiScore;
-    // 这张弃牌已在 allCards 中按 baseValue 计过一次，此处只补到配置的冲锋倍率。
-    total += baseValue * (scoringRules.ji.chongFengJiMultiplier - 1);
+    total += chargeAdjustment(baseValue, scoringRules);
   }
 
   return { score: total, isSuGuaDou: false };
@@ -905,7 +914,7 @@ export function calcOwnedJiScore(
 
 /**
  * 计算责任鸡对责任人的逐对补差。
- * 被碰杠的首张常鸡归取得者所有；对打出者按配置的责任鸡倍率补差。
+ * 被碰杠的首张常鸡归取得者所有，对打出者按配置的责任鸡分值补差。
  */
 export function calcResponsibilityJiAdjustments(
   discardRecords: DiscardRecord[],
@@ -934,11 +943,9 @@ export function calcResponsibilityJiAdjustments(
     if (holders.length === 0) continue;
     const baseValue = chickenRules.enabled.fanPaiJi && chickenRules.enabled.jinJi
       && fanPaiJiCards.some(jiCard => cardEq(record.card, jiCard))
-      ? scoringRules.ji.changJiScore * scoringRules.ji.jinJiMultiplier
+      ? goldenChickenScore(scoringRules)
       : scoringRules.ji.changJiScore;
-    const responsibilityBonus = baseValue * (
-      scoringRules.ji.chongFengJiMultiplier - 1
-    );
+    const responsibilityBonus = chargeAdjustment(baseValue, scoringRules);
     for (const holder of holders) {
       const byHolder = adjustments[holder] ?? {};
       byHolder[record.playerId] = (byHolder[record.playerId] ?? 0) + responsibilityBonus;

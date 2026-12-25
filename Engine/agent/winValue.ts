@@ -3,7 +3,7 @@ import type { ChickenRules } from '../config/chicken';
 import type { ScoringRules } from '../config/scoring';
 import { calcGangScore, calcGangScoresByOpponent, calcOwnedJiScore, calcResponsibilityJiAdjustments,
   getPlayerPatterns, getPlayerTingCards, isSuGuaDou } from '../core/rules';
-import { calcPatternScore, settlePairs } from '../core/settlement';
+import { applySeaBottom, calcPatternScore, settlePairs } from '../core/settlement';
 import { cardEq } from '../types/card';
 import type { GameContext, Pattern, PlayerId, SpecialHu } from '../types/game';
 import type { DecisionSnapshot } from '../types/snapshot';
@@ -44,8 +44,10 @@ export function estimateWin(context: GameContext, self: PlayerId, patterns: Patt
     return { player: p.id, chicken: ji[p.id], gang: gang[p.id] };
   });
   const payment = selfDraw ? 'zimo' : 'dianpao';
-  const patternScore = calcPatternScore(patterns, special, isSuGuaDou(patterns, ji[self], payment), scoring)
-    * (seaBottomActive(table.gameRules, table.wall.length) ? table.gameRules!.seaBottom!.multiplier : 1);
+  const patternScore = applySeaBottom(
+    calcPatternScore(patterns, special, isSuGuaDou(patterns, ji[self], payment), scoring), scoring,
+    seaBottomActive(table.gameRules, table.wall.length) ? table.gameRules!.seaBottom!.multiplier : undefined,
+  );
   const byOpponent = calcGangScoresByOpponent(players, gang, scoring);
   const responsibility = calcResponsibilityJiAdjustments(records, undefined, scoring, chicken);
   const ready = { ...players[self], hand: [...context.players[self].hand] };

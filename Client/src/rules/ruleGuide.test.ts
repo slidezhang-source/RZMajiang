@@ -19,6 +19,22 @@ const settlement = readFileSync(new URL('../components/SettlementModal.tsx', imp
 const groupsCount = (rules: RuleContext) => getRuleGuideGroups(rules).map(group => group.entries.length);
 
 describe('规则速查数据', () => {
+  it('自定义分数、报听与素瓜豆开关以及最后一张与本局规则一致', () => {
+    const entries = getRuleGuideGroups({
+      gameRules: { ...DEFAULT_GAME_RULES, baoTing: false, seaBottom: { range: 'last', multiplier: 1, mustWin: true } },
+      scoringRules: createScoringRules({
+        suGuaDouEnabled: false,
+        fixedScores: { dan_diao: 21, seaBottom: 5, jinJi: 7, qiang_gang: 4 },
+      }),
+    }).flatMap(group => group.entries);
+    const find = (title: string) => entries.find(entry => entry.title === title);
+    for (const title of ['报听', '报听胡', '杀报胡', '素瓜豆']) expect(find(title)).toBeUndefined();
+    expect(find('单吊')?.scoreLabel).toBe('21 分');
+    expect(find('金鸡')?.scoreLabel).toBe('7 分');
+    expect(find('抢杠胡')?.scoreLabel).toBe('4 分');
+    expect(find('海底捞月')).toMatchObject({ scoreLabel: '5 分', example: { backCount: 1 } });
+  });
+
   it('逐条复录附录 A、B 的 29 条文案，并符合 Unicode 字数上限', () => {
     const rows = [...appendix.matchAll(/^\| ((?:basic|pattern|chicken|special)\.\w+) \| (.*?) \| (.*?) \| (.*?) \| (.*?) \|/gm)];
     const details = new Map([...appendix.matchAll(/^`((?:basic|pattern|chicken|special)\.\w+)`\n((?:- .+\n?)+)/gm)]
