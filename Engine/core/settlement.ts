@@ -175,38 +175,55 @@ export function createSettlementPlayerCards(
   return result;
 }
 
-/**
- * 计算牌型最终分：基础分×特殊胡倍数×素瓜豆倍数
- */
+const purePairs = [
+  ['long_qi_dui', 'qing_long_qi'], ['qi_dui', 'qing_qi_dui'],
+  ['dan_diao', 'qing_dan_diao'], ['da_dui_zi', 'qing_da_dui'],
+] as const;
+
+function basePatternScore(patterns: Pattern[], rules: ScoringRules): number {
+  // 组合分只替换对应的两项，保留报听等其余加分。
+  if (patterns.includes('qing_yi_se')) {
+    for (const [pattern, key] of purePairs) {
+      const points = rules.fixedScores?.[key];
+      if (points !== undefined && patterns.includes(pattern)) {
+        return patterns.filter(p => p !== 'qing_yi_se' && p !== pattern)
+          .reduce((sum, p) => sum + getPatternScore(rules, p), points);
+      }
+    }
+  }
+  return patterns.reduce((sum, p) => sum + getPatternScore(rules, p), 0);
+}
+
+/** 特殊胡先合并固定加分，再应用倍率。海底最后单独结算。 */
 export function calcPatternScore(
   patterns: Pattern[],
   specialHu: SpecialHu[],
   isSuGuaDou: boolean,
   scoringRules: ScoringRules = DEFAULT_SCORING_RULES,
 ): number {
+  if (scoringRules.suGuaDouEnabled === false) isSuGuaDou = false;
   if (scoringRules.scoringMode === 'simple') {
     return scoringRules.tierScores[calcPatternTier(patterns, specialHu, isSuGuaDou)];
   }
-  // 基础分：所有牌型加算
-  let baseScore = 0;
-  for (const p of patterns) {
-    baseScore += getPatternScore(scoringRules, p);
-  }
-
-  // 特殊胡倍数
+  let score = basePatternScore(patterns, scoringRules);
   let multiplier = 1;
   for (const sh of specialHu) {
-    multiplier *= scoringRules.specialHuMultipliers[sh];
+    const points = sh === 'tong_xing_zheng' ? undefined : scoringRules.fixedScores?.[sh];
+    if (points !== undefined) score += points;
+    else multiplier *= scoringRules.specialHuMultipliers[sh];
   }
-
-  let score = baseScore * multiplier;
-
-  // 素瓜豆倍率
   if (isSuGuaDou) {
-    score *= scoringRules.suGuaDouMultiplier;
+    const points = scoringRules.fixedScores?.suGuaDou;
+    if (points !== undefined) score += points;
+    else multiplier *= scoringRules.suGuaDouMultiplier;
   }
+  return score * multiplier;
+}
 
-  return score;
+export function applySeaBottom(score: number, rules: ScoringRules, multiplier?: number): number {
+  if (multiplier === undefined) return score;
+  const points = rules.fixedScores?.seaBottom;
+  return points === undefined ? score * multiplier : score + points;
 }
 
 /**
@@ -474,8 +491,10 @@ export function fullSettlement(
 ): SettlementResult {
   tingStatus = {...tingStatus};
   for (const p of players) if (isFlowerPig(p)) tingStatus[p.id] = false;
-  const suGuaDou = isSuGuaDou(patterns, jiScores[huPlayerId], paymentType);
-  const finalPatternScore = calcPatternScore(patterns, specialHu, suGuaDou, scoringRules) * (metadata?.seaBottomMultiplier ?? 1);
+  const suGuaDou = scoringRules.suGuaDouEnabled !== false && isSuGuaDou(patterns, jiScores[huPlayerId], paymentType);
+  const finalPatternScore = applySeaBottom(
+    calcPatternScore(patterns, specialHu, suGuaDou, scoringRules), scoringRules, metadata?.seaBottomMultiplier,
+  );
   const responsibilityJi = calcResponsibilityJiAdjustments(
     metadata?.discardRecords ?? [],
     metadata?.fanPaiJiCards ?? metadata?.fanPaiJi,
@@ -583,13 +602,13 @@ export function multiHuSettlement(
 
   for (const winner of winners) {
     const patternScore = calcPatternScore(winner.patterns, [], false, scoringRules);
-    const suGuaDou = isSuGuaDou(winner.patterns, jiScores[winner.playerId], 'dianpao');
-    const finalPatternScore = calcPatternScore(
+    const suGuaDou = scoringRules.suGuaDouEnabled !== false && isSuGuaDou(winner.patterns, jiScores[winner.playerId], 'dianpao');
+    const finalPatternScore = applySeaBottom(calcPatternScore(
       winner.patterns,
       winner.specialHu,
       suGuaDou,
       scoringRules,
-    ) * (metadata.seaBottomMultiplier ?? 1);
+    ), scoringRules, metadata.seaBottomMultiplier);
     patternScores[winner.playerId] = finalPatternScore;
     huDetails[winner.playerId] = {
       playerId: winner.playerId,

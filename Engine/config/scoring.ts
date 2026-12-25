@@ -17,7 +17,31 @@ export type ScoringMode = 'detailed' | 'simple';
 export type TierScores = readonly [number, number, number, number, number, number, number, number, number];
 export const DEFAULT_TIER_SCORES: TierScores = [5, 15, 25, 40, 60, 100, 150, 200, 300];
 
+const FIXED_KEYS = [
+  'dan_diao', 'di_long', 'qing_da_dui', 'qing_dan_diao', 'qing_qi_dui', 'qing_long_qi',
+  'qiang_gang', 'gang_shang_hua', 'gang_shang_pao', 'suGuaDou', 'seaBottom', 'jinJi', 'chongFengJi',
+] as const;
+export type FixedScores = Partial<Record<typeof FIXED_KEYS[number], number>>;
+
+function fixedOptions(value: unknown, suGuaDouEnabled: unknown) {
+  const values = value === undefined ? {} : requireObject(value, 'fixedScores');
+  const fixedScores: FixedScores = {};
+  for (const key of Object.keys(values)) {
+    if (!FIXED_KEYS.some(k => k === key)) throw new Error('未知固定分项 ' + key);
+    fixedScores[key as keyof FixedScores] = requireScore(values[key], key);
+  }
+  if (suGuaDouEnabled !== undefined && typeof suGuaDouEnabled !== 'boolean') {
+    throw new Error('素瓜豆必须是开关');
+  }
+  return {
+    ...(Object.keys(fixedScores).length ? { fixedScores: Object.freeze(fixedScores) } : {}),
+    ...(suGuaDouEnabled === false ? { suGuaDouEnabled: false } : {}),
+  };
+}
+
 export interface ScoringRules {
+  readonly fixedScores?: Readonly<FixedScores>;
+  readonly suGuaDouEnabled?: boolean;
   readonly schemaVersion: 3;
   readonly scoringMode: ScoringMode;
   readonly tierScores: TierScores;
@@ -39,6 +63,8 @@ export interface ScoringRules {
 }
 
 export interface ScoringRulesOverrides {
+  fixedScores?: FixedScores;
+  suGuaDouEnabled?: boolean;
   scoringMode?: ScoringMode;
   tierScores?: readonly number[];
   patternScores?: Partial<Record<PatternScoreKey, number>>;
@@ -179,13 +205,15 @@ function migrateLegacyRules(value: unknown): unknown {
 /** 校验、迁移并冻结一份完整计分规则。 */
 export function validateScoringRules(value: unknown): ScoringRules {
   const root = requireObject(migrateLegacyRules(value), 'scoringRules');
-  requireExactKeys(root, ROOT_KEYS, 'scoringRules');
+  const { fixedScores, suGuaDouEnabled, ...standard } = root;
+  requireExactKeys(standard, ROOT_KEYS, 'scoringRules');
   if (root.schemaVersion !== 3) throw new Error('scoringRules.schemaVersion 当前仅支持 1、2 或 3');
   if (root.scoringMode !== 'detailed' && root.scoringMode !== 'simple') {
     throw new Error('scoringRules.scoringMode 必须是 detailed 或 simple');
   }
   const ji = readScoreRecord(root.ji, JI_KEYS, 'scoringRules.ji');
   return freezeScoringRules({
+    ...fixedOptions(fixedScores, suGuaDouEnabled),
     schemaVersion: 3,
     scoringMode: root.scoringMode,
     tierScores: readTierScores(root.tierScores),
@@ -216,6 +244,8 @@ export const DEFAULT_SCORING_RULES = parseScoringRulesJson5(rawDefaultScoringRul
 export function createScoringRules(overrides: ScoringRulesOverrides = {}): ScoringRules {
   return validateScoringRules({
     schemaVersion: 3,
+    fixedScores: overrides.fixedScores,
+    suGuaDouEnabled: overrides.suGuaDouEnabled,
     scoringMode: overrides.scoringMode ?? DEFAULT_SCORING_RULES.scoringMode,
     tierScores: [...(overrides.tierScores ?? DEFAULT_SCORING_RULES.tierScores)],
     patternScores: { ...DEFAULT_SCORING_RULES.patternScores, ...overrides.patternScores },
@@ -232,10 +262,9 @@ export function createScoringRules(overrides: ScoringRulesOverrides = {}): Scori
 
 /** 将胡牌判型映射到合并后的规则字段。 */
 export function getPatternScore(scoringRules: ScoringRules, pattern: Pattern): number {
-  // 单吊的分值始终跟随清一色，不提供可能造成两者规则漂移的独立配置项。
-  if (pattern === 'dan_diao') return scoringRules.patternScores.qing_yi_se;
+  if (pattern === 'dan_diao') return scoringRules.fixedScores?.dan_diao ?? scoringRules.patternScores.qing_yi_se;
   if (pattern === 'tian_hu' || pattern === 'di_hu') return scoringRules.patternScores.tian_di_hu;
   if (pattern === 'bao_ting_hu' || pattern === 'sha_bao_hu') return scoringRules.patternScores.bao_ting_hu;
-  if (pattern === 'di_long') return scoringRules.patternScores.long_qi_dui;
+  if (pattern === 'di_long') return scoringRules.fixedScores?.di_long ?? scoringRules.patternScores.long_qi_dui;
   return scoringRules.patternScores[pattern];
 }

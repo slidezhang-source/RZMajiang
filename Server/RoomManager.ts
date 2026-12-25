@@ -7,11 +7,12 @@ export class RoomManager {
 
   constructor(private readonly roomOptions: GameRoomOptions = {}) {}
 
-  createRoom(connection: RoomConnection, nickname: string): GameRoom {
+  createRoom(connection: RoomConnection, nickname: string,
+    rules?: Pick<GameRoomOptions, 'gameRules' | 'scoringRules' | 'chickenRules'>): GameRoom {
     if (this.roomsByCode.size >= 900000) throw new Error('房间号已满，请稍后再试');
     let roomCode = createRoomCode();
     while (this.roomsByCode.has(roomCode)) roomCode = createRoomCode();
-    const room = new GameRoom(roomCode, connection, nickname, this.roomOptions);
+    const room = new GameRoom(roomCode, connection, nickname, { ...this.roomOptions, ...rules });
     this.roomsByCode.set(roomCode, room);
     this.roomsById.set(room.roomId, room);
     return room;

@@ -12,7 +12,7 @@ import {
   calcJiScoreFull,
   calcResponsibilityJiAdjustments,
 } from '../core/rules';
-import { calcPatternScore, fullSettlement, liujuSettlement } from '../core/settlement';
+import { calcPatternScore, fullSettlement, liujuSettlement, multiHuSettlement } from '../core/settlement';
 import { calcPatternTier } from '../core/settlement';
 import { createPlayer } from '../core/table';
 import type { Card } from '../types/card';
@@ -36,7 +36,47 @@ function createTable(): TableState {
 }
 
 describe('计分规则配置', () => {
-  it('单吊始终使用清一色分值，且可与清一色加算', () => {
+  it('组合分替换两个组成项，保留独立牌型、报听及后续加分和倍率', () => {
+    const rules = createScoringRules({ fixedScores: {
+      dan_diao: 17, di_long: 32, qing_dan_diao: 66, qing_qi_dui: 0, gang_shang_hua: 5,
+    } });
+    expect(calcPatternScore(['dan_diao'], [], false, rules)).toBe(17);
+    expect(calcPatternScore(['di_long'], [], false, rules)).toBe(32);
+    expect(calcPatternScore(['qing_yi_se', 'qi_dui'], [], false, rules)).toBe(0);
+    expect(calcPatternScore(['dan_diao', 'qing_yi_se', 'bao_ting_hu'], [], false, rules)).toBe(86);
+    expect(calcPatternScore(['normal'], ['gang_shang_hua'], true, rules)).toBe(20);
+    expect(calcPatternScore(['normal'], [], true, createScoringRules({ suGuaDouEnabled: false }))).toBe(5);
+    expect(Object.isFrozen(rules.fixedScores)).toBe(true);
+    for (const fixedScores of [{ jinJi: -1 }, { unknown: 1 }, { di_long: NaN }, null]) {
+      expect(() => validateScoringRules({ ...rules, fixedScores })).toThrow();
+    }
+  });
+
+  it('一炮多响逐家结算固定海底加分', () => {
+    const rules = createScoringRules({ fixedScores: { qing_qi_dui: 75, seaBottom: 8 } });
+    const zero = { 0: 0, 1: 0, 2: 0, 3: 0 };
+    const result = multiHuSettlement([createPlayer(0), createPlayer(1), createPlayer(2), createPlayer(3)], [
+      { playerId: 1, patterns: ['qing_yi_se', 'qi_dui'], specialHu: [] },
+      { playerId: 2, patterns: ['normal'], specialHu: [] },
+    ], 0, zero, zero, { 0: false, 1: true, 2: true, 3: false },
+    { seaBottomMultiplier: 2, winningCard: T(5), isSelfDraw: false }, rules);
+    expect(result.huDetails?.[1]?.finalPatternScore).toBe(83);
+    expect(result.huDetails?.[2]?.finalPatternScore).toBe(13);
+    expect(Object.values(result.totals).reduce((a, b) => a + b, 0)).toBe(0);
+  });
+
+  it('固定鸡分按单张结算，责任鸡只对打出者补差', () => {
+    const table = createTable();
+    const players = [createPlayer(0), createPlayer(1)];
+    players[0].discardHistory = [T(8)];
+    table.discardRecords = [{ playerId: 0, card: T(8) }];
+    const rules = createScoringRules({ fixedScores: { jinJi: 6, chongFengJi: 9 } });
+    expect(calcJiScoreFull(0, { players, table }, T(8), null, [], true, undefined, rules).score).toBe(9);
+    table.discardRecords = [{ playerId: 0, card: T(8), claimedBy: 1, claimType: 'peng' }];
+    expect(calcResponsibilityJiAdjustments(table.discardRecords, T(8), rules)).toEqual({ 1: { 0: 3 } });
+  });
+
+  it('未单独配置时，单吊使用清一色分值，且可与清一色加算', () => {
     const rules = createScoringRules({ patternScores: { qing_yi_se: 19 } });
     expect(calcPatternScore(['dan_diao'], [], false, rules)).toBe(19);
     expect(calcPatternScore(['dan_diao', 'qing_yi_se'], [], false, rules)).toBe(38);

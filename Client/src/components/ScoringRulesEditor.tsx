@@ -42,6 +42,8 @@ export function defaultEditableScoringRules(): ScoringRules {
 
 export function scoringRulesOverrides(rules: ScoringRules): ScoringRulesOverrides {
   return {
+    ...(rules.fixedScores && { fixedScores: { ...rules.fixedScores } }),
+    ...(rules.suGuaDouEnabled !== undefined && { suGuaDouEnabled: rules.suGuaDouEnabled }),
     scoringMode: rules.scoringMode,
     tierScores: [...rules.tierScores],
     patternScores: { ...rules.patternScores },

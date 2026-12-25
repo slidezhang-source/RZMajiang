@@ -130,7 +130,12 @@ export const SUPPORTED_CLIENT_COMMANDS = [
 
 export type ClientCommandType = typeof SUPPORTED_CLIENT_COMMANDS[number];
 
-export interface CreateRoomPayload { nickname: string }
+export interface SetGameRulesPayload {
+  rules: import('../Engine/config/game').GameRules;
+  scoringRules?: ScoringRules;
+  chickenRules?: ChickenRules;
+}
+export interface CreateRoomPayload extends Partial<SetGameRulesPayload> { nickname: string }
 export interface JoinRoomPayload { roomCode: string; nickname: string }
 export interface ResumeRoomPayload { roomCode: string; resumeToken: string }
 export interface SetReadyPayload { ready: boolean }

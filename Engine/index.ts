@@ -26,7 +26,7 @@ export {
   parseScoringRulesJson5,
   validateScoringRules,
 } from './config/scoring';
-export type { PatternScoreKey, ScoringMode, TierScores, ScoringRules, ScoringRulesOverrides } from './config/scoring';
+export type { FixedScores, PatternScoreKey, ScoringMode, TierScores, ScoringRules, ScoringRulesOverrides } from './config/scoring';
 export { DEFAULT_CHICKEN_RULES, createChickenRules, validateChickenRules } from './config/chicken';
 export type { ChickenRules, ChickenRulesOverrides } from './config/chicken';
 export { createDecisionSnapshot } from './snapshot';

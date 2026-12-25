@@ -1,6 +1,6 @@
 import { DEFAULT_CHICKEN_RULES, type ChickenRules } from '@engine/config/chicken';
 import type { OpeningExchangeRules } from '@engine/config/exchange';
-import { DEFAULT_GAME_RULES, type GameRules } from '@engine/config/game';
+import { activePlayerIds, DEFAULT_GAME_RULES, type GameRules } from '@engine/config/game';
 import { DEFAULT_SCORING_RULES, getPatternScore, type ScoringRules } from '@engine/config/scoring';
 import { calcPatternTier } from '@engine/core/settlement';
 import type { Card } from '@engine/types/card';
@@ -9,7 +9,7 @@ import type { Pattern, SpecialHu } from '@engine/types/game';
 export type RuleGuideGroupId = 'basic' | 'pattern' | 'chicken' | 'special';
 export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density';
 
-type VisibleWhen = 'diLong' | 'seaBottom' | 'openingExchange'
+type VisibleWhen = 'diLong' | 'seaBottom' | 'openingExchange' | 'baoTing' | 'suGuaDou'
   | 'chicken.changJi' | 'chicken.fanPaiJi' | 'chicken.jinJi' | 'chicken.chongFengJi';
 
 type Score =
@@ -135,6 +135,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'basic.bao_ting', group: 'basic', title: '报听',
+    visibleWhen: 'baoTing',
     summary: '门清首次出牌，打出一张后就听牌可报听；报听后锁手，只能摸切或胡。',
     example: {
       tiles: [W1, W2, W3, W4, W5, W6, W7, W8, W9, P2, P3, P4, T5],
@@ -238,7 +239,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     details: [
       '四组面子必须全部碰或杠后成立。',
       '不再另计大对子。',
-      '分值始终等同清一色。',
+      '分值按当前规则结算。',
     ],
   },
   {
@@ -287,6 +288,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'pattern.bao_ting_hu', group: 'pattern', title: '报听胡',
+    visibleWhen: 'baoTing',
     summary: '报听之后，自摸或点炮胡都算报听胡。',
     example: {
       tiles: [W1, W2, W3, W4, W5, W6, W7, W8, W9, P2, P3, P4, T5, T5],
@@ -301,6 +303,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'pattern.sha_bao_hu', group: 'pattern', title: '杀报胡',
+    visibleWhen: 'baoTing',
     summary: '胡了已报听玩家打出的牌。',
     example: {
       tiles: [W1, W2, W3, T4, T5, T6, T3, T4, T5, P7, P8, P9, P6, P6],
@@ -347,7 +350,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'chicken.jin_ji', group: 'chicken', title: '金鸡',
-    summary: '翻牌鸡正好是常鸡时，这张常鸡按金鸡倍数计。',
+    summary: '翻牌鸡正好是常鸡时，这张常鸡按金鸡规则计。',
     example: {
       tiles: [P7, P8],
       highlight: [P8],
@@ -357,13 +360,13 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     visibleWhen: 'chicken.jinJi',
     details: [
       '翻牌鸡正好是常鸡时生效。',
-      '金鸡叠冲锋鸡时按两倍相乘。',
+      '冲锋鸡按倍计时以金鸡分为基数。',
       '需同时开启常鸡与翻牌鸡。',
     ],
   },
   {
     id: 'chicken.chong_feng_ji', group: 'chicken', title: '冲锋鸡',
-    summary: '每种常鸡第一次打出且没人碰杠，按冲锋鸡倍数归打出者。',
+    summary: '每种常鸡第一次打出且没人碰杠，按冲锋鸡规则计给打出者。',
     example: {
       tiles: [T1],
       highlight: [T1],
@@ -394,7 +397,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'special.qiang_gang', group: 'special', title: '抢杠胡',
-    summary: '补杠的第四张被抢胡；补杠不成立、不计杠分，牌型分加倍。',
+    summary: '补杠的第四张被抢胡；补杠不成立、不计杠分，按当前规则计分。',
     example: {
       tiles: [W5, W5, W5, W5],
       highlight: [W5],
@@ -404,12 +407,12 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     details: [
       '只能抢补杠，不能抢明杠或暗杠。',
       '被抢后补杠不成立，也不计杠分。',
-      '牌型分加倍。',
+      '按当前规则计分。',
     ],
   },
   {
     id: 'special.gang_shang_hua', group: 'special', title: '杠上花',
-    summary: '杠后补摸的牌直接自摸，牌型分加倍。',
+    summary: '杠后补摸的牌直接自摸，按当前规则计分。',
     example: {
       tiles: [T2, T2, T2, T2, P9],
       highlight: [P9],
@@ -418,13 +421,13 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     score: { kind: 'huMultiplier', key: 'gang_shang_hua' },
     details: [
       '杠后补摸的牌直接自摸。',
-      '牌型分加倍。',
+      '按当前规则计分。',
       '可与素瓜豆叠加。',
     ],
   },
   {
     id: 'special.gang_shang_pao', group: 'special', title: '杠上炮',
-    summary: '杠后补摸的牌打出去被胡，牌型分加倍，点炮者烧鸡烧杠。',
+    summary: '杠后补摸的牌打出去被胡，按当前规则计分，点炮者烧鸡烧杠。',
     example: {
       tiles: [W6, W6, W6, W6, W3],
       highlight: [W3],
@@ -433,7 +436,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     score: { kind: 'huMultiplier', key: 'gang_shang_pao' },
     details: [
       '杠后补摸的牌打出后被胡。',
-      '牌型分加倍。',
+      '按当前规则计分。',
       '点炮者烧鸡烧杠，鸡分与杠分清零。',
     ],
   },
@@ -453,7 +456,8 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'special.su_gua_dou', group: 'special', title: '素瓜豆',
-    summary: '自摸且一张鸡都没有、又不是大牌，胡牌分加倍。',
+    visibleWhen: 'suGuaDou',
+    summary: '自摸且一张鸡都没有、又不是大牌，按当前规则计分。',
     example: {
       tiles: [W1, W2, W3, W4, W5, W6, W7, W8, W9, T2, T3, T4, T5, T5],
       caption: '自摸、无鸡、非大牌',
@@ -467,7 +471,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
   },
   {
     id: 'special.sea_bottom', group: 'special', title: '海底捞月',
-    summary: '从倒数第四张摸走起，胡牌的最终牌型分乘配置倍数。',
+    summary: '进入海底后，胡牌按海底规则计分。',
     example: {
       tiles: [],
       backCount: 3,
@@ -477,7 +481,7 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     visibleWhen: 'seaBottom',
     details: [
       '从倒数第四张摸走、余三张时开始。',
-      '最终牌型分乘配置倍数。',
+      '按配置给最终牌型分加分或乘倍。',
       '流局不乘倍数。',
       '海底必胡开启时只能胡。',
     ],
@@ -501,6 +505,8 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
 export function isEntryVisible(entry: RuleGuideEntry, rules: RuleContext): boolean {
   const { changJi, fanPaiJi, jinJi, chongFengJi } = rules.chickenRules.enabled;
   switch (entry.visibleWhen) {
+    case 'baoTing': return rules.gameRules.baoTing !== false;
+    case 'suGuaDou': return rules.scoringRules.suGuaDouEnabled !== false;
     case 'diLong': return rules.scoringRules.enabledPatterns.diLong;
     case 'seaBottom': return Boolean(rules.gameRules.seaBottom);
     case 'openingExchange': return rules.openingExchange != null;
@@ -513,6 +519,16 @@ export function isEntryVisible(entry: RuleGuideEntry, rules: RuleContext): boole
 }
 
 function scoreLabel(score: Score | undefined, { scoringRules, gameRules }: RuleContext): string | undefined {
+  const fixed = scoringRules.fixedScores;
+  if (fixed && score) {
+    let points: number | undefined;
+    if (score.kind === 'jiMultiplier') points = score.key === 'jinJiMultiplier' ? fixed.jinJi : fixed.chongFengJi;
+    if (score.kind === 'seaBottom') points = fixed.seaBottom;
+    if (score.kind === 'huMultiplier' && score.key !== 'tong_xing_zheng') {
+      points = score.key === 'suGuaDouMultiplier' ? fixed.suGuaDou : fixed[score.key];
+    }
+    if (points !== undefined) return String(points) + ' 分';
+  }
   switch (score?.kind) {
     case 'pattern': {
       if (scoringRules.scoringMode === 'simple') {
@@ -545,6 +561,17 @@ export function getRuleGuideGroups(input: Partial<RuleContext>) {
     ...group,
     entries: RULE_GUIDE_ENTRIES
       .filter(entry => entry.group === group.id && isEntryVisible(entry, rules))
-      .map(entry => ({ ...entry, scoreLabel: scoreLabel(entry.score, rules) })),
+      .map(entry => {
+        const score = scoreLabel(entry.score, rules);
+        if (entry.id !== 'special.sea_bottom') return { ...entry, scoreLabel: score };
+        const range = rules.gameRules.seaBottom?.range;
+        if (!range) return { ...entry, scoreLabel: score };
+        const last = range === 'last';
+        const caption = last ? '最后一张' : '最后一圈';
+        const backCount = last ? 1 : activePlayerIds(rules.gameRules).length;
+        const start = last ? '摸走最后一张牌时进入海底。' : '从摸走倒数第' + backCount + '张牌起进入海底。';
+        return { ...entry, scoreLabel: score, example: { tiles: [], backCount, caption },
+          details: [start, ...entry.details.slice(1)] };
+      }),
   })).filter(group => group.entries.length > 0);
 }
