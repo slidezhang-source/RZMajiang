@@ -9,7 +9,7 @@ import type { Pattern, SpecialHu } from '@engine/types/game';
 export type RuleGuideGroupId = 'basic' | 'pattern' | 'chicken' | 'special';
 export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density';
 
-type VisibleWhen = 'diLong' | 'seaBottom' | 'openingExchange' | 'baoTing' | 'suGuaDou'
+type VisibleWhen = 'diLong' | 'seaBottom' | 'openingExchange' | 'shaBao' | 'shiSanLan' | 'baoTing' | 'suGuaDou'
   | 'chicken.changJi' | 'chicken.fanPaiJi' | 'chicken.jinJi' | 'chicken.chongFengJi';
 
 type Score =
@@ -302,8 +302,24 @@ export const RULE_GUIDE_ENTRIES: readonly RuleGuideEntry[] = [
     ],
   },
   {
+    id: 'pattern.shi_san_lan', group: 'pattern', title: '十三烂',
+    visibleWhen: 'shiSanLan',
+    summary: '首次摸牌后未碰杠，手牌无重复且同门不相邻，可报十三烂。',
+    example: {
+      tiles: [W1, W3, W5, W7, W9, T1, T3, T5, { suit: 'tiao', rank: 7 }, { suit: 'tiao', rank: 9 }, P2, P4, P6, P8],
+      caption: '可任选一张打出，系统再指定听张',
+    },
+    score: { kind: 'pattern', key: 'shi_san_lan' },
+    details: [
+      '声明后打出任意一张，系统从剩余手牌随机指定一张。',
+      '全桌知道你报了十三烂，只有你能看到指定牌。',
+      '锁手后只能胡指定牌，可自摸或点炮胡，不受缺一门限制。',
+      '单独计分，不再叠加普通报听胡。',
+    ],
+  },
+  {
     id: 'pattern.sha_bao_hu', group: 'pattern', title: '杀报胡',
-    visibleWhen: 'baoTing',
+    visibleWhen: 'shaBao',
     summary: '胡了已报听玩家打出的牌。',
     example: {
       tiles: [W1, W2, W3, T4, T5, T6, T3, T4, T5, P7, P8, P9, P6, P6],
@@ -506,6 +522,8 @@ export function isEntryVisible(entry: RuleGuideEntry, rules: RuleContext): boole
   const { changJi, fanPaiJi, jinJi, chongFengJi } = rules.chickenRules.enabled;
   switch (entry.visibleWhen) {
     case 'baoTing': return rules.gameRules.baoTing !== false;
+    case 'shiSanLan': return rules.gameRules.shiSanLan !== false;
+    case 'shaBao': return rules.gameRules.baoTing !== false || rules.gameRules.shiSanLan !== false;
     case 'suGuaDou': return rules.scoringRules.suGuaDouEnabled !== false;
     case 'diLong': return rules.scoringRules.enabledPatterns.diLong;
     case 'seaBottom': return Boolean(rules.gameRules.seaBottom);

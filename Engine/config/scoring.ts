@@ -18,6 +18,7 @@ export type TierScores = readonly [number, number, number, number, number, numbe
 export const DEFAULT_TIER_SCORES: TierScores = [5, 15, 25, 40, 60, 100, 150, 200, 300];
 
 const FIXED_KEYS = [
+  'shi_san_lan',
   'dan_diao', 'di_long', 'qing_da_dui', 'qing_dan_diao', 'qing_qi_dui', 'qing_long_qi',
   'qiang_gang', 'gang_shang_hua', 'gang_shang_pao', 'suGuaDou', 'seaBottom', 'jinJi', 'chongFengJi',
 ] as const;
@@ -262,6 +263,7 @@ export function createScoringRules(overrides: ScoringRulesOverrides = {}): Scori
 
 /** 将胡牌判型映射到合并后的规则字段。 */
 export function getPatternScore(scoringRules: ScoringRules, pattern: Pattern): number {
+  if (pattern === 'shi_san_lan') return scoringRules.fixedScores?.shi_san_lan ?? scoringRules.patternScores.bao_ting_hu;
   if (pattern === 'dan_diao') return scoringRules.fixedScores?.dan_diao ?? scoringRules.patternScores.qing_yi_se;
   if (pattern === 'tian_hu' || pattern === 'di_hu') return scoringRules.patternScores.tian_di_hu;
   if (pattern === 'bao_ting_hu' || pattern === 'sha_bao_hu') return scoringRules.patternScores.bao_ting_hu;

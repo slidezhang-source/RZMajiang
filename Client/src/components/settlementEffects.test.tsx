@@ -85,7 +85,7 @@ describe('胡牌特效编排', () => {
     expect(settlementEffects(result).map(e => [e.player, e.pattern]))
       .toEqual([[1, 'qing_qi_dui'], [2, 'da_dui_zi']]);
     expect(settlementEffects({ ...result, huPlayers: [3] })).toEqual([]);
-    const patternsWithoutCanvas = ['di_long', 'bao_ting_hu', 'sha_bao_hu'];
+    const patternsWithoutCanvas = ['di_long', 'shi_san_lan', 'bao_ting_hu', 'sha_bao_hu'];
     for (const pattern of Object.keys(PATTERN_TITLES) as (keyof typeof PATTERN_TITLES)[]) {
       const effect = { id: 2, kind: 'big_hand' as const, player: 1 as const, card, pattern };
       const html = renderToStaticMarkup(<GameEffectLayer effect={effect} selfPlayerId={0} onComplete={() => {}} />);

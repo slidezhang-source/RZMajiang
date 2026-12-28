@@ -55,6 +55,7 @@ export interface HuAction {
 
 export interface BaoTingAction {
   type: 'bao_ting';
+  shiSanLan?: true;
   /** 报听同时打出的第一张牌。 */
   card: Card;
 }

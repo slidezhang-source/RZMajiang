@@ -707,7 +707,8 @@ export function useGameEngine({ pauseBeforeDeal = false } = {}): {
     });
 
     engine.on('bao_ting', (e: Extract<GameEvent, { type: 'bao_ting' }>) => {
-      enqueue({ type: 'DECLARE_BAO_TING', player: e.player });
+      enqueue({ type: 'DECLARE_BAO_TING', player: e.player, shiSanLan: e.shiSanLan,
+        shiSanLanWait: e.player === selfPlayerIdRef.current ? engine.getPlayer(e.player).shiSanLanWait : undefined });
       enqueueGameEffect({ kind: 'bao_ting', player: e.player, card: e.card });
     });
 

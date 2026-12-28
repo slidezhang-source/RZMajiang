@@ -44,7 +44,7 @@
 |---|---|---|---|
 | REQ-RULES-1 | 首页与牌桌右上角工具栏各一个入口，打开同一个只读规则面板 | P0 | 无 |
 | REQ-RULES-2 | 与结算面板同源的居中模态、分组 tab、单列条目、键盘切换与回焦 | P0 | -1 |
-| REQ-RULES-3 | 内容清单 29 条（附录 A），标题/一句话/示例说明全部照抄 | P0 | -2 |
+| REQ-RULES-3 | 内容清单 30 条（附录 A），标题/一句话/示例说明全部照抄 | P0 | -2 |
 | REQ-RULES-4 | 牌面示例静态写死，单测一次性验合法；运行时不做牌型判定 | P0 | -3 |
 | REQ-RULES-5 | 分值取自实际生效规则：联机由服务端经协议透传，单机读当前配置；简要计分模式显示「N 阶 · M 分」 | P0 | -3 |
 | REQ-RULES-6 | 未启用的规则整条不展示；分组无可见条目时该 tab 不显示 | P0 | -3 |
@@ -114,7 +114,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 
 | 文件 | 改动 |
 |---|---|
-| `Client/src/rules/ruleGuide.ts` | 新增：29 条内容（附录 A）+ 细则（附录 B）+ 可见性 |
+| `Client/src/rules/ruleGuide.ts` | 新增：30 条内容（附录 A）+ 细则（附录 B）+ 可见性 |
 | `Client/src/components/RulesGuidePanel.tsx` / `.module.css` | 面板、分组 tab、简略/详细切换；v3.2 采用共享外壳与单列条目 |
 | `Client/src/components/dialogShell.module.css` / `SettlementModal` | 从结算面板提取共享外壳、标题与遮罩样式，结算面板引用同一份样式 |
 | `Client/src/components/GameStartPanel.tsx:93-99` | 「规则编辑」旁新增「规则速查」 |
@@ -151,7 +151,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 **In Scope**
 
 - 只读规则面板，两个入口（首页、牌桌右上角工具栏）。
-- 4 个分组、29 条内容（附录 A），按当前规则过滤后展示。
+- 4 个分组、30 条内容（附录 A），按当前规则过滤后展示。
 - 简略 / 详细两档密度；详细档追加附录 B 细则。
 - 分值取自实际生效规则（联机由服务端透传）；简要计分模式显示阶数与分值。
 - 桌面 / 手机横竖屏三档布局；键盘与读屏可用。
@@ -186,7 +186,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 
 ### REQ-RULES-3 内容清单与文案口径（P0）
 
-- 条目 = 附录 A 的 29 条，一条不多一条不少（展示时再按 REQ-6 过滤）。
+- 条目 = 附录 A 的 30 条，一条不多一条不少（展示时再按 REQ-6 过滤）。
 - 标题、一句话、示例说明、附录 B 细则**照抄**，不改写、不追加形容词。字数：标题 ≤ 6、一句话 ≤ 40、示例说明 ≤ 20、细则单条 ≤ 30（按 Unicode 码点计，含标点）。
 - 术语唯一：牌型条目 `id` 与 `SettlementModal.tsx:19` 的 `PATTERN_NAMES` 键集一致（11 个），标题逐字符相同；特殊条目覆盖 `SettlementModal.tsx:25` 的 `SPECIAL_NAMES` 四个键，标题逐字符相同。
 - 禁用别名：「报叫」「金钩钓」「听胡」等不出现；主名只用「单吊」。
@@ -286,7 +286,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 
 **AC3（REQ-3）** 条目总数 29；标题 ≤ 6、一句话 ≤ 40、示例说明 ≤ 20、细则 ≤ 30（单测遍历断言）；牌型 `id` 集合与 `PATTERN_NAMES` 键集完全相等、标题逐字符相同；特殊条目含 `SPECIAL_NAMES` 四键；面板文本不含「docs/」「详见」「报叫」。
 
-**AC4（REQ-4）** 每条渲染 `<img>` ≥ 1（示例牌 1–14 张），`src` 均来自 `/tiles/mahjong_tiles/`；单测：11 条牌型示例全部通过引擎判定，同牌面 ≤ 4 张，`highlight ⊆ tiles`；`RulesGuidePanel.tsx` 不含牌型判定函数 import；面板打开期间无引擎调用（以 import 断言为准）。
+**AC4（REQ-4）** 每条渲染 `<img>` ≥ 1（示例牌 1–14 张），`src` 均来自 `/tiles/mahjong_tiles/`；单测：12 条牌型示例全部通过引擎判定，同牌面 ≤ 4 张，`highlight ⊆ tiles`；`RulesGuidePanel.tsx` 不含牌型判定函数 import；面板打开期间无引擎调用（以 import 断言为准）。
 
 **AC5（REQ-5）** 单机默认预设「大对子」显示值 === `getPatternScore(scoringRules,'da_dui_zi')`；切见杠三后重开随之变化；简要计分模式显示「N 阶 · M 分」且 M === `tierScores[N]`；联机顶部显示「房间规则」，显示值 === 该房间 `RoomStateView.scoringRules` 对应字段（测试用非默认配置构造房间状态，面板数值随之变化）。
 
@@ -352,7 +352,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 | REQ-RULES-9 | AC10 | TC-RULES-15 只读约束 | 4.9 |
 | 全部 | AC9 | TC-RULES-13 回归与本地部署 | 项目根 `AGENTS.md` |
 
-## 附录 A：内容清单（29 条，文案照抄）
+## 附录 A：内容清单（30 条，文案照抄）
 
 分组：基础 6 / 牌型 11 / 捉鸡 5 / 特殊 7。默认预设（见杠五，海底默认开启）下仅「开局换牌」不可见，默认展示 28 条（5/11/5/7）；关闭海底为 27 条（5/11/5/6）。示例牌 1–14 张。
 牌面记号：`1万`=万 1，`3条`=条 3，`8筒`=筒 8；`【】`为描边牌。
@@ -382,6 +382,7 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 | pattern.tian_hu | 天胡 | 拿到自己的第一张摸牌就胡；庄家开局多的一张算第一摸。 | 1万 2万 3万 4万 5万 6万 7万 8万 9万 2条 3条 4条 5条 5条 | 第一张摸牌即成胡 | tian_di_hu | 始终 |
 | pattern.di_hu | 地胡 | 一张牌都没摸过时，胡别人打出的牌；庄家不会地胡。 | 1万 2万 3万 4条 5条 6条 3条 4条 5条 7筒 8筒 9筒 6筒 6筒 | 未摸牌就胡第一张 | tian_di_hu | 始终 |
 | pattern.bao_ting_hu | 报听胡 | 报听之后，自摸或点炮胡都算报听胡。 | 1万 2万 3万 4万 5万 6万 7万 8万 9万 2筒 3筒 4筒 5条 【5条】 | 报听后胡出听张 | bao_ting_hu | 始终 |
+| pattern.shi_san_lan | 十三烂 | 首次摸牌后未碰杠，手牌无重复且同门不相邻，可报十三烂。 | 1万 3万 5万 7万 9万 1条 3条 5条 7条 9条 2筒 4筒 6筒 8筒 | 可任选一张打出，系统再指定听张 | shi_san_lan | 十三烂开启 |
 | pattern.sha_bao_hu | 杀报胡 | 胡了已报听玩家打出的牌。 | 1万 2万 3万 4条 5条 6条 3条 4条 5条 7筒 8筒 9筒 6筒 6筒 | 胡报听者打出的牌 | bao_ting_hu | 始终 |
 
 > 牌型分值由 `getPatternScore()` 读取。单吊、地龙可独立设置，缺省时分别取清一色、龙七对。天胡和地胡共用 `tian_di_hu`，报听胡和杀报胡共用 `bao_ting_hu`。关闭报听时，隐藏报听、报听胡和杀报胡。
@@ -487,6 +488,12 @@ export const RULE_GUIDE_DENSITY_KEY = 'rz-mahjong-rule-guide-density'; // 'brief
 `pattern.bao_ting_hu`
 - 报听后自摸或点炮胡都算。
 - 分值同报听胡配置项。
+
+`pattern.shi_san_lan`
+- 声明后打出任意一张，系统从剩余手牌随机指定一张。
+- 全桌知道你报了十三烂，只有你能看到指定牌。
+- 锁手后只能胡指定牌，可自摸或点炮胡，不受缺一门限制。
+- 单独计分，不再叠加普通报听胡。
 
 `pattern.sha_bao_hu`
 - 胡的是报听玩家打出的牌。

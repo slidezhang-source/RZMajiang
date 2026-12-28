@@ -65,6 +65,8 @@ export interface PlayerState {
   discardHistory: Card[]; // 打出历史（用于冲锋鸡判定）
   isTing: boolean;
   isBaoTing: boolean;
+  /** 私有听张，声明后整局固定。 */
+  shiSanLanWait?: Card;
   /** 本轮是否已报听 */
   hasBaoTing: boolean;
 }
@@ -112,6 +114,7 @@ export type Pattern =
   | 'tian_hu'
   | 'di_hu'
   | 'bao_ting_hu'
+  | 'shi_san_lan'
   | 'sha_bao_hu';
 
 /** 特殊胡 */

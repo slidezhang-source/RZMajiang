@@ -57,9 +57,11 @@ export type DecisionAction =
 export interface DecisionPlayerSnapshot {
   id: PlayerId;
   hand: Card[];
+  shiSanLanWait?: Card;
   pengArea: Card[];
   gangArea: GangEntry[];
   isBaoTing: boolean;
+  shiSanLan?: true;
   hasBaoTing: boolean;
   hasTongXingZheng: boolean;
 }
@@ -70,6 +72,7 @@ export interface PublicPlayerSnapshot {
   pengArea: Card[];
   gangArea: GangEntry[];
   isBaoTing: boolean;
+  shiSanLan?: true;
   hasBaoTing: boolean;
   hasTongXingZheng: boolean;
 }

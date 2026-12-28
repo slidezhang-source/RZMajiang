@@ -28,7 +28,7 @@ export default function OpponentArea({ player, position, highlightCard = null, r
     <div className={`${styles.opponent} ${styles[position]}`} style={{ '--seat-tile-rotation': `${rotation}deg` } as CSSProperties} data-player-id={player.id}>
       <span className={`${styles.name} ${player.isBaoTing ? styles.declaredName : ''}`}>
         {player.name}
-        {player.isBaoTing && <span className={styles.baoTingBadge} role="status" aria-label={`${player.name}已报听`}>报听</span>}
+        {player.isBaoTing && <span className={styles.baoTingBadge} role="status" aria-label={`${player.name}已报听`}>{player.shiSanLan ? '十三烂' : '报听'}</span>}
       </span>
       <div className={styles.rack}>
         <div className={styles.handBacks} style={{ '--seat-rows': Math.min(8, visibleHand?.length ?? player.handCount) } as CSSProperties} data-zone="hand" data-card-zone="hand" data-chicken-group="hand">

@@ -11,7 +11,7 @@ export const PATTERN_TITLES: Record<BigHandPattern, string> = {
   da_dui_zi: '对对胡', dan_diao: '单吊', qing_yi_se: '清一色', qi_dui: '七对',
   long_qi_dui: '龙七对', tian_hu: '天胡', di_hu: '地胡',
   di_long: '地龙',
-  bao_ting_hu: '报听胡', sha_bao_hu: '杀报胡',
+  shi_san_lan: '十三烂', bao_ting_hu: '报听胡', sha_bao_hu: '杀报胡',
 };
 
 /** 只合并表现层，结算中的原始牌型与加算分值保持完整。 */

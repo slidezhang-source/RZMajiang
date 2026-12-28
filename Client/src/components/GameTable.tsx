@@ -254,8 +254,9 @@ export default function GameTable() {
       scoringRules: isOnline ? DEFAULT_SCORING_RULES : scoringRules,
       chickenRules: isOnline ? DEFAULT_CHICKEN_RULES : chickenRules,
       isBaoTing: selfPlayer.isBaoTing,
+      shiSanLanWait: selfPlayer.shiSanLanWait,
     };
-  }, [activeState.gameRules, activeState.logEntries, activeState.publicDiscardRecords, selfPlayerId, selfPlayer.pengCards, selfPlayer.gangEntries, selfPlayer.isBaoTing, scoringRules, chickenRules, isOnline]);
+  }, [activeState.gameRules, activeState.logEntries, activeState.publicDiscardRecords, selfPlayerId, selfPlayer.pengCards, selfPlayer.gangEntries, selfPlayer.isBaoTing, scoringRules, selfPlayer.shiSanLanWait, chickenRules, isOnline]);
   const canShowDiscardTingHints = canDiscard || handInteractionMode === 'bao_ting';
   const discardTingHints = useMemo(
     () => canShowDiscardTingHints && selfPlayer.hand

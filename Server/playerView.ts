@@ -17,6 +17,7 @@ function publicPlayer(context: GameContext, playerId: PlayerId): PublicPlayerVie
       .filter(record => record.playerId === playerId && !record.claimType)
       .map(record => record.card)),
     isBaoTing: player.isBaoTing,
+    ...(player.shiSanLanWait && { shiSanLan: true as const }),
     hasBaoTing: player.hasBaoTing,
     hasTongXingZheng: context.table.tongXingZheng.has(playerId),
   };
@@ -27,12 +28,14 @@ function selfPlayer(context: GameContext, playerId: PlayerId): SelfPlayerView {
   return {
     id: player.id,
     hand: cloneCards(player.hand),
+    ...(player.shiSanLanWait && { shiSanLanWait: { ...player.shiSanLanWait } }),
     pengArea: cloneCards(player.pengArea),
     gangArea: cloneCards(player.gangArea),
     discardHistory: cloneCards(context.table.discardRecords
       .filter(record => record.playerId === playerId && !record.claimType)
       .map(record => record.card)),
     isBaoTing: player.isBaoTing,
+    ...(player.shiSanLanWait && { shiSanLan: true as const }),
     hasBaoTing: player.hasBaoTing,
     hasTongXingZheng: context.table.tongXingZheng.has(playerId),
   };
