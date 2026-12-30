@@ -715,6 +715,10 @@ export class GameEngine extends EventBus {
       ++this.decisionCounter,
       this.scoringRules.enabledPatterns,
     );
+    snapshot.scoringRules = structuredClone(this.scoringRules);
+    snapshot.chickenRules = structuredClone(this.chickenRules);
+    snapshot.discardRecords = this.table.discardRecords.map(r => ({ ...r, card: { ...r.card } }));
+    snapshot.afterKong = this.table.currentPhase === 'discard' && this.gangReplacementPlayer === playerId;
     if (snapshot.availableActions.some(action => action.type === 'hu')) {
       const selfDraw = this.table.currentPhase === 'discard';
       const card = selfDraw ? this.table.lastDrawn! : this.table.lastDiscard!;

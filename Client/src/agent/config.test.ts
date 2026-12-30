@@ -35,26 +35,26 @@ describe('Agent 客户端配置', () => {
     });
   });
 
-  it('未配置策略时默认使用均衡策略', () => {
+  it('未配置策略时默认使用专家策略', () => {
     const strategy = parseStrategyByPlayer(undefined, undefined);
-    expect(strategy(1)).toBe('balanced');
-    expect(strategy(2)).toBe('balanced');
-    expect(strategy(3)).toBe('balanced');
+    expect(strategy(1)).toBe('expert');
+    expect(strategy(2)).toBe('expert');
+    expect(strategy(3)).toBe('expert');
   });
 
-  it('三个默认电脑座位最终都解析为贵州均衡 算法', () => {
+  it('三个默认电脑座位最终都解析为贵州专家算法', () => {
     const profileForPlayer = parseStrategyByPlayer(undefined, undefined);
     for (const playerId of [1, 2, 3] as const) {
       expect(parseDecisionConfig(profileForPlayer(playerId), undefined, undefined)).toEqual({
-        profile: 'balanced',
+        profile: 'expert',
         decisionMode: 'algorithm',
         algorithmRuleSet: 'guizhou',
-        strategyVersion: 'guizhou-balanced-v1',
+        strategyVersion: 'guizhou-expert-v1',
       });
     }
   });
 
-  it('为四个席位创建互不共享的配置，电脑席位不受环境覆盖并固定从均衡 启动', () => {
+  it('为四个席位创建互不共享的配置，电脑席位不受环境覆盖并固定从专家启动', () => {
     const configs = createPlayerDecisionConfigs(
       parseStrategyByPlayer('1:balanced,2:high_variance,3:balanced', 'balanced'),
       'agent',
@@ -66,9 +66,9 @@ describe('Agent 客户端配置', () => {
       decisionMode: 'agent',
     });
     expect(configs[1]).toMatchObject({
-      profile: 'balanced',
+      profile: 'expert',
       decisionMode: 'algorithm',
-      strategyVersion: 'guizhou-balanced-v1',
+      strategyVersion: 'guizhou-expert-v1',
     });
     expect(configs[2]).not.toBe(configs[1]);
     expect(configs[3]).not.toBe(configs[2]);

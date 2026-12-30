@@ -3,6 +3,7 @@ import { cardKey, type Card } from '@engine/types/card';
 import { validateExchangeCards, type OpeningExchangeRules } from '@engine/config/exchange';
 import type { PlayerId } from '@engine/types/game';
 import type { DecisionSnapshot } from '@engine/types/snapshot';
+import { expertExchange } from '@engine/agent/expert';
 import { chooseExchange } from '@engine/agent/exchange';
 import type { AgentStrategyProfile } from '@engine/agent/types';
 import type { ExchangeAction } from '@engine/types/action';
@@ -26,9 +27,9 @@ export default function ExchangePanel({hand,rules,submitted,selfPlayerId,enabled
     let cancelled=false;
     const timer=setTimeout(()=>{
       try {
-        const result=chooseExchange(snapshot,profile);
+        const action = profile === 'expert' ? expertExchange(snapshot) : chooseExchange(snapshot, profile).action;
         if(cancelled)return;
-        const remaining=[...result.action.cards];const indices:number[]=[];
+        const remaining=[...action.cards];const indices:number[]=[];
         hand.forEach((card,i)=>{const j=remaining.findIndex(c=>cardKey(c)===cardKey(card));if(j>=0){indices.push(i);remaining.splice(j,1);}});
         setSelected(indices);setRecommendError('');
       } catch(e){if(!cancelled)setRecommendError(e instanceof Error?e.message:'推荐失败');}

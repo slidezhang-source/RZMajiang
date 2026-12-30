@@ -9,7 +9,7 @@ describe('AIStrategyControl', () => {
         actionLabel="取消托管"
         groupLabel="托管"
         decisionConfig={{
-          profile: 'conservative',
+          profile: 'expert',
           decisionMode: 'algorithm',
           algorithmRuleSet: 'guizhou',
         }}
@@ -24,7 +24,7 @@ describe('AIStrategyControl', () => {
     expect(html).toContain('aria-label="托管决策方式与策略"');
     expect(html).toContain('<optgroup label="贵州算法">');
     expect(html).toContain(
-      '<option value="algorithm:guizhou:conservative:guizhou-conservative-v3" selected="">保守 V3</option>',
+      '<option value="algorithm:guizhou:expert:guizhou-expert-v1" selected="">专家</option>',
     );
   });
 });

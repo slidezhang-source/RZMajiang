@@ -91,6 +91,10 @@ export type DecisionContext =
 
 /** 单个玩家做决策时可见的公平视角。 */
 export interface DecisionSnapshot {
+  scoringRules?: import('../config/scoring').ScoringRules;
+  chickenRules?: import('../config/chicken').ChickenRules;
+  discardRecords?: import('./game').DiscardRecord[];
+  afterKong?: boolean;
   winEstimate?: import('../agent/winValue').WinEstimate;
   gameRules?: import('../config/game').GameRules;
   openingExchange?: import('../config/exchange').OpeningExchangeRules;

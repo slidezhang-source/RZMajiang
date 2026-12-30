@@ -14,17 +14,21 @@ import {
 import { resolveAgentStrategyConfig } from '@engine/agent/protocol';
 import type { DecisionSnapshot } from '@engine/types/snapshot';
 
+export const MODEL_STRATEGY_OPTIONS = [
+  { profile: 'conservative', label: '保守' },
+  { profile: 'balanced', label: '均衡' },
+  { profile: 'high_variance', label: '赌狗' },
+] as const;
+
 export const AI_HINT_STRATEGY_OPTIONS: ReadonlyArray<{
   profile: AgentStrategyProfile;
   label: string;
 }> = [
-  { profile: 'conservative', label: '保守' },
-  { profile: 'balanced', label: '均衡' },
-  { profile: 'high_variance', label: '赌狗' },
+  { profile: 'expert', label: '专家' },
 ];
 
 export function strategyLabel(profile: AgentStrategyProfile): string {
-  return AI_HINT_STRATEGY_OPTIONS.find(option => option.profile === profile)?.label ?? profile;
+  return [...AI_HINT_STRATEGY_OPTIONS, ...MODEL_STRATEGY_OPTIONS].find(option => option.profile === profile)?.label ?? profile;
 }
 
 export function decisionStrategyLabel(config: ResolvedAgentStrategyConfig): string {

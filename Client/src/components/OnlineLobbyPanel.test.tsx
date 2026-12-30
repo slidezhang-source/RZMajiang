@@ -15,7 +15,7 @@ const room: RoomStateView = {
   chickenRules: DEFAULT_CHICKEN_RULES,
   seats: [
     { playerId: 0, nickname: '房主', ready: false, connected: true, control: 'human', strategy: 'conservative', isHost: true },
-    { playerId: 1, nickname: '人机B', ready: true, connected: false, control: 'bot', strategy: 'balanced', isHost: false },
+    { playerId: 1, nickname: '人机B', ready: true, connected: false, control: 'bot', strategy: 'expert', isHost: false },
     null,
     null,
   ],
@@ -41,7 +41,7 @@ describe('OnlineLobbyPanel', () => {
 
     expect(html).toContain('添加人机');
     expect(html).toContain('人机B策略');
-    expect(html).toContain('均衡');
+    expect(html).toContain('专家');
     expect(html).toContain('>移除</button>');
   });
 

@@ -40,8 +40,8 @@ export class AgentOrchestrator {
   async decide(snapshot: DecisionSnapshot, signal: AbortSignal): Promise<ResolvedAgentDecision> {
     const requestId = createClientId();
     const strategy = this.options.strategyForPlayer(snapshot.playerId);
-    if(snapshot.phase==='exchange') {
-      if(signal.aborted)throw new Error('换牌决策已取消');
+    if (strategy.profile === 'expert' || snapshot.phase === 'exchange') {
+      if(signal.aborted)throw new Error('决策已取消');
       return decideWithLocalAlgorithm(snapshot,{...strategy,decisionMode:'algorithm'},this.options.sessionId);
     }
     const maxAttempts = Math.max(1, this.options.maxAttempts ?? 2);
@@ -90,7 +90,7 @@ export class AgentOrchestrator {
       snapshot,
       strategy,
     }).candidates;
-    const selected = chooseFallbackCandidate(snapshot, strategy.profile, candidates);
+    const selected = chooseFallbackCandidate(snapshot, 'expert', candidates);
     return {
       requestId,
       actionId: selected.actionId,
