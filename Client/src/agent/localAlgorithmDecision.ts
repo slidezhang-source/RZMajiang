@@ -1,3 +1,4 @@
+import { decideExpert } from '@engine/agent/expert';
 import { algorithmRuleVersion, decideGuizhou } from '../../../Agent/algorithm';
 import {
   createAgentDecisionRequest,
@@ -25,16 +26,8 @@ export function decideWithLocalAlgorithm(
   }
 
   const requestId = createClientId();
-  const request = createAgentDecisionRequest({
-    requestId,
-    sessionId,
-    snapshot,
-    strategy,
-  });
   const startedAt = Date.now();
-  const result = decideGuizhou(request);
-  const selected = request.candidates.find(candidate => candidate.actionId === result.actionId);
-  if (!selected) throw new Error('本地逻辑算法返回了候选集合之外的动作');
+  const { result, selected } = selectAction(snapshot, strategy, requestId, sessionId);
 
   const response = {
     protocolVersion: MAHJONG_AGENT_PROTOCOL_VERSION,
@@ -42,7 +35,7 @@ export function decideWithLocalAlgorithm(
     sessionId,
     decisionId: snapshot.decisionId,
     playerId: snapshot.playerId,
-    actionId: result.actionId,
+    actionId: selected.actionId,
     confidence: result.confidence,
     reasonCode: result.reasonCode,
     rationale: result.rationale,
@@ -62,4 +55,21 @@ export function decideWithLocalAlgorithm(
     source: 'algorithm',
     attempts: 1,
   };
+}
+
+function selectAction(snapshot: DecisionSnapshot, strategy: AgentStrategyConfig, requestId: string, sessionId: string) {
+  if (strategy.profile === 'expert') {
+    const result = decideExpert(snapshot);
+    return { result, selected: { actionId: `a${result.index}`, action: result.action } };
+  }
+  const request = createAgentDecisionRequest({
+    requestId,
+    sessionId,
+    snapshot,
+    strategy,
+  });
+  const result = decideGuizhou(request);
+  const selected = request.candidates.find(candidate => candidate.actionId === result.actionId);
+  if (!selected) throw new Error('本地逻辑算法返回了候选集合之外的动作');
+  return { result, selected };
 }

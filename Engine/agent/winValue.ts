@@ -78,7 +78,7 @@ export function winChoice(snapshot: DecisionSnapshot, profile: AgentStrategyProf
   const hu = snapshot.availableActions.find(a => a.type === 'hu');
   if (!hu) return undefined;
   const value = snapshot.winEstimate;
-  if (!value || snapshot.availableActions.length === 1) return hu;
+  if (profile === 'expert' || !value || snapshot.availableActions.length === 1) return hu;
   const riskBudget = { conservative: 0, balanced: 0.5, high_variance: 3 }[profile] * value.patternScore;
   if (value.winNet + riskBudget >= value.continuationNet) return hu;
   // Discarding the drawn tile retains the wait used for the draw estimate.

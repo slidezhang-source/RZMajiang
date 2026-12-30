@@ -39,7 +39,7 @@ export interface AlgorithmWeights {
   variance: number;
 }
 
-export type AlgorithmWeightTable = Record<Exclude<AgentStrategyProfile, 'balanced'>, AlgorithmWeights>;
+export type AlgorithmWeightTable = Record<Exclude<AgentStrategyProfile, 'balanced' | 'expert'>, AlgorithmWeights>;
 
 export interface AlgorithmDecision {
   actionId: string;

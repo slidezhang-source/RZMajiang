@@ -217,7 +217,7 @@ describe('GameRoom', () => {
     expect(view.scoreLedger?.games).toHaveLength(1);
   });
 
-  it('仅要求非房主准备，新增人机默认使用均衡策略', () => {
+  it('仅要求非房主准备，新增人机默认使用专家策略', () => {
     const host = new FakeConnection('host');
     const guest = new FakeConnection('guest');
     const room = new GameRoom('READY1', host, '房主');
@@ -225,7 +225,7 @@ describe('GameRoom', () => {
     room.addBot(0);
     room.addBot(0);
     const waiting = host.latest('room_state')!.payload as RoomStateView;
-    expect(waiting.seats.every(seat => seat?.strategy === 'balanced')).toBe(true);
+    expect(waiting.seats.every(seat => seat?.strategy === 'expert')).toBe(true);
     expect(waiting.seats[0]?.ready).toBe(false);
     expect(() => room.startGame(0)).toThrow('其他玩家准备后才能开始');
     room.setReady(1, true);

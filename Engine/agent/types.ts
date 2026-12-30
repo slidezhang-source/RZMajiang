@@ -8,9 +8,10 @@ export const GUIZHOU_HIGH_VARIANCE_V2_VERSION = 'guizhou-high-variance-v2' as co
 
 export const GUIZHOU_BALANCED_VERSION = 'guizhou-balanced-v1' as const;
 
-export const AGENT_STRATEGY_PROFILES = ['balanced', 'conservative', 'high_variance'] as const;
+export const EXPERT_VERSION = 'guizhou-expert-v1' as const;
+export const AGENT_STRATEGY_PROFILES = ['expert', 'balanced', 'conservative', 'high_variance'] as const;
 export type AgentStrategyProfile = typeof AGENT_STRATEGY_PROFILES[number];
-export const DEFAULT_AGENT_STRATEGY: AgentStrategyProfile = 'balanced';
+export const DEFAULT_AGENT_STRATEGY: AgentStrategyProfile = 'expert';
 export type MahjongDecisionMode = 'agent' | 'algorithm';
 export type MahjongAlgorithmRuleSet = 'guizhou';
 

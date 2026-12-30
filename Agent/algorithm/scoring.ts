@@ -10,7 +10,7 @@ import type {
 
 export function structuralScore(
   projection: ActionProjection,
-  profile: Exclude<AgentStrategyProfile, 'balanced'>,
+  profile: Exclude<AgentStrategyProfile, 'balanced' | 'expert'>,
   weights: AlgorithmWeightTable,
   value: number,
 ): number {

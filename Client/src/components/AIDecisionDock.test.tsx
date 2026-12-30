@@ -49,8 +49,8 @@ describe('牌桌决策辅助', () => {
   });
 
   it('在同一个设置弹窗中显示人机间隔、不洗牌和各家的策略', () => {
-    const conservative = resolveAgentStrategyConfig({
-      profile: 'conservative',
+    const expert = resolveAgentStrategyConfig({
+      profile: 'expert',
       decisionMode: 'algorithm',
       algorithmRuleSet: 'guizhou',
     });
@@ -63,10 +63,10 @@ describe('牌桌决策辅助', () => {
         onNoShuffleChange: () => {},
         onStrategyChange: () => {},
         strategies: [
-          { playerId: 0, label: '我的提示 / 托管', config: conservative },
-          { playerId: 1, label: '玩家B', config: conservative },
+          { playerId: 0, label: '我的提示 / 托管', config: expert },
+          { playerId: 1, label: '玩家B', config: expert },
           { playerId: 2, label: '玩家C', config: resolveAgentStrategyConfig({ profile: 'balanced', decisionMode: 'agent' }) },
-          { playerId: 3, label: '玩家D', config: resolveAgentStrategyConfig({ profile: 'high_variance', decisionMode: 'algorithm' }) },
+          { playerId: 3, label: '玩家D', config: resolveAgentStrategyConfig({ profile: 'high_variance', decisionMode: 'agent' }) },
         ],
       }} />,
     );
@@ -77,8 +77,8 @@ describe('牌桌决策辅助', () => {
     expect(html).toContain('role="switch" checked=""');
     expect(html.match(/<select/g)).toHaveLength(4);
     expect(html).toContain('aria-label="玩家B决策方式与策略"');
-    expect(html).toContain('value="algorithm:guizhou:conservative:guizhou-conservative-v3" selected=""');
+    expect(html).toContain('value="algorithm:guizhou:expert:guizhou-expert-v1" selected=""');
     expect(html).toContain('value="agent:guizhou:balanced" selected=""');
-    expect(html).toContain('value="algorithm:guizhou:high_variance:guizhou-high-variance-v2" selected="">贵州算法 · 赌狗 V2</option>');
+    expect(html).toContain('value="agent:guizhou:high_variance" selected="">Agent · 赌狗</option>');
   });
 });

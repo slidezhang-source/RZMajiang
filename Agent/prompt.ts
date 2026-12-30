@@ -28,7 +28,8 @@ const STRATEGY_DIMENSION_LABELS: Record<StrategyDimension, string> = {
   stage: '牌局阶段与对手压力应对',
 };
 
-const STRATEGY_PROFILES: Record<AgentStrategyProfile, Record<StrategyDimension, string>> = {
+type ModelProfile = Exclude<AgentStrategyProfile, 'expert'>;
+const STRATEGY_PROFILES: Record<ModelProfile, Record<StrategyDimension, string>> = {
   conservative: {
     goal: '尽早听牌并尽可能听宽张，稳定拿小牌分，避免大起大落。',
     chicken: '未听牌时不主动冲鸡；只有打出后仍听牌（冲鸡与听牌同时达成）才接受。若所有弃牌都会冲鸡，选推进手牌最优的一张。',
@@ -61,14 +62,14 @@ const STRATEGY_PROFILES: Record<AgentStrategyProfile, Record<StrategyDimension, 
   },
 };
 
-const STRATEGY_PROMPTS: Record<AgentStrategyProfile, string> = Object.fromEntries(
-  (Object.keys(STRATEGY_PROFILES) as AgentStrategyProfile[]).map(profile => [
+const STRATEGY_PROMPTS: Record<ModelProfile, string> = Object.fromEntries(
+  (Object.keys(STRATEGY_PROFILES) as ModelProfile[]).map(profile => [
     profile,
     Object.entries(STRATEGY_PROFILES[profile])
       .map(([dimension, description]) => `${STRATEGY_DIMENSION_LABELS[dimension as StrategyDimension]}：${description}`)
       .join('\n'),
   ]),
-) as Record<AgentStrategyProfile, string>;
+) as Record<ModelProfile, string>;
 
 const FALLBACK_RULES = `贵州捉鸡麻将使用万、条、筒共108张牌。胡牌包括标准四面子一将和七对等规则允许牌型。碰、杠、胡和出牌是否合法，以 availableActions 为唯一准则。常鸡是一条和八筒；每种常鸡全场第一次打出且未被碰杠为冲锋鸡，被碰杠则形成责任鸡。`;
 
@@ -96,6 +97,7 @@ export async function loadRulesMemory(projectRoot = process.cwd()): Promise<Rule
 }
 
 export function buildSystemPrompt(rules: RulesMemory, profile: AgentStrategyProfile): string {
+  if (profile === 'expert') throw new Error('专家策略仅支持本地算法决策');
   const scoring = DEFAULT_SCORING_RULES;
   const goldChargeScore = scoring.ji.changJiScore
     * scoring.ji.jinJiMultiplier

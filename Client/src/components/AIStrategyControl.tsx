@@ -7,6 +7,7 @@ import type {
 import { resolveAgentStrategyConfig } from '@engine/agent/protocol';
 import {
   AI_HINT_STRATEGY_OPTIONS,
+  MODEL_STRATEGY_OPTIONS,
   DECISION_MODE_OPTIONS,
   decisionConfigLabel,
   decisionStrategyLabel,
@@ -48,7 +49,7 @@ export function DecisionStrategySelect({
     >
       {DECISION_MODE_OPTIONS.map(mode => (
         <optgroup key={`${mode.mode}:${mode.ruleSet}`} label={mode.label}>
-          {AI_HINT_STRATEGY_OPTIONS.map(strategy => {
+          {(mode.mode === 'agent' ? MODEL_STRATEGY_OPTIONS : AI_HINT_STRATEGY_OPTIONS).map(strategy => {
             const config = resolveAgentStrategyConfig({
               decisionMode: mode.mode,
               algorithmRuleSet: mode.ruleSet,
