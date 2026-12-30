@@ -1,0 +1,211 @@
+{
+  "strategy": "guizhou-expert-v1",
+  "engineBase": "2fa3c4c7f433ee7b9bed3592f2fb383d7133d32a",
+  "node": "22.22.1",
+  "runs": [
+    {
+      "preset": "jian-gang-five",
+      "start": 10001,
+      "count": 600,
+      "opponent": "mixed",
+      "draws": 221,
+      "stats": {
+        "expert": {
+          "games": 2400,
+          "wins": 678,
+          "ronLoss": 140,
+          "ting": 1781,
+          "net": 8337,
+          "pattern": 3125,
+          "ji": 4447,
+          "gang": 765,
+          "kongs": 385,
+          "peng": 1953
+        },
+        "balanced": {
+          "games": 2400,
+          "wins": 547,
+          "ronLoss": 133,
+          "ting": 1696,
+          "net": 2514,
+          "pattern": 95,
+          "ji": 2714,
+          "gang": -295,
+          "kongs": 293,
+          "peng": 2080
+        },
+        "conservative": {
+          "games": 2400,
+          "wins": 611,
+          "ronLoss": 135,
+          "ting": 1738,
+          "net": 5077,
+          "pattern": 110,
+          "ji": 3892,
+          "gang": 1075,
+          "kongs": 409,
+          "peng": 1833
+        },
+        "high_variance": {
+          "games": 2400,
+          "wins": 362,
+          "ronLoss": 195,
+          "ting": 1271,
+          "net": -15928,
+          "pattern": -3330,
+          "ji": -11053,
+          "gang": -1545,
+          "kongs": 197,
+          "peng": 1476
+        }
+      },
+      "mean": 3.47375,
+      "approx95": [
+        2.5479235664981337,
+        4.399576433501866
+      ],
+      "latencyMs": {
+        "decisions": 26181,
+        "p50": 0.5921249999955762,
+        "p95": 3.1417080000028363,
+        "p99": 7.2005409999983385,
+        "max": 176.0097909999895
+      }
+    },
+    {
+      "preset": "jian-gang-five",
+      "start": 10001,
+      "count": 600,
+      "opponent": "balanced",
+      "draws": 167,
+      "stats": {
+        "expert": {
+          "games": 2400,
+          "wins": 643,
+          "ronLoss": 135,
+          "ting": 1749,
+          "net": 5488,
+          "pattern": 1980,
+          "ji": 2473,
+          "gang": 1035,
+          "kongs": 381,
+          "peng": 1848
+        },
+        "balanced": {
+          "games": 7200,
+          "wins": 1602,
+          "ronLoss": 397,
+          "ting": 4870,
+          "net": -5488,
+          "pattern": -1980,
+          "ji": -2473,
+          "gang": -1035,
+          "kongs": 897,
+          "peng": 5951
+        }
+      },
+      "mean": 2.2866666666666666,
+      "approx95": [
+        1.4228619558146853,
+        3.150471377518648
+      ],
+      "latencyMs": {
+        "decisions": 25689,
+        "p50": 0.6078330000018468,
+        "p95": 3.1372919999994338,
+        "p99": 7.317541999997047,
+        "max": 134.3314170000085
+      }
+    },
+    {
+      "preset": "jian-gang-five",
+      "start": 10001,
+      "count": 600,
+      "opponent": "conservative",
+      "draws": 175,
+      "stats": {
+        "expert": {
+          "games": 2400,
+          "wins": 618,
+          "ronLoss": 140,
+          "ting": 1752,
+          "net": 4349,
+          "pattern": 1665,
+          "ji": 2499,
+          "gang": 185,
+          "kongs": 337,
+          "peng": 1760
+        },
+        "conservative": {
+          "games": 7200,
+          "wins": 1616,
+          "ronLoss": 429,
+          "ting": 4832,
+          "net": -4349,
+          "pattern": -1665,
+          "ji": -2499,
+          "gang": -185,
+          "kongs": 967,
+          "peng": 4977
+        }
+      },
+      "mean": 1.8120833333333333,
+      "approx95": [
+        0.9964141825095779,
+        2.6277524841570887
+      ],
+      "latencyMs": {
+        "decisions": 25206,
+        "p50": 0.6133750000008149,
+        "p95": 3.13712499999383,
+        "p99": 6.687292000002344,
+        "max": 355.2632500000036
+      }
+    },
+    {
+      "preset": "jian-gang-five",
+      "start": 10001,
+      "count": 600,
+      "opponent": "high_variance",
+      "draws": 256,
+      "stats": {
+        "expert": {
+          "games": 2400,
+          "wins": 804,
+          "ronLoss": 151,
+          "ting": 1892,
+          "net": 18744,
+          "pattern": 4400,
+          "ji": 12529,
+          "gang": 1815,
+          "kongs": 416,
+          "peng": 2222
+        },
+        "high_variance": {
+          "games": 7200,
+          "wins": 1349,
+          "ronLoss": 592,
+          "ting": 4099,
+          "net": -18744,
+          "pattern": -4400,
+          "ji": -12529,
+          "gang": -1815,
+          "kongs": 734,
+          "peng": 5455
+        }
+      },
+      "mean": 7.81,
+      "approx95": [
+        6.853608644145243,
+        8.766391355854756
+      ],
+      "latencyMs": {
+        "decisions": 28014,
+        "p50": 0.5528749999994034,
+        "p95": 2.9225420000002487,
+        "p99": 6.486875000002328,
+        "max": 271.7673749999958
+      }
+    }
+  ]
+}

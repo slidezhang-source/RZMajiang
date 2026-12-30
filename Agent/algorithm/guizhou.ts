@@ -1,3 +1,4 @@
+import { decideExpert } from '../../Engine/agent/expert';
 import type { AgentDecisionRequest, AgentStrategyProfile } from '../../Engine/agent/types';
 import { preferMissingSuitActions } from '../../Engine/agent/missingSuit';
 import { chooseExchange, exchangeKey } from '../../Engine/agent/exchange';
@@ -39,15 +40,20 @@ const CONSERVATIVE_V2_WEIGHTS: AlgorithmWeightTable = {
 };
 
 export function decideGuizhou(request: AgentDecisionRequest): AlgorithmDecision {
+  if (request.strategy.profile === 'expert') {
+    const result = decideExpert(request.snapshot, request.candidates.map(c => c.action));
+    return { ...result, actionId: request.candidates[result.index].actionId };
+  }
   if(request.snapshot.phase==='exchange') {
     const result=chooseExchange(request.snapshot,request.strategy.profile,request.candidates.flatMap(c=>c.action.type==='exchange'?[c.action]:[]));
     const candidate=request.candidates.find(c=>c.action.type==='exchange'&&exchangeKey(c.action.cards)===exchangeKey(result.action.cards))!;
     return {actionId:candidate.actionId,confidence:.6,reasonCode:'OPENING_EXCHANGE_EXPECTED_UTILITY',rationale:result.rationale,
       model:request.strategy.profile==='balanced'?GUIZHOU_BALANCED_VERSION:request.strategy.profile==='high_variance'?GUIZHOU_HIGH_VARIANCE_V2_VERSION:GUIZHOU_CONSERVATIVE_V3_VERSION};
   }
+  const resolvedProfile = request.strategy.profile;
   const candidates = preferMissingSuitActions(request.snapshot, request.candidates, c => c.action);
   if (candidates.length !== request.candidates.length) request = { ...request, candidates };
-  if (request.strategy.profile === 'balanced') return decideBalanced(request);
+  if (resolvedProfile === 'balanced') return decideBalanced(request);
   if (request.strategy.profile === 'conservative'
     && request.strategy.strategyVersion === GUIZHOU_CONSERVATIVE_V3_VERSION) {
     return decideConservativeV3(request);
@@ -73,7 +79,7 @@ export function decideGuizhou(request: AgentDecisionRequest): AlgorithmDecision 
     };
   }
 
-  const profile = request.strategy.profile;
+  const profile = resolvedProfile;
   const scored = request.candidates.map(candidate => (
     scoreCandidate(request, candidate, profile, conservativeV2)
   ));
@@ -88,7 +94,7 @@ function isConservativeV2(request: AgentDecisionRequest): boolean {
 function scoreCandidate(
   request: AgentDecisionRequest,
   candidate: AgentDecisionRequest['candidates'][number],
-  profile: Exclude<AgentStrategyProfile, 'balanced'>,
+  profile: Exclude<AgentStrategyProfile, 'balanced' | 'expert'>,
   conservativeV2: boolean,
 ): ScoredAlgorithmCandidate {
   const projection = projectCandidate(request.snapshot, candidate);

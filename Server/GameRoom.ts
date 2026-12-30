@@ -1,4 +1,4 @@
-import { chooseFallbackCandidate } from '../Engine/agent/fallback';
+import { chooseFallbackAction } from '../Engine/agent/fallback';
 import { AGENT_STRATEGY_PROFILES, DEFAULT_AGENT_STRATEGY } from '../Engine/agent/types';
 import {validateGameRules, validateGameExchange, activePlayerIds, type GameRules} from '../Engine/config/game';
 import { DEFAULT_AI_ACTION_INTERVAL_MS, isInstantAIPacing, nextAIActionTime } from '../Engine/config/aiActionPacing';
@@ -355,7 +355,7 @@ export class GameRoom {
     if (seat.control === 'bot' || seat.trusteeship) {
       const profile = seat.strategy;
       if (snapshot.availableActions.some(isInstantAIPacing)
-        && isInstantAIPacing(chooseFallbackCandidate(snapshot, profile).action)) {
+        && isInstantAIPacing(chooseFallbackAction(snapshot, profile))) {
         const control = seat.control;
         queueMicrotask(() => {
           if (seat.control === control && (control === 'bot' || seat.trusteeship)) {

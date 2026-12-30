@@ -29,6 +29,12 @@ it('三家可胡五万时同一轮微任务内全部过，下一家已摸牌且�
     });
     const engine = start.mock.contexts[0];
     if (!(engine instanceof GameEngine)) throw new Error("牌局未启动");
+    // 本用例验证连续过牌的时序，显式选择允许放弃负收益胡牌的旧策略。
+    act(() => {
+      for (const id of [1, 2, 3] as const) {
+        game.setPlayerDecisionConfig(id, { profile: 'balanced', decisionMode: 'algorithm', algorithmRuleSet: 'guizhou' });
+      }
+    });
     preparePassResponses(engine);
     const before = Date.now();
     await act(async () => {

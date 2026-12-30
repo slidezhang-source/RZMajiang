@@ -1,6 +1,6 @@
 import { DEFAULT_AGENT_STRATEGY } from '../Engine/agent/types';
 import { GameEngine, type GameEngineOptions } from '../Engine/engine';
-import { chooseFallbackCandidate } from '../Engine/agent/fallback';
+import { chooseFallbackAction } from '../Engine/agent/fallback';
 import type { AgentStrategyProfile } from '../Engine/agent/types';
 import type { Action, ActionExecutionResult } from '../Engine/types/action';
 import type { GameEvent } from '../Engine/types/event';
@@ -74,7 +74,7 @@ export class GameSession {
     return this.submitAction(
       playerId,
       decisionId,
-      chooseFallbackCandidate(pending, profile).action,
+      chooseFallbackAction(pending, profile),
     );
   }
 

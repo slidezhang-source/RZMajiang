@@ -41,7 +41,7 @@ export function parseDecisionConfig(
   _ruleSet: string | undefined,
 ): ResolvedAgentStrategyConfig {
   return resolveAgentStrategyConfig({
-    profile,
+    profile: mode === 'agent' && profile === 'expert' ? 'balanced' : profile,
     decisionMode: mode === 'agent' ? 'agent' : 'algorithm',
     algorithmRuleSet: 'guizhou',
   });
@@ -49,14 +49,14 @@ export function parseDecisionConfig(
 
 export type PlayerDecisionConfigs = Record<PlayerId, ResolvedAgentStrategyConfig>;
 
-/** 创建四个席位各自独立的决策配置；三个电脑席位默认使用贵州均衡算法。 */
+/** 创建四个席位各自独立的决策配置；三个电脑席位默认使用专家算法。 */
 export function createPlayerDecisionConfigs(
   strategyForPlayer: (playerId: PlayerId) => AgentStrategyProfile,
   mode: string | undefined,
   ruleSet: string | undefined,
 ): PlayerDecisionConfigs {
   return {
-    0: parseDecisionConfig(strategyForPlayer(0), mode, ruleSet),
+    0: parseDecisionConfig(mode === 'agent' ? strategyForPlayer(0) : DEFAULT_AGENT_STRATEGY, mode, ruleSet),
     1: parseDecisionConfig(DEFAULT_AGENT_STRATEGY, 'algorithm', ruleSet),
     2: parseDecisionConfig(DEFAULT_AGENT_STRATEGY, 'algorithm', ruleSet),
     3: parseDecisionConfig(DEFAULT_AGENT_STRATEGY, 'algorithm', ruleSet),

@@ -1,3 +1,4 @@
+import { decideExpert } from './expert';
 import { winChoice } from './winValue';
 import type { DecisionSnapshot } from '../types/snapshot';
 import { chooseExchange, exchangeKey } from './exchange';
@@ -5,7 +6,8 @@ import type { AgentActionCandidate, AgentStrategyProfile } from './types';
 import { preferMissingSuitActions } from './missingSuit';
 import { createAgentCandidates } from './protocol';
 
-const WEIGHTS: Record<AgentStrategyProfile, {
+type LegacyProfile = Exclude<AgentStrategyProfile, 'expert'>;
+const WEIGHTS: Record<LegacyProfile, {
   progress: number;
   waitWidth: number;
   value: number;
@@ -19,13 +21,13 @@ const WEIGHTS: Record<AgentStrategyProfile, {
   high_variance: { progress: 0.15, waitWidth: 0.05, value: 0.40, chicken: 0.30, safety: 0, flexibility: 0.05, variance: 0.30 },
 };
 
-const BAO_TING_BONUS: Record<AgentStrategyProfile, number> = {
+const BAO_TING_BONUS: Record<LegacyProfile, number> = {
   conservative: 0.25,
   balanced: 0.2,
   high_variance: -0.08,
 };
 
-function score(candidate: AgentActionCandidate, profile: AgentStrategyProfile): number {
+function score(candidate: AgentActionCandidate, profile: LegacyProfile): number {
   const features = candidate.features;
   const weights = WEIGHTS[profile];
   const shanten = features.shantenAfter ?? 6;
@@ -43,11 +45,19 @@ function score(candidate: AgentActionCandidate, profile: AgentStrategyProfile): 
     + (candidate.action.type === 'bao_ting' ? BAO_TING_BONUS[profile] : 0);
 }
 
+/** 联机机器人只需动作，专家可直接搜索，省去旧算法候选特征的计算。 */
+export function chooseFallbackAction(snapshot: DecisionSnapshot, profile: AgentStrategyProfile) {
+  return profile === 'expert' ? decideExpert(snapshot).action : chooseFallbackCandidate(snapshot, profile).action;
+}
+
 export function chooseFallbackCandidate(
   snapshot: DecisionSnapshot,
   profile: AgentStrategyProfile,
   candidates = createAgentCandidates(snapshot),
 ): AgentActionCandidate {
+  if (profile === 'expert') {
+    return candidates[decideExpert(snapshot, candidates.map(c => c.action)).index];
+  }
   if (snapshot.phase === 'exchange') {
     const chosen=chooseExchange(snapshot,profile,candidates.flatMap(c=>c.action.type==='exchange'?[c.action]:[])).action;
     return candidates.find(c=>c.action.type==='exchange'&&exchangeKey(c.action.cards)===exchangeKey(chosen.cards))!;
