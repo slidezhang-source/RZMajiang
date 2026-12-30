@@ -12,7 +12,7 @@ export default defineConfig({
   test: {
     include: [
       'Agent/**/*.test.ts',
-      'Engine/tests/**/*.test.ts',
+      'Engine/tests/**/*.test.{ts,mjs}',
       'Client/src/**/*.test.{ts,tsx}',
       'Client/vite/**/*.test.ts',
       'Server/**/*.test.ts',

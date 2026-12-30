@@ -1,6 +1,7 @@
 import type { DecisionSnapshot } from '../types/snapshot';
 import { exchangeCandidates } from './exchange';
 import {
+  EXPERT_VERSION,
   GUIZHOU_BALANCED_VERSION,
   GUIZHOU_CONSERVATIVE_V3_VERSION,
   GUIZHOU_HIGH_VARIANCE_V2_VERSION,
@@ -64,6 +65,9 @@ export function createAgentDecisionRequest(input: {
 export function resolveAgentStrategyConfig(
   strategy: AgentStrategyConfig,
 ): ResolvedAgentStrategyConfig {
+  if (strategy.profile === 'expert') {
+    return { profile: 'expert', decisionMode: 'algorithm', algorithmRuleSet: 'guizhou', strategyVersion: EXPERT_VERSION };
+  }
   const resolved: ResolvedAgentStrategyConfig = {
     ...strategy,
     decisionMode: strategy.decisionMode ?? 'agent',

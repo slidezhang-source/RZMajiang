@@ -25,7 +25,7 @@ import type {
   ResolvedAgentStrategyConfig,
   ResolvedAgentDecision,
 } from '@engine/agent/types';
-import { chooseFallbackCandidate } from '@engine/agent/fallback';
+import { chooseFallbackAction, chooseFallbackCandidate } from '@engine/agent/fallback';
 import { resolveAgentStrategyConfig } from '@engine/agent/protocol';
 import {
   gameReducer,
@@ -361,7 +361,7 @@ export function useGameEngine({ pauseBeforeDeal = false } = {}): {
       if (currentDecisionRef.current.get(playerId) !== snapshot.decisionId) return;
       const currentAvailable = snapshot.availableActions;
       const resolvedAgentAction = resolveLegalAction(currentAvailable, result.action);
-      const fallback = chooseFallbackCandidate(snapshot, strategy.profile);
+      const fallback = resolvedAgentAction ? result : chooseFallbackCandidate(snapshot, 'expert');
       const legalAction = resolvedAgentAction
         ?? resolveLegalAction(currentAvailable, fallback.action);
       if (!legalAction) {
@@ -421,7 +421,7 @@ export function useGameEngine({ pauseBeforeDeal = false } = {}): {
       if (controller.signal.aborted) return;
       console.error(`玩家 ${playerId} 的 Agent 决策异常，使用本地兜底：`, error);
       if (currentDecisionRef.current.get(playerId) !== snapshot.decisionId) return;
-      const fallback = chooseFallbackCandidate(snapshot, strategy.profile);
+      const fallback = chooseFallbackCandidate(snapshot, 'expert');
       const legalAction = resolveLegalAction(snapshot.availableActions, fallback.action);
       if (!legalAction) {
         pendingAgentRequestsRef.current.delete(playerId);
@@ -626,10 +626,7 @@ export function useGameEngine({ pauseBeforeDeal = false } = {}): {
       if (playerId === selfPlayerIdRef.current) continue;
       if (!agentPlayersRef.current.has(playerId)) {
         engine.setAI(playerId, {
-          onActionRequest: snapshot => chooseFallbackCandidate(
-            snapshot,
-            strategyForPlayer(playerId).profile,
-          ).action,
+          onActionRequest: snapshot => chooseFallbackAction(snapshot, strategyForPlayer(playerId).profile),
         });
       }
     }
@@ -853,7 +850,8 @@ export function useGameEngine({ pauseBeforeDeal = false } = {}): {
       const restored = replay.actions.reduce(gameReducer, createInitialState(selfPlayerIdRef.current));
       const configs = { ...previousConfigs };
       for (const playerId of engine.activePlayerIds) {
-        configs[playerId] = resolveAgentStrategyConfig(round.playerDecisionConfigs[playerId]);
+        const saved = round.playerDecisionConfigs[playerId];
+        configs[playerId] = resolveAgentStrategyConfig(saved.decisionMode === 'algorithm' ? { profile: 'expert' } : saved);
       }
       playerDecisionConfigsRef.current = configs;
       sessionIdRef.current = round.sessionId;
