@@ -52,12 +52,14 @@ export interface PublicPlayerView {
   gangArea: DecisionSnapshot['opponents'][number]['gangArea'];
   discardHistory: Card[];
   isBaoTing: boolean;
+  shiSanLan?: true;
   hasBaoTing: boolean;
   hasTongXingZheng: boolean;
 }
 
 export interface SelfPlayerView extends Omit<PublicPlayerView, 'handCount'> {
   hand: Card[];
+  shiSanLanWait?: Card;
 }
 
 export interface PlayerGameView {
@@ -90,7 +92,7 @@ export interface PlayerGameView {
 export type ProjectedGameEvent =
   | {type:'exchange_status'; rules:import('../Engine/config/exchange').OpeningExchangeRules;submitted:PlayerId[]}
   | {type:'exchange_resolved';source:'players'|'wall';direction:1|-1|2|null;outgoing:Card[];incoming:Card[];counts:Record<PlayerId,number>}
-  | { type: 'bao_ting'; player: PlayerId; card: Card }
+  | { type: 'bao_ting'; shiSanLan?: true; player: PlayerId; card: Card }
   | { type: 'game_started'; dealer: PlayerId; handCounts: Record<PlayerId, number>; wallRemaining: number }
   | { type: 'draw'; player: PlayerId; card?: Card; wallRemaining: number }
   | { type: 'discard'; player: PlayerId; card: Card }
@@ -130,7 +132,12 @@ export const SUPPORTED_CLIENT_COMMANDS = [
 
 export type ClientCommandType = typeof SUPPORTED_CLIENT_COMMANDS[number];
 
-export interface CreateRoomPayload { nickname: string }
+export interface SetGameRulesPayload {
+  rules: import('../Engine/config/game').GameRules;
+  scoringRules?: ScoringRules;
+  chickenRules?: ChickenRules;
+}
+export interface CreateRoomPayload extends Partial<SetGameRulesPayload> { nickname: string }
 export interface JoinRoomPayload { roomCode: string; nickname: string }
 export interface ResumeRoomPayload { roomCode: string; resumeToken: string }
 export interface SetReadyPayload { ready: boolean }

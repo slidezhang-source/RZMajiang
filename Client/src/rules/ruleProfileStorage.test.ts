@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { GameEngine } from '@engine/engine';
+import { scoringRulesOverrides } from '../components/ScoringRulesEditor';
 import { DEFAULT_RULE_PRESET, RULE_PRESETS, cloneRuleProfile, resolveRuleProfileGameRules } from './ruleProfiles';
 import { loadRuleProfile, RULE_PROFILE_STORAGE_KEY, saveRuleProfile } from './ruleProfileStorage';
 
@@ -14,6 +15,19 @@ function memoryStorage(initial?: string) {
 }
 
 describe('规则方案浏览器持久化', () => {
+  it('新字段经过方案保存、恢复和开局参数转换后仍有效', () => {
+    const storage = memoryStorage();
+    const scoringRules = { ...DEFAULT_RULE_PRESET.scoringRules, fixedScores: { dan_diao: 17 }, suGuaDouEnabled: false };
+    const gameRules = resolveRuleProfileGameRules(DEFAULT_RULE_PRESET);
+    gameRules.baoTing = false;
+    gameRules.seaBottom!.range = 'last';
+    expect(saveRuleProfile({ ...DEFAULT_RULE_PRESET, scoringRules, gameRules }, storage)).toBe(true);
+    const saved = loadRuleProfile(storage)!;
+    const engine = new GameEngine({ gameRules: saved.gameRules, scoringRules: scoringRulesOverrides(saved.scoringRules) });
+    expect(engine.gameRules).toEqual(gameRules);
+    expect(engine.getScoringRules()).toEqual(scoringRules);
+  });
+
   it('保存手动关闭海底的方案后，重开新局仍关闭', () => {
     const storage = memoryStorage();
     const gameRules = resolveRuleProfileGameRules(DEFAULT_RULE_PRESET);

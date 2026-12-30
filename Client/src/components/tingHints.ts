@@ -32,6 +32,7 @@ export interface TingScoreContext {
   discardRecords?: DiscardRecord[];
   chickenRules?: ChickenRules;
   isBaoTing?: boolean;
+  shiSanLanWait?: Card;
   previewBaoTing?: boolean;
   pengCards?: Card[];
   gangEntries?: GangEntry[];
@@ -61,6 +62,7 @@ function waitPatternInfo(
     isTing: true,
     isBaoTing: Boolean(context.isBaoTing || context.previewBaoTing),
     hasBaoTing: Boolean(context.isBaoTing),
+    shiSanLanWait: context.shiSanLanWait,
   };
   const scoringRules = context.scoringRules ?? DEFAULT_SCORING_RULES;
   const patterns = getPlayerPatterns(player, card, { scoringRules });
@@ -78,6 +80,7 @@ function waitsForPlayer(
   meldCount: number,
   scoreContext: TingScoreContext,
 ): Card[] {
+  if (scoreContext.shiSanLanWait) return [scoreContext.shiSanLanWait];
   const waits = getTingCards(readyHand, meldCount);
   const diLongWait = getDiLongWaitCard({
     id: 0,

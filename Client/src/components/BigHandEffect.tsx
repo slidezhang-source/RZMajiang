@@ -13,7 +13,7 @@ import type { CombinedPattern } from './settlementEffects';
 export type BigPattern = BigHandPattern;
 // Visual tiers follow the default rule's 8 / 13 / 26 point families.
 export const BIG_HAND_TIERS: Record<BigPattern, number> = {
-  da_dui_zi: 1, dan_diao: 2, qing_yi_se: 2, qi_dui: 2, bao_ting_hu: 2, sha_bao_hu: 2,
+  da_dui_zi: 1, dan_diao: 2, qing_yi_se: 2, qi_dui: 2, shi_san_lan: 2, bao_ting_hu: 2, sha_bao_hu: 2,
   long_qi_dui: 3, di_long: 3, tian_hu: 3, di_hu: 3,
   qing_da_dui: 3, qing_qi_dui: 4, qing_long_qi_dui: 5, qing_di_long: 5,
   qing_dan_diao: 4,
@@ -73,6 +73,7 @@ function Ornament({ pattern, paint }: { pattern: BigPattern; paint: string }) {
       <path d="M31 135Q73 111 117 128T208 128T292 129M18 147Q73 126 117 142T208 142T304 142M78 155Q136 142 165 154T247 154" fill="none" strokeWidth="2" />
       <path d="M46 117L40 92M30 100L51 91M36 90L46 80M258 118V94M245 104L271 98" fill="none" strokeWidth="3" />
     </g>;
+    case 'shi_san_lan':
     case 'bao_ting_hu': return <g data-art="wind-scroll">
       <path d="M63 55Q110 25 160 50Q210 75 257 47V121Q210 151 160 126Q110 101 63 129Z" />
       <path d="M65 48V137M255 39V128" fill="none" strokeWidth="9" />

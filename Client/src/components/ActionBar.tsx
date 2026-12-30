@@ -100,7 +100,7 @@ export default function ActionBar({
               aria-pressed={baoTingDecision === 'selecting'}
               onClick={() => onBaoTingDecision?.('selecting')}
             >
-              报听
+              {availableActions.some(a => a.type === 'bao_ting' && a.shiSanLan) ? '十三烂报听' : '报听'}
             </button>
             <button
               type="button"

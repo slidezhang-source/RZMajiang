@@ -159,6 +159,7 @@ export class GameEngine extends EventBus {
   /** 正在处理杠后补摸牌的玩家；该玩家完成本次出牌后清除。 */
   private gangReplacementPlayer?: PlayerId;
   private decisionCounter: number = 0;
+  private roundSeed = 0;
   private events: {
     isQiangGang?: boolean;
     isGangShang?: boolean;
@@ -271,6 +272,7 @@ export class GameEngine extends EventBus {
       ? Math.floor(Math.random() * 4294967296) >>> 0
       : options.seed >>> 0;
     const random = createSeededRandom(seed);
+    this.roundSeed = seed;
     const fixedDealer = typeof dealerOrOptions === 'number'
       ? dealerOrOptions
       : options?.dealer;
@@ -465,6 +467,7 @@ export class GameEngine extends EventBus {
         && available.cards.every((card, index) => cardEq(card, requested.cards[index]!));
     }
     if (available.type === 'bao_ting' && requested.type === 'bao_ting') {
+      if (available.shiSanLan !== requested.shiSanLan) return false;
       return cardEq(available.card, requested.card);
     }
     return true;
@@ -570,7 +573,14 @@ export class GameEngine extends EventBus {
       case 'bao_ting': {
         player.isBaoTing = true;
         player.hasBaoTing = true;
-        this.emit('bao_ting', { type: 'bao_ting', player: playerId, card: action.card });
+        if (action.shiSanLan) {
+          // 独立于洗牌和换牌的随机序列。只从弃牌后剩余的 13 张中选，重放可复现。
+          const remaining = player.hand.filter(card => !cardEq(card, action.card));
+          const random = createSeededRandom(this.roundSeed ^ 0x534c414e ^ playerId);
+          player.shiSanLanWait = { ...remaining[Math.floor(random() * remaining.length)] };
+        }
+        this.emit('bao_ting', { type: 'bao_ting', player: playerId, card: action.card,
+          ...(action.shiSanLan && { shiSanLan: true }) });
         // 报听与首次弃牌是同一个确认动作，之后才进入其他玩家响应阶段。
         this.handleDiscardPhase(playerId, { type: 'discard', card: action.card });
         break;

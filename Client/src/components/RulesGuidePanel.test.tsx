@@ -199,19 +199,19 @@ describe('规则速查面板', () => {
       return cards.length;
     });
 
-    expect(countCards()).toEqual([5, 11, 5, 7]);
+    expect(countCards()).toEqual([5, 12, 5, 7]);
     const seaBottom = dialog.querySelector('[role="tabpanel"] > ul > li:nth-last-child(2)')!;
     expect(seaBottom.querySelectorAll('[data-tile-src$="/back.png"]')).toHaveLength(3);
     const noSea = { ...defaultRules, gameRules: { ...defaultRules.gameRules, seaBottom: undefined } };
     renderGuide(noSea);
-    expect(countCards()).toEqual([5, 11, 5, 7]);
+    expect(countCards()).toEqual([5, 12, 5, 7]);
     click(dialog.querySelector('[aria-label="关闭规则速查"]')!);
     renderGuide(noSea);
     const reopened = container.querySelector('dialog')!;
     expect(tabs(reopened).map(tab => {
       click(tab);
       return reopened.querySelectorAll('[role="tabpanel"] > ul > li').length;
-    })).toEqual([5, 11, 5, 6]);
+    })).toEqual([5, 12, 5, 6]);
   });
 
   it('重开使用新预设分值，并在常鸡和翻牌鸡关闭时隐藏捉鸡 tab', () => {
@@ -228,7 +228,7 @@ describe('规则速查面板', () => {
     }, preset.name);
     expect(dialog.textContent).toContain(preset.name);
     expect(daDuiZi().textContent).toContain(`${getPatternScore(preset.scoringRules, 'da_dui_zi')} 分`);
-    expect(dialog.querySelectorAll('[role="tabpanel"] > ul > li')).toHaveLength(10);
+    expect(dialog.querySelectorAll('[role="tabpanel"] > ul > li')).toHaveLength(11);
     expect(tabs(dialog).map(tab => tab.textContent)).toEqual(['基础', '牌型', '特殊']);
   });
 });

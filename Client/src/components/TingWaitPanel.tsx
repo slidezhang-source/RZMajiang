@@ -14,7 +14,7 @@ interface Props {
 const PATTERN_LABELS: Record<Pattern, string> = {
   normal: '小牌', da_dui_zi: '大对子', dan_diao: '单吊', qing_yi_se: '清一色',
   qi_dui: '七对', long_qi_dui: '龙七对', di_long: '地龙', tian_hu: '天胡',
-  di_hu: '地胡', bao_ting_hu: '报听', sha_bao_hu: '杀报胡',
+  di_hu: '地胡', shi_san_lan: '十三烂', bao_ting_hu: '报听', sha_bao_hu: '杀报胡',
 };
 
 export default function TingWaitPanel({ hint, label = '听牌提示', className = '' }: Props) {

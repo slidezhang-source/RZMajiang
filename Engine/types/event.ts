@@ -18,7 +18,7 @@ export type GameEvent =
   | DiscardEvent
   | PengEvent
   | GangEvent
-  | { type: 'bao_ting'; player: PlayerId; card: Card }
+  | { type: 'bao_ting'; shiSanLan?: true; player: PlayerId; card: Card }
   | HuEvent
   | ChongFengJiEvent
   | ResponsibilityJiEvent

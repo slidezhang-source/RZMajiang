@@ -3,22 +3,21 @@ import type { LocalGameStartOptions } from '../types/localGame';
 import { createRandomSeed, parseRandomSeed } from '../utils/randomSeed';
 import { cloneRuleProfile, DEFAULT_RULE_PRESET, resolveRuleProfileGameRules, type RuleProfile } from '../rules/ruleProfiles';
 import { loadRuleProfile, saveRuleProfile } from '../rules/ruleProfileStorage';
-import {
-  scoringRulesOverrides,
-} from './ScoringRulesEditor';
+import { scoringRulesOverrides } from './ScoringRulesEditor';
 import {
   chickenRulesOverrides,
 } from './ChickenRulesEditor';
-import RulesEditorScreen from './RulesEditorScreen';
+import DefaultEditor from './RulesEditorScreen';
 import RulesGuidePanel from './RulesGuidePanel';
 import styles from './GameStartPanel.module.css';
 
 interface Props {
+  RulesEditorScreen?: typeof DefaultEditor;
   onStart: (options: LocalGameStartOptions) => void;
   onOnline?: () => void;
 }
 
-export default function GameStartPanel({ onStart, onOnline }: Props) {
+export default function GameStartPanel({ onStart, onOnline, RulesEditorScreen = DefaultEditor }: Props) {
   const preview = typeof window === 'undefined' ? null : new URLSearchParams(window.location.search).get('cover');
   const cover = preview === 'paper' || preview === 'lacquer' ? preview : 'ink';
   const [seed, setSeed] = useState(() => String(createRandomSeed()));
@@ -116,8 +115,8 @@ export default function GameStartPanel({ onStart, onOnline }: Props) {
           profile={ruleProfile}
           onClose={() => setRulesPopup(null)}
           onSave={nextProfile => {
+            if (!saveRuleProfile(nextProfile)) throw new Error('无法保存规则，请检查浏览器存储空间');
             setRuleProfile(nextProfile);
-            saveRuleProfile(nextProfile);
             setRulesPopup(null);
           }}
         />

@@ -57,6 +57,8 @@ export interface PlayerView {
   isHuman: boolean;
   /** 已公开的报听声明；不等同于根据暗手推算的听牌状态。 */
   isBaoTing?: boolean;
+  shiSanLan?: true;
+  shiSanLanWait?: Card;
 }
 
 export interface PendingDiscard {
@@ -66,6 +68,8 @@ export interface PendingDiscard {
 }
 
 export interface UIState {
+  opening?: { dealer: PlayerId; seed: number };
+  wallTailDraws?: number;
   gameRules?: GameRules;
   exchange: {rules:import('@engine/config/exchange').OpeningExchangeRules;submitted:PlayerId[]} | null;
   exchangeAnimation: {source:'players'|'wall';direction:1|-1|2|null;counts:Record<PlayerId,number>;kept:Card[];originalHand:Card[];outgoing:Card[];incoming:Card[]} | null;
@@ -103,7 +107,7 @@ export type UIAction =
   | {type:'EXCHANGE_STATUS'; rules:import('@engine/config/exchange').OpeningExchangeRules;submitted:PlayerId[]}
   | {type:'EXCHANGE_RESOLVED'; source:'players'|'wall';direction:1|-1|2|null;counts:Record<PlayerId,number>;hands?:Record<PlayerId,Card[]>;outgoing?:Card[];incoming?:Card[]}
   | {type:'END_EXCHANGE_ANIMATION'}
-  | { type: 'BEGIN_DEAL'; gameRules?: GameRules; dealer: PlayerId; wallSize: number }
+  | { type: 'BEGIN_DEAL'; seed?: number; gameRules?: GameRules; dealer: PlayerId; wallSize: number }
   | { type: 'DEAL_BATCH'; player: PlayerId; cards: Card[] }
   | { type: 'INIT_GAME'; hands: Record<PlayerId, Card[]>; wallRemaining: number; dealer: PlayerId }
   | { type: 'DRAW'; player: PlayerId; card: Card }
@@ -111,7 +115,7 @@ export type UIAction =
   | { type: 'CLAIM_PENDING_DISCARD' }
   | { type: 'PENG'; player: PlayerId; card: Card }
   | { type: 'GANG'; player: PlayerId; card: Card; gangType: string; fromPlayer?: PlayerId }
-  | { type: 'DECLARE_BAO_TING'; player: PlayerId }
+  | { type: 'DECLARE_BAO_TING'; player: PlayerId; shiSanLan?: true; shiSanLanWait?: Card }
   | { type: 'ACTION_REQUEST'; player: PlayerId; decisionId: number; available: Action[]; mode: Exclude<HumanPromptMode, null> }
   | { type: 'SELECT_CARD'; index: number | null }
   | { type: 'ACTION_DONE' }
@@ -256,6 +260,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
           : player),
         currentPlayer: action.dealer,
         wallRemaining: action.wallSize,
+        opening: action.seed !== undefined ? { dealer: action.dealer, seed: action.seed } : undefined,
+        wallTailDraws: 0,
         promptRevision: state.promptRevision,
       };
     }
@@ -310,6 +316,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
           lastDiscard: view.lastDiscard?.playerId === id ? view.lastDiscard.card : null,
           isHuman: isSelf,
           isBaoTing: source.isBaoTing,
+          shiSanLan: source.shiSanLan,
+          shiSanLanWait: isSelf ? view.self.shiSanLanWait : undefined,
         };
       });
       const pending = view.pendingDecision;
@@ -377,6 +385,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
           lastDiscard: null,
           isHuman: p.id === state.selfPlayerId,
           isBaoTing: false,
+          shiSanLan: undefined,
+          shiSanLanWait: undefined,
         };
       });
       return {
@@ -405,7 +415,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
       return {
         ...state,
         players: state.players.map(player => player.id === action.player
-          ? { ...player, isBaoTing: true }
+          ? { ...player, isBaoTing: true, shiSanLan: action.shiSanLan,
+              shiSanLanWait: player.id === state.selfPlayerId ? action.shiSanLanWait : undefined }
           : player),
         logEntries: [...state.logEntries, { id: ++logIdCounter, player: action.player, action: 'bao_ting' }],
       };
@@ -428,6 +439,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
         currentPlayer: action.player,
         activeKong: state.activeKong?.player === action.player ? state.activeKong : null,
         wallRemaining: state.wallRemaining - 1,
+        // 杠成立到补摸之间仍有独立的动画帧，收到 DRAW 才能扣牌尾。
+        wallTailDraws: players.reduce((count, p) => count + p.gangEntries.length, 0),
         lastDrawnIndex,
         pendingDiscard: state.pendingDiscard?.status === 'waiting'
           ? { ...state.pendingDiscard, status: 'returning' }

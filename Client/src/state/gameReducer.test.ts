@@ -513,4 +513,41 @@ describe('杠牌展示随响应窗口收束', () => {
     expect(gameReducer(state, { type: 'DISMISS_GAME_EFFECT', id: 12 }).activeKong).toBeNull();
     expect(gameReducer(afterDiscard(), { type: 'RESET' }).activeKong).toBeNull();
   });
+
+  it('BEGIN_DEAL 记录开局庄家与种子，杠后仅在收到 DRAW 时更新牌尾补摸计数', () => {
+    const dealing = gameReducer(createInitialState(), {
+      type: 'BEGIN_DEAL',
+      seed: 42,
+      dealer: 2,
+      wallSize: 108,
+    });
+    expect(dealing.opening).toEqual({ dealer: 2, seed: 42 });
+    expect(dealing.wallTailDraws).toBe(0);
+
+    const playing = gameReducer(dealing, {
+      type: 'INIT_GAME',
+      dealer: 2,
+      wallRemaining: 55,
+      hands: {
+        0: [wan3, wan3, wan3, wan3, wan7],
+        1: [],
+        2: [],
+        3: [],
+      },
+    });
+    const afterGang = gameReducer(playing, {
+      type: 'GANG',
+      player: 0,
+      card: wan3,
+      gangType: 'an',
+    });
+    expect(afterGang.wallTailDraws).toBe(0);
+
+    const afterDraw = gameReducer(afterGang, {
+      type: 'DRAW',
+      player: 0,
+      card: wan1,
+    });
+    expect(afterDraw.wallTailDraws).toBe(1);
+  });
 });

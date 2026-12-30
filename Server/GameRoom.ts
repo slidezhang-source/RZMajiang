@@ -8,8 +8,8 @@ import type { AgentStrategyProfile } from '../Engine/agent/types';
 import type { PlayerId } from '../Engine/types/game';
 import type { DecisionSnapshot } from '../Engine/types/snapshot';
 import {validateOpeningExchange,type OpeningExchangeRules} from '../Engine/config/exchange';
-import { createChickenRules, DEFAULT_CHICKEN_RULES, type ChickenRules, type ChickenRulesOverrides } from '../Engine/config/chicken';
-import { createScoringRules, DEFAULT_SCORING_RULES, type ScoringRules, type ScoringRulesOverrides } from '../Engine/config/scoring';
+import { validateChickenRules, createChickenRules, DEFAULT_CHICKEN_RULES, type ChickenRules, type ChickenRulesOverrides } from '../Engine/config/chicken';
+import { validateScoringRules, createScoringRules, DEFAULT_SCORING_RULES, type ScoringRules, type ScoringRulesOverrides } from '../Engine/config/scoring';
 import { GameSession } from './GameSession';
 import {
   ONLINE_PROTOCOL_VERSION,
@@ -49,6 +49,7 @@ export interface GameRoomOptions {
   disconnectGraceMs?: number;
   fallbackProfile?: AgentStrategyProfile;
   now?: () => number;
+  gameRules?: GameRules;
   scoringRules?: ScoringRulesOverrides;
   chickenRules?: ChickenRulesOverrides;
 }
@@ -76,13 +77,17 @@ export class GameRoom {
     if (pending) this.offerDecision(pending, this.game!.getGameRevision());
   }
 
-  private gameRules: GameRules = validateGameRules();
-  setGameRules(playerId: PlayerId, value: unknown): void {
+  private gameRules: GameRules;
+  setGameRules(playerId: PlayerId, value: unknown, scores?: unknown, chickens?: unknown): void {
     this.requireHostWaiting(playerId);
     const rules = validateGameRules(value);
     validateGameExchange(rules, this.openingExchange);
     const count = activePlayerIds(rules).length;
     if (this.seats.slice(count).some(Boolean)) throw new Error('请先移除超出新模式人数的座位');
+    const scoring = scores === undefined ? this.scoringRules : validateScoringRules(scores);
+    const chicken = chickens === undefined ? this.chickenRules : validateChickenRules(chickens);
+    this.scoringRules = scoring;
+    this.chickenRules = chicken;
     this.gameRules = rules;
     this.seats.length = count;
     for (let i = 0; i < count; i++) this.seats[i] ??= null;
@@ -108,8 +113,8 @@ export class GameRoom {
   private readonly decisionTimeoutMs: number;
   private readonly disconnectGraceMs: number;
   private readonly fallbackProfile: AgentStrategyProfile;
-  private readonly scoringRules: ScoringRules;
-  private readonly chickenRules: ChickenRules;
+  private scoringRules: ScoringRules;
+  private chickenRules: ChickenRules;
   private roomRevision = 0;
   private status: RoomStatus = 'waiting';
   private hostPlayerId: PlayerId = 0;
@@ -127,6 +132,8 @@ export class GameRoom {
     this.fallbackProfile = options.fallbackProfile ?? DEFAULT_AGENT_STRATEGY;
     this.scoringRules = options.scoringRules ? createScoringRules(options.scoringRules) : DEFAULT_SCORING_RULES;
     this.chickenRules = options.chickenRules ? createChickenRules(options.chickenRules) : DEFAULT_CHICKEN_RULES;
+    this.gameRules = validateGameRules(options.gameRules);
+    this.seats.length = activePlayerIds(this.gameRules).length;
     this.seats[0] = this.createSeat(0, hostConnection, hostNickname);
     this.roomRevision = 1;
   }
