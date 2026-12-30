@@ -39,7 +39,7 @@ export function resolveLegalAction(
       return action.cards.every((card, index) => cardEq(card, requested.cards[index]));
     }
     if (action.type === 'bao_ting' && requested.type === 'bao_ting') {
-      return cardEq(action.card, requested.card);
+      return action.shiSanLan === requested.shiSanLan && cardEq(action.card, requested.card);
     }
     return true;
   });

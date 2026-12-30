@@ -99,7 +99,7 @@ export function actionLabel(action: Action): string {
     case 'ming_gang': return `建议明杠 ${cardName(action.discard)}`;
     case 'an_gang': return `建议暗杠 ${cardName(action.cards[0])}`;
     case 'bu_gang': return `建议补杠 ${cardName(action.card)}`;
-    case 'bao_ting': return `建议报听并打出 ${cardName(action.card)}`;
+    case 'bao_ting': return `建议${action.shiSanLan ? '十三烂' : ''}报听并打出 ${cardName(action.card)}`;
     case 'pass': return '建议跳过';
   }
 }
@@ -115,6 +115,6 @@ export function actionsMatch(left: Action, right: Action): boolean {
     return left.cards.length === right.cards.length
       && left.cards.every((card, index) => cardEq(card, right.cards[index]));
   }
-  if (left.type === 'bao_ting' && right.type === 'bao_ting') return cardEq(left.card, right.card);
+  if (left.type === 'bao_ting' && right.type === 'bao_ting') return left.shiSanLan === right.shiSanLan && cardEq(left.card, right.card);
   return true;
 }

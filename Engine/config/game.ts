@@ -8,6 +8,7 @@ export interface GameRules {
   /** Omitted in older profiles and whenever the rule is off. */
   seaBottom?: { multiplier: number; mustWin: boolean; range?: 'round' | 'last' };
   baoTing?: boolean;
+  shiSanLan?: boolean;
 }
 export const DEFAULT_GAME_RULES: Readonly<GameRules> = Object.freeze({
   mode: 'standard', missingSuit: false, allowedSuits: ['wan', 'tiao', 'tong'] as Suit[],
@@ -24,6 +25,7 @@ export function validateGameRules(value?: unknown): GameRules {
     || v.allowedSuits.some(s => !['wan', 'tiao', 'tong'].includes(s))) throw new Error('可选花色须选择两种或三种不同花色');
   const sea = v.seaBottom;
   if (v.baoTing !== undefined && typeof v.baoTing !== 'boolean') throw new Error('报听必须是开关');
+  if (v.shiSanLan !== undefined && typeof v.shiSanLan !== 'boolean') throw new Error('十三烂必须是开关');
   if (sea?.range !== undefined && sea.range !== 'round' && sea.range !== 'last') throw new Error('海底范围无效');
   if (sea !== undefined && (!sea || !Number.isFinite(sea.multiplier) || sea.multiplier <= 0
     || typeof sea.mustWin !== 'boolean')) throw new Error('海底倍率须为正数，海底必胡须为开关');
@@ -31,6 +33,7 @@ export function validateGameRules(value?: unknown): GameRules {
     mode: v.mode, missingSuit: v.missingSuit,
     allowedSuits: (['wan', 'tiao', 'tong'] as Suit[]).filter(suit => v.allowedSuits.includes(suit)),
     ...(v.baoTing === false ? { baoTing: false } : {}),
+    ...(v.shiSanLan === false ? { shiSanLan: false } : {}),
     ...(sea ? { seaBottom: { multiplier: sea.multiplier, mustWin: sea.mustWin,
       ...(sea.range ? { range: sea.range } : {}) } } : {}),
   };
@@ -47,6 +50,8 @@ export function activePlayerIds(rules: Pick<GameRules, 'mode'> = DEFAULT_GAME_RU
 }
 /** 规则随本局玩家状态传递，所有听胡入口共享此判定。 */
 export function isFlowerPig(player: PlayerState, extraCard?: Card): boolean {
+  // 十三烂必有三门，声明后仅按指定听张判断。
+  if (player.shiSanLanWait) return false;
   if (!player.gameRules?.missingSuit) return false;
   return new Set([...player.hand, ...player.pengArea, ...player.gangArea.flatMap(g => g.cards),
     ...(extraCard ? [extraCard] : [])].map(c => c.suit)).size === 3;

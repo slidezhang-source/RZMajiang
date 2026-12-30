@@ -93,7 +93,7 @@ export function useOnlineGame(enabled = true): {
         enqueueEffect({ kind: 'gang', gangType: event.gangType, player: event.player, sourcePlayer: event.fromPlayer, card: event.card, detail: event.gangType === 'an' ? '暗杠' : event.gangType === 'ming' ? '明杠' : '补杠' });
         break;
       case 'bao_ting':
-        dispatch({ type: 'DECLARE_BAO_TING', player: event.player });
+        dispatch({ type: 'DECLARE_BAO_TING', player: event.player, shiSanLan: event.shiSanLan });
         enqueueEffect({ kind: 'bao_ting', player: event.player, card: event.card });
         break;
       case 'hu':

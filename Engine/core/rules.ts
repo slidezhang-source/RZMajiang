@@ -49,6 +49,7 @@ export function canPlayerHu(
   scoringRules: Pick<ScoringRules, 'enabledPatterns'> = DEFAULT_SCORING_RULES,
 ): boolean {
   if (isFlowerPig(player, newCard) || !isAllowedCard(player, newCard)) return false;
+  if (player.shiSanLanWait) return cardEq(player.shiSanLanWait, newCard);
   return canHuWithFixedMelds(player.hand, newCard, fixedMeldCount(player))
     || isDiLong(player, newCard, false, scoringRules);
 }
@@ -65,6 +66,7 @@ export function canPlayerSelfDraw(
   if (isFlowerPig(player) || !isAllowedCard(player, drawnCard)) return false;
   const drawnIndex = player.hand.findIndex(card => cardEq(card, drawnCard));
   if (drawnIndex < 0) return false;
+  if (player.shiSanLanWait) return cardEq(player.shiSanLanWait, drawnCard);
   const handBeforeDraw = [
     ...player.hand.slice(0, drawnIndex),
     ...player.hand.slice(drawnIndex + 1),
@@ -270,7 +272,7 @@ export function getPlayerPatterns(
 
   // 报听胡 / 杀报胡（由context中信息判定）
   if (player.isBaoTing) {
-    patterns.push('bao_ting_hu');
+    patterns.push(player.shiSanLanWait ? 'shi_san_lan' : 'bao_ting_hu');
   }
 
   // 天胡 / 地胡（由外部在context中设置标记）
@@ -379,6 +381,7 @@ export function getPlayerTingCards(
   scoringRules: Pick<ScoringRules, 'enabledPatterns'> = DEFAULT_SCORING_RULES,
 ): Card[] {
   if (isFlowerPig(player)) return [];
+  if (player.shiSanLanWait) return [{ ...player.shiSanLanWait }];
   const waits = getTingCards(player.hand, fixedMeldCount(player));
   const diLongWait = getDiLongWaitCard(player, scoringRules);
   if (diLongWait && !waits.some(card => cardEq(card, diLongWait))) waits.push(diLongWait);
@@ -396,6 +399,7 @@ export const BIG_HAND_PATTERNS: readonly Pattern[] = [
   'tian_hu',
   'di_hu',
   'bao_ting_hu',
+  'shi_san_lan',
   'sha_bao_hu',
 ];
 
@@ -441,6 +445,16 @@ export function getTingCards(hand: Card[], meldCount = 0): Card[] {
   }
 
   return cardSort(result);
+}
+
+// 第一次摸牌（含庄家起手）后、弃牌前检查全部 14 张。未出牌且未碰杠时
+// 不可能已摸过第二次；弃牌被他人认领也不会清空 discardHistory。
+export function canDeclareShiSanLan(player: PlayerState): boolean {
+  if (player.gameRules?.shiSanLan === false || player.isBaoTing || player.hasBaoTing
+    || player.discardHistory.length || player.pengArea.length || player.gangArea.length
+    || player.hand.length !== 14) return false;
+  return player.hand.every((card, i, hand) => hand.every((other, j) =>
+    j <= i || card.suit !== other.suit || Math.abs(card.rank - other.rank) > 1));
 }
 
 /**
@@ -651,8 +665,9 @@ function ordinaryActions(
     }
 
     // 报听与首张弃牌绑定，确保动作执行后恰好进入听牌。
-    for (const card of getBaoTingDiscards(player)) {
-      actions.push({ type: 'bao_ting', card });
+    const shiSanLan = canDeclareShiSanLan(player);
+    for (const card of shiSanLan ? hand : getBaoTingDiscards(player)) {
+      actions.push({ type: 'bao_ting', card, ...(shiSanLan && { shiSanLan: true }) });
     }
   }
 

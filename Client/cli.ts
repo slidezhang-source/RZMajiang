@@ -66,7 +66,7 @@ for (let r = 1; r <= rounds; r++) {
         di_long: '地龙',
         tian_hu: '天胡',
         di_hu: '地胡',
-        bao_ting_hu: '报听胡',
+        shi_san_lan: '十三烂', bao_ting_hu: '报听胡',
         sha_bao_hu: '杀报胡',
       };
       const patterns = result.patterns.map(p => patternNames[p] ?? p).join(' + ');

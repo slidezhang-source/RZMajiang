@@ -35,7 +35,7 @@ export * from './agent/index';
 // Core modules
 export { createSeededRandom, createWall, isCompleteWall, deal, draw, replaceDraw, flipForJi, createPlayer } from './core/table';
 export { buildNoShuffleWall, getNoShuffleStartingPlayer } from './core/noShuffle';
-export { canHu, canPlayerHu, canPlayerDianPaoHu, canPlayerSelfDraw, hasTongXingZheng, isValidHu14, isQiDui, isLongQiDui, isDiLong, getDiLongWaitCard, getPatterns, isTing, isPlayerTing, getTingCards, getPlayerTingCards, getBaoTingDiscards, canPeng, canMingGang, canAnGang, canBuGang, calcGangScore, getAvailableActions, getFanPaiJi, getFanPaiJiCards, calcJiScore, calcJiScoreFull, calcResponsibilityJiAdjustments, getSpecialHu, isSuGuaDou, PATTERN_SCORE, SPECIAL_HU_MULTIPLIER } from './core/rules';
+export { canHu, canPlayerHu, canPlayerDianPaoHu, canPlayerSelfDraw, hasTongXingZheng, isValidHu14, isQiDui, isLongQiDui, isDiLong, getDiLongWaitCard, getPatterns, isTing, isPlayerTing, getTingCards, getPlayerTingCards, getBaoTingDiscards, canDeclareShiSanLan, canPeng, canMingGang, canAnGang, canBuGang, calcGangScore, getAvailableActions, getFanPaiJi, getFanPaiJiCards, calcJiScore, calcJiScoreFull, calcResponsibilityJiAdjustments, getSpecialHu, isSuGuaDou, PATTERN_SCORE, SPECIAL_HU_MULTIPLIER } from './core/rules';
 export { calcPatternTier, calcPatternScore, isPatternPayer, getSettlementTingStatus, settlePairs, calcTotals, calcPlayerScoreBreakdowns, fullSettlement, liujuSettlement } from './core/settlement';
 export { transition, nextPlayer } from './core/fsm';
 export type { SideEffect, TransitionResult } from './core/fsm';

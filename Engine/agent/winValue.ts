@@ -28,6 +28,7 @@ export function estimateWin(context: GameContext, self: PlayerId, patterns: Patt
   const burned = robbed || special.includes('gang_shang_pao') ? source : undefined;
   const players = context.players.map(player => ({
     id: player.id, hand: player.id === self ? [...player.hand] : [], gameRules: table.gameRules,
+    shiSanLanWait: player.id === self ? player.shiSanLanWait : undefined,
     pengArea: player.pengArea, gangArea: player.gangArea, discardHistory: player.discardHistory,
     isBaoTing: player.isBaoTing, hasBaoTing: player.hasBaoTing, isTing: player.id === self || player.isBaoTing,
   }));

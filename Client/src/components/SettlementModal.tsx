@@ -21,7 +21,7 @@ import { explainJiPayment, settlementPlayerNames } from './settlementExplanation
 const PATTERN_NAMES: Record<string, string> = {
   normal: '小牌', da_dui_zi: '大对子', dan_diao: '单吊', qing_yi_se: '清一色',
   qi_dui: '七对', long_qi_dui: '龙七对', tian_hu: '天胡',
-  di_hu: '地胡', di_long: '地龙', bao_ting_hu: '报听胡', sha_bao_hu: '杀报胡',
+  di_hu: '地胡', di_long: '地龙', shi_san_lan: '十三烂', bao_ting_hu: '报听胡', sha_bao_hu: '杀报胡',
 };
 
 const SPECIAL_NAMES: Record<string, string> = {

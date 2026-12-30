@@ -57,6 +57,8 @@ export interface PlayerView {
   isHuman: boolean;
   /** 已公开的报听声明；不等同于根据暗手推算的听牌状态。 */
   isBaoTing?: boolean;
+  shiSanLan?: true;
+  shiSanLanWait?: Card;
 }
 
 export interface PendingDiscard {
@@ -113,7 +115,7 @@ export type UIAction =
   | { type: 'CLAIM_PENDING_DISCARD' }
   | { type: 'PENG'; player: PlayerId; card: Card }
   | { type: 'GANG'; player: PlayerId; card: Card; gangType: string; fromPlayer?: PlayerId }
-  | { type: 'DECLARE_BAO_TING'; player: PlayerId }
+  | { type: 'DECLARE_BAO_TING'; player: PlayerId; shiSanLan?: true; shiSanLanWait?: Card }
   | { type: 'ACTION_REQUEST'; player: PlayerId; decisionId: number; available: Action[]; mode: Exclude<HumanPromptMode, null> }
   | { type: 'SELECT_CARD'; index: number | null }
   | { type: 'ACTION_DONE' }
@@ -314,6 +316,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
           lastDiscard: view.lastDiscard?.playerId === id ? view.lastDiscard.card : null,
           isHuman: isSelf,
           isBaoTing: source.isBaoTing,
+          shiSanLan: source.shiSanLan,
+          shiSanLanWait: isSelf ? view.self.shiSanLanWait : undefined,
         };
       });
       const pending = view.pendingDecision;
@@ -381,6 +385,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
           lastDiscard: null,
           isHuman: p.id === state.selfPlayerId,
           isBaoTing: false,
+          shiSanLan: undefined,
+          shiSanLanWait: undefined,
         };
       });
       return {
@@ -409,7 +415,8 @@ export function gameReducer(state: UIState, action: UIAction): UIState {
       return {
         ...state,
         players: state.players.map(player => player.id === action.player
-          ? { ...player, isBaoTing: true }
+          ? { ...player, isBaoTing: true, shiSanLan: action.shiSanLan,
+              shiSanLanWait: player.id === state.selfPlayerId ? action.shiSanLanWait : undefined }
           : player),
         logEntries: [...state.logEntries, { id: ++logIdCounter, player: action.player, action: 'bao_ting' }],
       };

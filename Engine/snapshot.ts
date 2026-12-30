@@ -35,9 +35,11 @@ function snapshotPlayer(
   return {
     id: player.id,
     hand: cloneCards(player.hand),
+    ...(player.shiSanLanWait && { shiSanLanWait: { ...player.shiSanLanWait } }),
     pengArea: cloneCards(player.pengArea),
     gangArea: cloneGangArea(player.gangArea),
     isBaoTing: player.isBaoTing,
+    ...(player.shiSanLanWait && { shiSanLan: true as const }),
     hasBaoTing: player.hasBaoTing,
     hasTongXingZheng: player.gangArea.length > 0,
   };
@@ -52,6 +54,7 @@ function snapshotOpponent(
     pengArea: cloneCards(player.pengArea),
     gangArea: cloneGangArea(player.gangArea),
     isBaoTing: player.isBaoTing,
+    ...(player.shiSanLanWait && { shiSanLan: true as const }),
     hasBaoTing: player.hasBaoTing,
     hasTongXingZheng: player.gangArea.length > 0,
   };
@@ -127,7 +130,7 @@ function snapshotAction(action: Action, context: DecisionContext): DecisionActio
         source: 'self_draw',
       };
     case 'bao_ting':
-      return { type: 'bao_ting', card: cloneCard(action.card) };
+      return { ...action, card: cloneCard(action.card) };
     case 'pass':
       return { type: 'pass' };
   }

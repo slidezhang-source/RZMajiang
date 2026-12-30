@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { createChickenRules } from '@engine/config/chicken';
 import { DEFAULT_GAME_RULES } from '@engine/config/game';
 import { createScoringRules } from '@engine/config/scoring';
-import { getPlayerPatterns, getTingCards, isDiLong, isValidHu14 } from '@engine/core/rules';
+import { canDeclareShiSanLan, getPlayerPatterns, getTingCards, isDiLong, isValidHu14 } from '@engine/core/rules';
 import { cardsToCountMap } from '@engine/types/card';
 import type { PlayerState } from '@engine/types/game';
 import { DEFAULT_RULE_PRESET, resolveRuleProfileGameRules, RULE_PRESETS } from './ruleProfiles';
@@ -21,25 +21,25 @@ const groupsCount = (rules: RuleContext) => getRuleGuideGroups(rules).map(group 
 describe('规则速查数据', () => {
   it('自定义分数、报听与素瓜豆开关以及最后一张与本局规则一致', () => {
     const entries = getRuleGuideGroups({
-      gameRules: { ...DEFAULT_GAME_RULES, baoTing: false, seaBottom: { range: 'last', multiplier: 1, mustWin: true } },
+      gameRules: { ...DEFAULT_GAME_RULES, baoTing: false, shiSanLan: false, seaBottom: { range: 'last', multiplier: 1, mustWin: true } },
       scoringRules: createScoringRules({
         suGuaDouEnabled: false,
         fixedScores: { dan_diao: 21, seaBottom: 5, jinJi: 7, qiang_gang: 4 },
       }),
     }).flatMap(group => group.entries);
     const find = (title: string) => entries.find(entry => entry.title === title);
-    for (const title of ['报听', '报听胡', '杀报胡', '素瓜豆']) expect(find(title)).toBeUndefined();
+    for (const title of ['报听', '报听胡', '十三烂', '杀报胡', '素瓜豆']) expect(find(title)).toBeUndefined();
     expect(find('单吊')?.scoreLabel).toBe('21 分');
     expect(find('金鸡')?.scoreLabel).toBe('7 分');
     expect(find('抢杠胡')?.scoreLabel).toBe('4 分');
     expect(find('海底捞月')).toMatchObject({ scoreLabel: '5 分', example: { backCount: 1 } });
   });
 
-  it('逐条复录附录 A、B 的 29 条文案，并符合 Unicode 字数上限', () => {
+  it('逐条复录附录 A、B 的 30 条文案，并符合 Unicode 字数上限', () => {
     const rows = [...appendix.matchAll(/^\| ((?:basic|pattern|chicken|special)\.\w+) \| (.*?) \| (.*?) \| (.*?) \| (.*?) \|/gm)];
     const details = new Map([...appendix.matchAll(/^`((?:basic|pattern|chicken|special)\.\w+)`\n((?:- .+\n?)+)/gm)]
       .map(([, id, items]) => [id, items.trimEnd().split('\n').map(item => item.slice(2))]));
-    expect(rows).toHaveLength(29);
+    expect(rows).toHaveLength(30);
     expect(RULE_GUIDE_ENTRIES.map(entry => entry.id)).toEqual(rows.map(([, id]) => id));
     for (const [index, entry] of RULE_GUIDE_ENTRIES.entries()) {
       const [, , title, summary, , caption] = rows[index];
@@ -83,13 +83,18 @@ describe('规则速查数据', () => {
     }
   });
 
-  it('11 条牌型示例均通过引擎判定', () => {
+  it('12 条牌型示例均通过引擎判定', () => {
     const patterns = RULE_GUIDE_ENTRIES.filter(entry => entry.score?.kind === 'pattern');
-    expect(patterns).toHaveLength(11);
+    expect(patterns).toHaveLength(12);
     for (const { score, example: { tiles } } of patterns) {
       if (score?.kind !== 'pattern') throw new Error('Missing pattern key');
       const pattern = score.key;
       expect(tiles, pattern).toHaveLength(14);
+      if (pattern === 'shi_san_lan') {
+        expect(canDeclareShiSanLan({ id: 0, hand: tiles, pengArea: [], gangArea: [],
+          discardHistory: [], isTing: false, isBaoTing: false, hasBaoTing: false })).toBe(true);
+        continue;
+      }
       // 这四种牌型取决于对局事件，示例只检验胡牌结构。
       if (['tian_hu', 'di_hu', 'bao_ting_hu', 'sha_bao_hu'].includes(pattern)) {
         expect(isValidHu14(tiles), pattern).toBe(true);
@@ -121,6 +126,7 @@ describe('规则速查数据', () => {
 
   it.each([
     ['basic.exchange', { openingExchange: null }, { openingExchange: { mode: 'equal', count: 3, sameSuit: false, source: 'wall' } }],
+    ['pattern.shi_san_lan', { gameRules: { ...DEFAULT_GAME_RULES, shiSanLan: false } }, {}],
     ['pattern.di_long', { scoringRules: RULE_PRESETS[0].scoringRules }, {}],
     ['special.sea_bottom', { gameRules: noSeaBottom }, {}],
     ['chicken.chang_ji', { chickenRules: createChickenRules({ enabled: { changJi: false } }) }, {}],
@@ -134,13 +140,13 @@ describe('规则速查数据', () => {
     expect(isEntryVisible(entry, { ...defaultRules, ...enabled })).toBe(true);
   });
 
-  it('默认见杠五为 28 条，关闭海底为 27 条；见杠三牌型 10 条；关闭常鸡与翻牌鸡移除整个捉鸡组', () => {
-    expect(groupsCount(defaultRules)).toEqual([5, 11, 5, 7]);
-    expect(groupsCount({ ...defaultRules, gameRules: noSeaBottom })).toEqual([5, 11, 5, 6]);
+  it('默认见杠五为 29 条，关闭海底为 28 条，见杠三牌型 11 条；关闭常鸡与翻牌鸡移除整个捉鸡组', () => {
+    expect(groupsCount(defaultRules)).toEqual([5, 12, 5, 7]);
+    expect(groupsCount({ ...defaultRules, gameRules: noSeaBottom })).toEqual([5, 12, 5, 6]);
     expect(groupsCount({ ...RULE_PRESETS[0], gameRules: resolveRuleProfileGameRules(RULE_PRESETS[0]) }))
-      .toEqual([5, 10, 5, 6]);
+      .toEqual([5, 11, 5, 6]);
     expect(groupsCount({ ...defaultRules, openingExchange: { mode: 'equal', count: 3, sameSuit: false, source: 'wall' } }))
-      .toEqual([6, 11, 5, 7]);
+      .toEqual([6, 12, 5, 7]);
     for (const enabled of [{ changJi: false }, { fanPaiJi: false }]) {
       const ids = getRuleGuideGroups({ ...defaultRules, chickenRules: createChickenRules({ enabled }) })
         .find(group => group.id === 'chicken')?.entries.map(entry => entry.id);

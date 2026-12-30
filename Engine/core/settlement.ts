@@ -49,6 +49,7 @@ const PATTERN_TIERS: Readonly<Record<Pattern, number>> = {
   tian_hu: 3,
   di_hu: 3,
   bao_ting_hu: 2,
+  shi_san_lan: 2,
   sha_bao_hu: 2,
 };
 
